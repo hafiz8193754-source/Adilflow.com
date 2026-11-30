@@ -31,13 +31,21 @@ export const socials = {
 } as const;
 
 export const nav = [
+  { to: "/portfolio", label: "Work" },
+  { to: "/services", label: "Services" },
+  { to: "/about", label: "About" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/blog", label: "Blog" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+/** Homepage sections removed from the header. The Explore Work link still goes to /portfolio. */
+export const homeSectionLinks = [
   { hash: "featured", label: "Featured" },
   { hash: "work", label: "Work" },
-  { hash: "services", label: "Services" },
   { hash: "process", label: "Process" },
   { hash: "results", label: "Results" },
   { hash: "videos", label: "AI Videos" },
-  { hash: "pricing", label: "Pricing" },
   { hash: "faq", label: "FAQ" },
 ] as const;
 
@@ -342,7 +350,8 @@ export const projects: Project[] = [
     category: "E-commerce",
     description:
       "An editorial luxury storefront for a couture bridal and made-to-measure pret atelier — curated collections, including Bridals '26, a bespoke lookbook, and WhatsApp ordering and consultations.",
-    outcome: "Collection showcases, lookbook presentation, and WhatsApp consultation in one mobile-first storefront.",
+    outcome:
+      "Collection showcases, lookbook presentation, and WhatsApp consultation in one mobile-first storefront.",
     href: "https://falakraj.com",
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     homeLabel: "Falak Raj Studio",
@@ -378,7 +387,8 @@ export const projects: Project[] = [
     category: "E-commerce",
     description:
       "A premium multilingual storefront for a NAD+ wellness and longevity brand — product range including the Dual Chamber Pen, a research journal, B2B wholesale partnerships, and purity and quality standards front and centre.",
-    outcome: "Education-led shopping, wholesale enquiries, and international shipping in one brand system.",
+    outcome:
+      "Education-led shopping, wholesale enquiries, and international shipping in one brand system.",
     href: "https://www.nad-go.com/",
     tech: ["E-commerce", "Multilingual", "SEO"],
     homeLabel: "NadGo™",
@@ -470,7 +480,8 @@ export const projects: Project[] = [
     category: "Brand & Growth",
     description:
       "A sharp marketing site for a TikTok Shop growth partner — positioning, proof, and a direct path from interest to a strategy conversation.",
-    outcome: "Agency-grade narrative, high-contrast visual system, and conversion-led landing structure.",
+    outcome:
+      "Agency-grade narrative, high-contrast visual system, and conversion-led landing structure.",
     href: "https://www.tikmove.com/",
     tech: ["React", "Landing Systems", "Performance"],
     homeLabel: "TikMove",
@@ -744,12 +755,7 @@ export const journey = [
   },
 ] as const;
 
-export const traits = [
-  "Data-driven",
-  "Result-focused",
-  "AI-powered",
-  "Always learning",
-] as const;
+export const traits = ["Data-driven", "Result-focused", "AI-powered", "Always learning"] as const;
 
 export const skillGroups = [
   {
@@ -783,7 +789,14 @@ export const skillGroups = [
   },
   {
     label: "AI & ops",
-    items: ["AI agents", "Workflow automation", "ChatGPT API", "AI video generation", "Prompt systems", "Workflow design"],
+    items: [
+      "AI agents",
+      "Workflow automation",
+      "ChatGPT API",
+      "AI video generation",
+      "Prompt systems",
+      "Workflow design",
+    ],
   },
 ] as const;
 
@@ -934,7 +947,8 @@ export const aiVideos = [
     src: "/videos/ai-agents/01.mp4",
     poster: "/videos/ai-agents/01.jpg",
     title: "Onyx Dual-Chamber Pen — 3D explainer",
-    caption: "3D product explainer mixing teaser and technical breakdown, created through AI agents.",
+    caption:
+      "3D product explainer mixing teaser and technical breakdown, created through AI agents.",
   },
   {
     src: "/videos/ai-agents/02.mp4",
@@ -946,7 +960,8 @@ export const aiVideos = [
     src: "/videos/ai-agents/03.mp4",
     poster: "/videos/ai-agents/03.jpg",
     title: "Onyx Health — brand film I",
-    caption: "Brand film for the Onyx Health research range (BPC-157, MOTS-c, NAD+), created through AI agents.",
+    caption:
+      "Brand film for the Onyx Health research range (BPC-157, MOTS-c, NAD+), created through AI agents.",
   },
   {
     src: "/videos/ai-agents/04.mp4",

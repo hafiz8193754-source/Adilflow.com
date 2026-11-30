@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Logo } from "@/components/logo";
-import { site, socials } from "@/lib/site";
+import { homeSectionLinks, site, socials } from "@/lib/site";
 import { serviceCatalog } from "@/lib/seo";
 
 const explore = [
@@ -22,13 +22,19 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <Logo className="h-10" />
           <p className="mt-3 max-w-sm text-base text-on-ink-muted">
-            Any digital workflow, automated with AI agents — websites, ads, social, and video. One accountable partner.
+            Any digital workflow, automated with AI agents — websites, ads, social, and video. One
+            accountable partner.
           </p>
           <address className="mt-5 text-sm not-italic text-on-ink">
             Adilflow{showPlace ? ` · ${site.addressLine}` : ""}
             <br />
-            <a href={`tel:${site.phoneTel}`} className="hover:text-accent">{site.phoneDisplay}</a> ·{" "}
-            <a href={`mailto:${site.email}`} className="hover:text-accent">{site.email}</a>
+            <a href={`tel:${site.phoneTel}`} className="hover:text-accent">
+              {site.phoneDisplay}
+            </a>{" "}
+            ·{" "}
+            <a href={`mailto:${site.email}`} className="hover:text-accent">
+              {site.email}
+            </a>
           </address>
           <p className="mt-2 text-sm text-on-ink-muted">Remote · {site.remote}</p>
           <ul className="mt-3 flex flex-wrap gap-x-4 text-sm">
@@ -40,7 +46,12 @@ export function SiteFooter() {
               ["LinkedIn", socials.linkedinPerson],
             ].map(([label, href]) => (
               <li key={label}>
-                <a href={href} target="_blank" rel="noreferrer me" className="inline-flex min-h-11 items-center text-on-ink-muted hover:text-accent">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer me"
+                  className="inline-flex min-h-11 items-center text-on-ink-muted hover:text-accent"
+                >
                   {label}
                 </a>
               </li>
@@ -60,13 +71,23 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            {homeSectionLinks.map((item) => (
+              <li key={item.hash}>
+                <Link
+                  to="/"
+                  hash={item.hash}
+                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link
-                to="/"
-                hash="faq"
+                to="/services/ai-chatbot-development"
                 className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
               >
-                FAQ
+                Chatbots
               </Link>
             </li>
           </ul>
@@ -76,7 +97,10 @@ export function SiteFooter() {
           <ul className="mt-3 mb-8">
             {serviceCatalog.map((item) => (
               <li key={item.path}>
-                <a href={item.path} className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent">
+                <a
+                  href={item.path}
+                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                >
                   {item.name}
                 </a>
               </li>
@@ -90,7 +114,10 @@ export function SiteFooter() {
               ["Dubai & UAE", "/dubai/ai-automation-agency"],
             ].map(([label, href]) => (
               <li key={href}>
-                <a href={href} className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent">
+                <a
+                  href={href}
+                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                >
                   {label}
                 </a>
               </li>
