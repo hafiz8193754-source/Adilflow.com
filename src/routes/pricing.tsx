@@ -23,7 +23,7 @@ function PricingPage() {
   return (
     <SiteShell>
       <JsonLd data={faqPageJson(faqs)} />
-      <PricingSection heading="h1" />
+      <PricingSection heading="h1" imagePriority />
       <GuaranteesSection />
       <section className="border-t border-line bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap max-w-3xl">

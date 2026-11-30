@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
+import { EditorialPhoto } from "@/components/editorial-photo";
 import { Button } from "@/components/ui/button";
+import { heroPhotoSizes } from "@/lib/stock-photos";
 import { pricingServices, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +17,9 @@ export function PricingCards() {
           key={plan.name}
           className={cn(
             "flex flex-col rounded-2xl p-6 md:p-7",
-            plan.featured ? "bg-accent text-ink" : "border border-ink-line bg-ink-raised text-on-ink",
+            plan.featured
+              ? "bg-accent text-ink"
+              : "border border-ink-line bg-ink-raised text-on-ink",
           )}
         >
           <h3 className="font-display text-3xl">{plan.name}</h3>
@@ -61,19 +65,40 @@ export function PricingCards() {
   );
 }
 
-export function PricingSection({ heading = "h2" }: { heading?: "h1" | "h2" }) {
+export function PricingSection({
+  heading = "h2",
+  imagePriority = false,
+}: {
+  heading?: "h1" | "h2";
+  imagePriority?: boolean;
+}) {
   const H = heading;
   return (
     <section id="pricing" className="dark-surface scroll-mt-20 bg-ink py-20 text-on-ink md:py-28">
       <div className="site-wrap">
-        <p className="text-sm tracking-widest text-accent uppercase">Pricing</p>
-        <H className="mt-3 font-display text-4xl md:text-5xl">{heading === "h1" ? "Pricing for web, AI automation and marketing" : "Priced to your market, quoted to your brief"}</H>
-        <p className="mt-4 max-w-2xl text-base text-on-ink-muted md:text-lg">{pricingNote}</p>
+        <div className="grid items-center gap-8 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p className="text-sm tracking-widest text-accent uppercase">Pricing</p>
+            <H className="mt-3 font-display text-4xl md:text-5xl">
+              {heading === "h1"
+                ? "Pricing for web, AI automation and marketing"
+                : "Priced to your market, quoted to your brief"}
+            </H>
+            <p className="mt-4 max-w-2xl text-base text-on-ink-muted md:text-lg">{pricingNote}</p>
+          </div>
+          <EditorialPhoto
+            id="meeting"
+            sizes={heroPhotoSizes}
+            priority={imagePriority}
+            className="md:col-span-5"
+          />
+        </div>
         <div className="mt-10">
           <PricingCards />
         </div>
         <p className="mt-6 text-base text-on-ink-muted">
-          One-time projects and monthly retainers available. Ad spend is billed separately. Payment by bank transfer, Wise or Payoneer.
+          One-time projects and monthly retainers available. Ad spend is billed separately. Payment
+          by bank transfer, Wise or Payoneer.
         </p>
       </div>
     </section>

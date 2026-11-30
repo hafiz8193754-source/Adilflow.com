@@ -2,9 +2,11 @@ import { CtaStrip } from "@/components/cta-strip";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { ExperienceFacts } from "@/components/featured-projects";
+import { EditorialPhoto } from "@/components/editorial-photo";
 import { ResponsiveImage } from "@/components/responsive-image";
 import { SiteShell } from "@/components/site-shell";
 import { portraitSources } from "@/lib/images";
+import { heroPhotoSizes } from "@/lib/stock-photos";
 import { JsonLd } from "@/components/json-ld";
 import { pageHead, personJson } from "@/lib/seo";
 import { awards, beyond, education, journey, site, skillGroups, traits } from "@/lib/site";
@@ -27,7 +29,9 @@ export function AboutPage() {
       <section className="dark-surface bg-ink py-16 md:py-20">
         <div className="site-wrap max-w-3xl">
           <p className="text-sm tracking-widest text-accent uppercase">About</p>
-          <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">Muhammad Adil, founder of Adilflow</h1>
+          <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
+            Muhammad Adil, founder of Adilflow
+          </h1>
           <p className="mt-4 text-base text-on-ink-muted md:text-lg">
             {site.role}. {site.remote}.
           </p>
@@ -49,8 +53,8 @@ export function AboutPage() {
               Results-driven full stack developer and digital marketer. I started in digital
               marketing in 2019 and have been building websites since 2022 — multi-platform
               advertising, AI automation, and conversion-focused campaigns. I combine technical
-              product skills with data-driven marketing to build high-performing digital systems
-              for B2B and B2C teams.
+              product skills with data-driven marketing to build high-performing digital systems for
+              B2B and B2C teams.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted">
               Since 2022 I have worked with MetaX Payments (London, remote), and I have delivered
@@ -78,32 +82,48 @@ export function AboutPage() {
       </section>
 
       <section className="dark-surface bg-ink py-16 md:py-24">
-        <div className="site-wrap max-w-3xl">
-          <h2 className="font-display text-4xl text-on-ink">The path here</h2>
-          <ol className="mt-10">
-            {journey.map((item) => (
-              <li key={item.year} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-ink-line py-5">
-                <p className="font-display text-xl text-accent">{item.year}</p>
-                <div>
-                  <h3 className="text-base font-medium text-on-ink">{item.title}</h3>
-                  <p className="mt-1 text-base text-on-ink-muted">{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <div className="site-wrap grid items-start gap-10 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <h2 className="font-display text-4xl text-on-ink">The path here</h2>
+            <ol className="mt-10">
+              {journey.map((item) => (
+                <li
+                  key={item.year}
+                  className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-ink-line py-5"
+                >
+                  <p className="font-display text-xl text-accent">{item.year}</p>
+                  <div>
+                    <h3 className="text-base font-medium text-on-ink">{item.title}</h3>
+                    <p className="mt-1 text-base text-on-ink-muted">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <EditorialPhoto
+            id="meeting"
+            sizes={heroPhotoSizes}
+            className="md:col-span-5 md:sticky md:top-24"
+          />
         </div>
       </section>
 
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap">
-          <h2 className="font-display text-4xl">Skills & technologies</h2>
+          <div className="grid items-center gap-8 md:grid-cols-12">
+            <h2 className="font-display text-4xl md:col-span-6">Skills & technologies</h2>
+            <EditorialPhoto id="handsCode" sizes={heroPhotoSizes} className="md:col-span-6" />
+          </div>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {skillGroups.map((group) => (
               <div key={group.label}>
                 <h3 className="text-base font-medium">{group.label}</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <li key={item} className="rounded-full border border-line px-3 py-2 text-sm text-muted">
+                    <li
+                      key={item}
+                      className="rounded-full border border-line px-3 py-2 text-sm text-muted"
+                    >
                       {item}
                     </li>
                   ))}

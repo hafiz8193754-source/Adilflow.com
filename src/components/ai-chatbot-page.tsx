@@ -10,6 +10,7 @@ import {
 import { Link } from "@tanstack/react-router";
 import { Check, CheckCircle2 } from "lucide-react";
 import { ChatPanel } from "@/components/chat-panel";
+import { EditorialPhoto } from "@/components/editorial-photo";
 import { CtaStrip } from "@/components/cta-strip";
 import { EnquiryLegalNote } from "@/components/enquiry-legal-note";
 import { FaqList } from "@/components/faq-list";
@@ -20,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { sendContact } from "@/lib/contact/send-contact";
 import { chatbotMeta } from "@/lib/ai/chatbot-meta";
 import { breadcrumbJson, faqPageJson, serviceJson } from "@/lib/seo";
+import { heroPhotoSizes } from "@/lib/stock-photos";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -168,30 +170,38 @@ export function AiChatbotPage() {
       />
 
       <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap max-w-3xl">
-          <p className="text-sm tracking-widest text-accent uppercase">AI chatbot services</p>
-          <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
-            AI chatbot services for your website, WhatsApp and social
-          </h1>
-          <p className="mt-4 text-base text-on-ink-muted md:text-lg">
-            A chatbot should answer from your own pages, capture the lead, and hand over to a person
-            when it should. I build that for your website, WhatsApp, Instagram and Messenger —
-            including booking flows and store assistants for WooCommerce and Shopify. Pricing is a
-            custom quote, agreed before any work starts.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button asChild variant="lime" size="lg">
-              <a href="#quote">Get a quote</a>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href="#demo">Try the demo</a>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href={site.whatsapp} target="_blank" rel="noreferrer">
-                WhatsApp {site.phoneDisplay}
-              </a>
-            </Button>
+        <div className="site-wrap grid items-center gap-10 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-7">
+            <p className="text-sm tracking-widest text-accent uppercase">AI chatbot services</p>
+            <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
+              AI chatbot services for your website, WhatsApp and social
+            </h1>
+            <p className="mt-4 text-base text-on-ink-muted md:text-lg">
+              A chatbot should answer from your own pages, capture the lead, and hand over to a
+              person when it should. I build that for your website, WhatsApp, Instagram and
+              Messenger — including booking flows and store assistants for WooCommerce and Shopify.
+              Pricing is a custom quote, agreed before any work starts.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button asChild variant="lime" size="lg">
+                <a href="#quote">Get a quote</a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href="#demo">Try the demo</a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href={site.whatsapp} target="_blank" rel="noreferrer">
+                  WhatsApp {site.phoneDisplay}
+                </a>
+              </Button>
+            </div>
           </div>
+          <EditorialPhoto
+            id="phoneChat"
+            sizes={heroPhotoSizes}
+            priority
+            className="md:col-span-5"
+          />
         </div>
       </section>
 
