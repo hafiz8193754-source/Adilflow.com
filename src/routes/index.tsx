@@ -62,27 +62,27 @@ function Home() {
     <SiteShell>
       <JsonLd data={faqPageJson(faqs)} />
       <PageHero photo="heroWorkspace" priority>
-        <div className="site-wrap py-16 md:py-24">
-          <div className="max-w-3xl">
+        <div className="site-wrap pt-8 pb-3 md:pt-7 md:pb-2">
+          <div className="max-w-3xl" data-keep-clear>
             <p className="flex items-center gap-2 text-sm tracking-widest text-on-ink uppercase">
               <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
               Available for new projects · Working with clients worldwide
             </p>
-            <h1 className="mt-5 font-display text-4xl leading-tight text-on-ink sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 font-display text-4xl leading-[1.08] text-on-ink sm:text-5xl xl:text-[3.15rem]">
               AI automation and websites{" "}
               <em className="text-accent italic">that win you clients</em>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-on-ink-muted md:text-lg">
+            <p className="mt-3 max-w-xl text-base leading-snug text-on-ink-muted">
               I'm Muhammad Adil, founder of Adilflow. I design, build and scale high-converting
               websites, AI workflows and SEO & paid-media funnels for businesses in the US, UK,
               Europe and the Gulf — one accountable partner instead of three vendors.
             </p>
-            <p className="mt-4 max-w-xl border-l-2 border-accent pl-4 text-base font-medium leading-relaxed text-on-ink md:text-lg">
+            <p className="mt-3 max-w-xl border-l-2 border-accent pl-4 text-base leading-snug font-medium text-on-ink">
               I can convert any digital workflow into automation through AI agents — Meta ads,
               Google ads, LinkedIn ads and TikTok ads campaigns, web development, social media
               marketing, video generation, and any other digital work your team does today.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               <Button asChild variant="lime" size="lg">
                 <Link to="/contact">Get a quote</Link>
               </Button>
@@ -90,7 +90,7 @@ function Home() {
                 <Link to="/case-studies">See case studies</Link>
               </Button>
             </div>
-            <p className="mt-5 text-base sm:max-w-xl max-sm:px-20 max-sm:text-center">
+            <p className="mt-2 text-base">
               <a
                 href={site.whatsapp}
                 target="_blank"
@@ -101,10 +101,13 @@ function Home() {
               </a>
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-8 border-t border-white/15 pt-8 md:grid-cols-4">
+          <div
+            className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/15 pt-4 md:mt-4 md:grid-cols-4"
+            data-keep-clear
+          >
             {heroStats.map((item) => (
               <div key={item.label}>
-                <p className="font-display text-4xl text-on-ink md:text-5xl">{item.value}</p>
+                <p className="font-display text-3xl text-on-ink md:text-4xl">{item.value}</p>
                 <p className="mt-1 text-sm text-on-ink-muted">{item.label}</p>
               </div>
             ))}
@@ -211,12 +214,18 @@ function Home() {
             </ul>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {homeServices.map((service) => {
+            {homeServices.map((service, index) => {
               const photo = photoForService(service.slug);
+              const featured =
+                index === homeServices.length - 1 && homeServices.length % 2 === 1;
               return (
                 <article
                   key={service.slug}
-                  className="overflow-hidden rounded-2xl border border-ink-line bg-ink-raised"
+                  className={
+                    featured
+                      ? "overflow-hidden rounded-2xl border border-ink-line bg-ink-raised md:col-span-2 md:grid md:grid-cols-2"
+                      : "overflow-hidden rounded-2xl border border-ink-line bg-ink-raised"
+                  }
                 >
                   {photo ? (
                     <EditorialPhoto
@@ -226,7 +235,7 @@ function Home() {
                       className="rounded-none border-0"
                     />
                   ) : null}
-                  <div className="p-6">
+                  <div className={featured ? "flex flex-col justify-center p-6 md:p-8" : "p-6"}>
                     <h3 className="font-display text-3xl text-on-ink">{service.title}</h3>
                     <p className="mt-3 text-base text-on-ink-muted">{service.summary}</p>
                     {service.slug === "chatbots" ? (

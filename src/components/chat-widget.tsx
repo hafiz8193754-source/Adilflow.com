@@ -57,13 +57,13 @@ export function ChatWidget() {
       <button
         ref={buttonRef}
         type="button"
-        className="dark-surface fixed bottom-4 left-4 z-40 grid size-14 place-items-center rounded-full bg-accent text-ink shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-accent-hover md:bottom-6 md:left-6"
+        className="fab-launcher dark-surface fixed right-3 bottom-[4.25rem] z-40 grid size-11 place-items-center rounded-full bg-accent text-ink shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-accent-hover md:bottom-6 md:left-6 md:right-auto md:size-14"
         aria-expanded={open}
         aria-controls="adilflow-chat"
         onClick={() => setOpen((value) => !value)}
       >
         <span className="sr-only">{open ? "Close Adilflow chat" : "Open Adilflow chat"}</span>
-        <MessageCircle className="size-7" aria-hidden="true" />
+        <MessageCircle className="size-6 md:size-7" aria-hidden="true" />
       </button>
       {open ? (
         <div
@@ -72,7 +72,7 @@ export function ChatWidget() {
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed bottom-20 left-3 z-40 w-[min(24rem,calc(100%-1.5rem))] md:bottom-24 md:left-6"
+          className="fixed right-3 bottom-[7.25rem] z-40 w-[min(24rem,calc(100%-1.5rem))] md:bottom-24 md:left-6 md:right-auto"
         >
           <ChatPanel
             inputIdPrefix="widget"

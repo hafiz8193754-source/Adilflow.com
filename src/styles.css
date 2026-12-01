@@ -86,6 +86,17 @@
   margin-inline: auto;
 }
 
+.fab-launcher {
+  transition: opacity 150ms ease;
+}
+
+@media (max-width: 767px) {
+  [data-fab-guard="covered"] .fab-launcher {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;

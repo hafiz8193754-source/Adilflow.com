@@ -40,7 +40,7 @@ export function PageHero({
         aria-hidden="true"
       />
       <div className="relative">{children}</div>
-      <p className="relative site-wrap pb-4 text-right text-[11px] leading-snug text-on-ink">
+      <p className="relative site-wrap mt-2 pb-2 text-right text-[11px] leading-snug text-on-ink">
         Stock photo · {image.photographer} / Pexels
       </p>
     </section>
