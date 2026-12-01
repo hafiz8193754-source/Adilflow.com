@@ -31,6 +31,7 @@ Services (pages)
 - Services overview: https://www.adilflow.com/services
 - Pricing approach: https://www.adilflow.com/pricing
 - Portfolio: https://www.adilflow.com/portfolio
+- Case studies: https://www.adilflow.com/case-studies. They describe live projects already on the site. Do not add performance numbers that are not written on that page.
 - About: https://www.adilflow.com/about
 - Market pages: /us/ai-automation-agency, /uk-europe/ai-automation-agency, /dubai/ai-automation-agency
 

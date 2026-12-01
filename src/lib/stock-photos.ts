@@ -16,6 +16,19 @@ function sources(file: string): readonly [Source, Source] {
 }
 
 export const stockPhotos = {
+  /**
+   * Home hero background. Not a photo of Muhammad Adil or a client.
+   * https://www.pexels.com/photo/eyeglasses-in-front-of-laptop-577585/
+   */
+  heroWorkspace: {
+    sources: [
+      { src: "/images/stock/hero-workspace-768.webp", w: 768, h: 432 },
+      { src: "/images/stock/hero-workspace-1280.webp", w: 1280, h: 720 },
+      { src: "/images/stock/hero-workspace-1920.webp", w: 1920, h: 1080 },
+    ],
+    photographer: "Kevin Ku",
+    alt: "Stock photo of eyeglasses in front of monitors showing code",
+  },
   /** https://www.pexels.com/photo/computer-coding-on-a-computer-screen-6424589/ */
   codeLaptop: {
     sources: sources("code-laptop"),
@@ -116,8 +129,8 @@ export const stockPhotos = {
 
 export type StockId = keyof typeof stockPhotos;
 
-export const heroPhotoSizes = "(min-width: 768px) 34rem, calc(100vw - 2.5rem)";
 export const cardPhotoSizes = "(min-width: 768px) 36rem, calc(100vw - 2.5rem)";
+export const blogCardPhotoSizes = "(min-width: 1024px) 24rem, (min-width: 768px) 50vw, 100vw";
 
 const servicePhoto = {
   ai: "devDesk",
@@ -137,11 +150,11 @@ export function photoForService(slug: string): StockId | undefined {
 }
 
 export const landingPhoto = {
-  "/services/ai-automation-agency": "devDesk",
+  "/services/ai-automation-agency": "handsCode",
   "/services/ai-chatbot-development": "phoneChat",
   "/services/web-development": "codeLaptop",
-  "/services/seo-services": "analytics",
-  "/services/paid-ads": "marketing",
+  "/services/seo-services": "chartLaptop",
+  "/services/paid-ads": "designScreens",
   "/uk-europe/ai-automation-agency": "london",
   "/us/ai-automation-agency": "nyc",
   "/dubai/ai-automation-agency": "dubai",

@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CtaStrip } from "@/components/cta-strip";
 import { EditorialPhoto } from "@/components/editorial-photo";
+import { PageHero } from "@/components/page-hero";
 import { JsonLd } from "@/components/json-ld";
 import { SiteShell } from "@/components/site-shell";
 import { blogPosts } from "@/lib/blog-posts";
-import { cardPhotoSizes, photoForPost } from "@/lib/stock-photos";
+import { blogCardPhotoSizes, photoForPost } from "@/lib/stock-photos";
 import { ORIGIN, breadcrumbJson, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/")({
@@ -36,8 +37,8 @@ function BlogIndex() {
     <SiteShell>
       <JsonLd data={collectionJson} />
       <JsonLd data={breadcrumbJson([{ name: "Blog", path: "/blog" }])} />
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap max-w-3xl">
+      <PageHero photo="chartLaptop" priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">Blog</p>
           <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
             Guides for growing businesses
@@ -46,7 +47,7 @@ function BlogIndex() {
             Straight answers on AI automation, websites and working with a remote studio.
           </p>
         </div>
-      </section>
+      </PageHero>
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid gap-5 md:grid-cols-3">
           {blogPosts.map((post) => {
@@ -59,8 +60,8 @@ function BlogIndex() {
                 {photo ? (
                   <EditorialPhoto
                     id={photo}
-                    sizes={cardPhotoSizes}
-                    ratio="aspect-[16/9]"
+                    sizes={blogCardPhotoSizes}
+                    ratio="aspect-[3/2]"
                     className="rounded-none border-0"
                   />
                 ) : null}

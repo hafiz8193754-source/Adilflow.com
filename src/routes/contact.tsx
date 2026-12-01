@@ -9,7 +9,7 @@ import {
 } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
-import { EditorialPhoto } from "@/components/editorial-photo";
+import { PageHero } from "@/components/page-hero";
 import { EnquiryLegalNote } from "@/components/enquiry-legal-note";
 import { LinkedInIcon } from "@/components/icons";
 import { SiteShell } from "@/components/site-shell";
@@ -17,7 +17,6 @@ import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
 import { contactPageJson, faqPageJson, pageHead } from "@/lib/seo";
 import { faqs } from "@/lib/site";
-import { heroPhotoSizes } from "@/lib/stock-photos";
 import { budgets, site, subjects } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { sendContact } from "@/lib/contact/send-contact";
@@ -117,26 +116,18 @@ function ContactPage() {
     <SiteShell>
       <JsonLd data={contactPageJson} />
       <JsonLd data={faqPageJson(faqs)} />
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap grid items-center gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-7">
-            <p className="text-sm tracking-widest text-accent uppercase">Contact</p>
-            <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
-              Get a quote for your project
-            </h1>
-            <p className="mt-4 text-base text-on-ink-muted md:text-lg">
-              Have a project in mind? I'd like to hear about it. Remote — working with clients
-              worldwide.
-            </p>
-          </div>
-          <EditorialPhoto
-            id="officeCall"
-            sizes={heroPhotoSizes}
-            priority
-            className="md:col-span-5"
-          />
+      <PageHero photo="chartLaptop" priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
+          <p className="text-sm tracking-widest text-accent uppercase">Contact</p>
+          <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
+            Get a quote for your project
+          </h1>
+          <p className="mt-4 text-base text-on-ink-muted md:text-lg">
+            Have a project in mind? I'd like to hear about it. Remote — working with clients
+            worldwide.
+          </p>
         </div>
-      </section>
+      </PageHero>
 
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid items-start gap-8 lg:grid-cols-12">

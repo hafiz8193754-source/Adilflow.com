@@ -1,0 +1,48 @@
+import type { ReactNode } from "react";
+import { ResponsiveImage } from "@/components/responsive-image";
+import { stockPhotos, type StockId } from "@/lib/stock-photos";
+
+export function PageHero({
+  photo,
+  priority = false,
+  children,
+}: {
+  photo: StockId;
+  priority?: boolean;
+  children: ReactNode;
+}) {
+  const image = stockPhotos[photo];
+  return (
+    <section className="dark-surface relative isolate overflow-hidden bg-ink text-on-ink">
+      <ResponsiveImage
+        sources={image.sources}
+        sizes="100vw"
+        alt=""
+        priority={priority}
+        className="absolute inset-0 h-full w-full object-cover object-[center_58%]"
+      />
+      {/* Mobile stays dark enough for full-width text. Desktop keeps the left column on ink and lets the photo show on the right. */}
+      <div className="absolute inset-0 bg-ink/60 md:hidden" aria-hidden="true" />
+      <div
+        className="absolute inset-0 hidden md:block"
+        style={{
+          background:
+            "linear-gradient(90deg, #070b14 0%, rgba(7,11,20,0.94) 42%, rgba(7,11,20,0.78) 58%, rgba(7,11,20,0.38) 78%, rgba(7,11,20,0.22) 100%)",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(7,11,20,0.45) 0%, transparent 18%, transparent 62%, rgba(7,11,20,0.94) 100%)",
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative">{children}</div>
+      <p className="relative site-wrap pb-4 text-right text-[11px] leading-snug text-on-ink">
+        Stock photo · {image.photographer} / Pexels
+      </p>
+    </section>
+  );
+}

@@ -6,12 +6,13 @@ import { FeaturedProjects } from "@/components/featured-projects";
 import { GuaranteesSection } from "@/components/guarantees";
 import { PricingSection } from "@/components/pricing-cards";
 import { ProjectCard } from "@/components/project-card";
+import { CaseStudyCard } from "@/components/case-study-card";
 import { EditorialPhoto } from "@/components/editorial-photo";
-import { ResponsiveImage } from "@/components/responsive-image";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
-import { portraitSources } from "@/lib/images";
-import { cardPhotoSizes, heroPhotoSizes, photoForService } from "@/lib/stock-photos";
+import { caseStudies, homeCaseStudySlugs } from "@/lib/case-studies";
+import { cardPhotoSizes, photoForService, stockPhotos } from "@/lib/stock-photos";
 import { faqPageJson, pageHead } from "@/lib/seo";
 import {
   agentAutomation,
@@ -29,13 +30,29 @@ import {
 
 export const Route = createFileRoute("/")({
   component: Home,
-  head: () =>
-    pageHead({
+  head: () => {
+    const head = pageHead({
       title: "AI Automation & Web Development Agency | Adilflow",
       description:
         "AI agents, chatbots and fast websites that bring in leads. Adilflow builds for clients in the US, UK, Europe and Dubai. Get a quote on WhatsApp.",
       path: "/",
-    }),
+    });
+    const hero = stockPhotos.heroWorkspace;
+    return {
+      ...head,
+      links: [
+        ...head.links,
+        {
+          rel: "preload",
+          as: "image",
+          href: hero.sources[1].src,
+          imageSrcSet: hero.sources.map((item) => `${item.src} ${item.w}w`).join(", "),
+          imageSizes: "100vw",
+          fetchPriority: "high",
+        },
+      ],
+    };
+  },
 });
 
 function Home() {
@@ -44,9 +61,9 @@ function Home() {
   return (
     <SiteShell>
       <JsonLd data={faqPageJson(faqs)} />
-      <section className="dark-surface bg-ink pb-28 md:pb-20">
-        <div className="site-wrap grid items-center gap-10 pt-12 md:grid-cols-12 md:gap-12 md:pt-16">
-          <div className="md:col-span-7">
+      <PageHero photo="heroWorkspace" priority>
+        <div className="site-wrap py-16 md:py-24">
+          <div className="max-w-3xl">
             <p className="flex items-center gap-2 text-sm tracking-widest text-on-ink uppercase">
               <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
               Available for new projects · Working with clients worldwide
@@ -67,13 +84,13 @@ function Home() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild variant="lime" size="lg">
-                <a href="#contact">Get a quote →</a>
+                <Link to="/contact">Get a quote</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href="#featured">See featured projects</a>
+                <Link to="/case-studies">See case studies</Link>
               </Button>
             </div>
-            <p className="mt-5 pb-6 text-base md:pb-0">
+            <p className="mt-5 text-base sm:max-w-xl max-sm:px-20 max-sm:text-center">
               <a
                 href={site.whatsapp}
                 target="_blank"
@@ -84,33 +101,16 @@ function Home() {
               </a>
             </p>
           </div>
-
-          <div className="md:col-span-5 md:justify-self-end">
-            <div className="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl">
-              <ResponsiveImage
-                sources={portraitSources}
-                sizes="260px"
-                alt="Muhammad Adil"
-                priority
-                className="aspect-[260/285] w-full object-cover object-top"
-              />
-              <p className="absolute inset-x-0 bottom-0 bg-ink px-3 py-3 text-sm leading-snug text-on-ink">
-                Muhammad Adil — Full Stack Developer (Custom &amp; WordPress) · AI automation ·
-                Growth
-              </p>
-            </div>
+          <div className="mt-12 grid grid-cols-2 gap-8 border-t border-white/15 pt-8 md:grid-cols-4">
+            {heroStats.map((item) => (
+              <div key={item.label}>
+                <p className="font-display text-4xl text-on-ink md:text-5xl">{item.value}</p>
+                <p className="mt-1 text-sm text-on-ink-muted">{item.label}</p>
+              </div>
+            ))}
           </div>
         </div>
-
-        <div className="site-wrap mt-12 grid grid-cols-2 gap-8 border-t border-ink-line pt-8 md:grid-cols-4">
-          {heroStats.map((item) => (
-            <div key={item.label}>
-              <p className="font-display text-4xl text-on-ink md:text-5xl">{item.value}</p>
-              <p className="mt-1 text-sm text-on-ink-muted">{item.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      </PageHero>
 
       <section
         className="dark-surface border-y border-ink-line bg-ink py-8"
@@ -133,6 +133,32 @@ function Home() {
       <FeaturedProjects />
 
       <section
+        id="case-studies"
+        className="scroll-mt-20 border-t border-line bg-cream py-20 text-fg md:py-28"
+      >
+        <div className="site-wrap">
+          <h2 className="font-display text-4xl leading-tight md:text-5xl">Case studies</h2>
+          <p className="mt-4 max-w-2xl text-base text-muted">
+            A closer look at live work: the brief, what was built, and the site you can visit.
+          </p>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {homeCaseStudySlugs.map((slug) => {
+              const study = caseStudies.find((item) => item.slug === slug)!;
+              return <CaseStudyCard key={slug} study={study} />;
+            })}
+          </div>
+          <div className="mt-8">
+            <Link
+              to="/case-studies"
+              className="inline-flex min-h-11 items-center text-base font-medium text-fg underline decoration-fg/30 underline-offset-4"
+            >
+              All case studies
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section
         id="work"
         className="scroll-mt-20 border-t border-line bg-cream py-20 text-fg md:py-28"
       >
@@ -144,7 +170,7 @@ function Home() {
             A selection from 40+ shipped websites — growth brands, home services, hospitality,
             education and healthcare.
           </p>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             {selected.map((project) => (
               <ProjectCard key={project.slug} project={project} label={project.homeLabel} />
             ))}
@@ -196,7 +222,7 @@ function Home() {
                     <EditorialPhoto
                       id={photo}
                       sizes={cardPhotoSizes}
-                      ratio="aspect-[16/9] md:aspect-[3/2]"
+                      ratio="aspect-[3/2]"
                       className="rounded-none border-0"
                     />
                   ) : null}
@@ -229,12 +255,15 @@ function Home() {
       <AiVideos />
 
       <section id="process" className="scroll-mt-20 bg-cream py-20 text-fg md:py-28">
-        <div className="site-wrap grid items-start gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="font-display text-4xl md:text-5xl">Process</h2>
-            <EditorialPhoto id="collab" sizes={heroPhotoSizes} className="mt-6" />
-          </div>
-          <ol className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
+        <div className="site-wrap">
+          <h2 className="font-display text-4xl md:text-5xl">Process</h2>
+          <EditorialPhoto
+            id="collab"
+            sizes="100vw"
+            ratio="aspect-[3/2]"
+            className="mt-8"
+          />
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((step) => (
               <li key={step.n}>
                 <p className="font-display text-3xl text-accent-ink">{step.n}</p>
@@ -248,10 +277,13 @@ function Home() {
 
       <section id="results" className="dark-surface scroll-mt-20 bg-ink py-20 md:py-28">
         <div className="site-wrap">
-          <div className="grid items-center gap-8 md:grid-cols-12">
-            <h2 className="font-display text-4xl text-on-ink md:col-span-6 md:text-5xl">Results</h2>
-            <EditorialPhoto id="chartLaptop" sizes={heroPhotoSizes} className="md:col-span-6" />
-          </div>
+          <h2 className="font-display text-4xl text-on-ink md:text-5xl">Results</h2>
+          <EditorialPhoto
+            id="chartLaptop"
+            sizes="100vw"
+            ratio="aspect-[3/2]"
+            className="mt-8"
+          />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {marketingResults.map((item) => (
               <article
@@ -312,8 +344,14 @@ function Home() {
         id="contact"
         className="dark-surface scroll-mt-20 border-t border-ink-line bg-ink py-20 md:py-28"
       >
-        <div className="site-wrap grid items-center gap-10 md:grid-cols-12">
-          <div className="md:col-span-7">
+        <div className="site-wrap">
+          <EditorialPhoto
+            id="officeCall"
+            sizes="100vw"
+            ratio="aspect-[3/2]"
+            className="mb-10"
+          />
+          <div className="max-w-3xl">
             <h2 className="font-display text-4xl text-on-ink md:text-5xl">
               Have a project in mind? Let's talk.
             </h2>
@@ -334,7 +372,6 @@ function Home() {
               Usually replies within an hour on WhatsApp
             </p>
           </div>
-          <EditorialPhoto id="officeCall" sizes={heroPhotoSizes} className="md:col-span-5" />
         </div>
       </section>
     </SiteShell>

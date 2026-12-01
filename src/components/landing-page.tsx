@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { CtaStrip } from "@/components/cta-strip";
-import { EditorialPhoto } from "@/components/editorial-photo";
 import { JsonLd } from "@/components/json-ld";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { landings, type Landing, type LandingPath } from "@/lib/landing";
-import { heroPhotoSizes, landingPhoto } from "@/lib/stock-photos";
+import { landingPhoto } from "@/lib/stock-photos";
 import { breadcrumbJson, faqPageJson, pageHead, serviceJson } from "@/lib/seo";
-import { projects, site } from "@/lib/site";
+import { projects } from "@/lib/site";
 
 export function landingHead(path: LandingPath) {
   const l: Landing = landings[path];
@@ -30,31 +30,21 @@ export function LandingPage({ path }: { path: LandingPath }) {
       <JsonLd data={serviceJson(l.serviceName, l.path, l.description, l.areaServed)} />
       <JsonLd data={faqPageJson(l.faqs)} />
       <JsonLd data={breadcrumbJson(crumbs)} />
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap grid items-center gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-7">
-            <p className="text-sm tracking-widest text-accent uppercase">{l.eyebrow}</p>
-            <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">{l.h1}</h1>
-            <p className="mt-4 text-base text-on-ink-muted md:text-lg">{l.intro}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild variant="lime" size="lg">
-                <Link to="/contact">Get a quote</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <a href={site.whatsapp} target="_blank" rel="noreferrer">
-                  WhatsApp {site.phoneDisplay}
-                </a>
-              </Button>
-            </div>
+      <PageHero photo={landingPhoto[path]} priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
+          <p className="text-sm tracking-widest text-accent uppercase">{l.eyebrow}</p>
+          <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">{l.h1}</h1>
+          <p className="mt-4 text-base text-on-ink-muted md:text-lg">{l.intro}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild variant="lime" size="lg">
+              <Link to="/contact">Get a quote</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/case-studies">See case studies</Link>
+            </Button>
           </div>
-          <EditorialPhoto
-            id={landingPhoto[path]}
-            sizes={heroPhotoSizes}
-            priority
-            className="md:col-span-5"
-          />
         </div>
-      </section>
+      </PageHero>
 
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid gap-4 md:grid-cols-2">

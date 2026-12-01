@@ -1,13 +1,12 @@
 import { CtaStrip } from "@/components/cta-strip";
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { EditorialPhoto } from "@/components/editorial-photo";
+import { PageHero } from "@/components/page-hero";
 import { FeaturedProjects } from "@/components/featured-projects";
 import { ProjectCard } from "@/components/project-card";
 import { SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/seo";
 import { projects, type ProjectCategory } from "@/lib/site";
-import { heroPhotoSizes } from "@/lib/stock-photos";
 import { cn } from "@/lib/utils";
 
 const filters = ["All", "Web Development", "E-commerce", "Brand & Growth"] as const;
@@ -35,26 +34,26 @@ function PortfolioPage() {
 
   return (
     <SiteShell>
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap grid items-center gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-7">
-            <p className="text-sm tracking-widest text-accent uppercase">Work</p>
-            <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
-              Selected work: 40+ live projects
-            </h1>
-            <p className="mt-4 text-base text-on-ink-muted md:text-lg">
-              Live products across education, hospitality, home services, commerce, and growth. Open
-              any card to visit the site.
-            </p>
-          </div>
-          <EditorialPhoto
-            id="handsCode"
-            sizes={heroPhotoSizes}
-            priority
-            className="md:col-span-5"
-          />
+      <PageHero photo="videoEdit" priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
+          <p className="text-sm tracking-widest text-accent uppercase">Work</p>
+          <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
+            Selected work: 40+ live projects
+          </h1>
+          <p className="mt-4 text-base text-on-ink-muted md:text-lg">
+            Live products across education, hospitality, home services, commerce, and growth. Open
+            any card to visit the site.
+          </p>
+          <p className="mt-4">
+            <a
+              href="/case-studies"
+              className="inline-flex min-h-11 items-center text-base text-accent underline underline-offset-4"
+            >
+              Read the case studies
+            </a>
+          </p>
         </div>
-      </section>
+      </PageHero>
 
       <FeaturedProjects showFacts={false} />
 

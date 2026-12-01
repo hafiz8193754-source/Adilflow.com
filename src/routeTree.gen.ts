@@ -21,6 +21,8 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
+import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
 import { Route as DubaiAiAutomationAgencyRouteImport } from './routes/dubai.ai-automation-agency'
 import { Route as ServicesAiAutomationAgencyRouteImport } from './routes/services_.ai-automation-agency'
 import { Route as ServicesAiChatbotDevelopmentRouteImport } from './routes/services_.ai-chatbot-development'
@@ -90,6 +92,16 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaseStudiesIndexRoute = CaseStudiesIndexRouteImport.update({
+  id: '/case-studies/',
+  path: '/case-studies/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseStudiesSlugRoute = CaseStudiesSlugRouteImport.update({
+  id: '/case-studies/$slug',
+  path: '/case-studies/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DubaiAiAutomationAgencyRoute = DubaiAiAutomationAgencyRouteImport.update({
   id: '/dubai/ai-automation-agency',
   path: '/dubai/ai-automation-agency',
@@ -146,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/dubai/ai-automation-agency': typeof DubaiAiAutomationAgencyRoute
   '/services/ai-automation-agency': typeof ServicesAiAutomationAgencyRoute
   '/services/ai-chatbot-development': typeof ServicesAiChatbotDevelopmentRoute
@@ -155,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/uk-europe/ai-automation-agency': typeof UkEuropeAiAutomationAgencyRoute
   '/us/ai-automation-agency': typeof UsAiAutomationAgencyRoute
   '/blog/': typeof BlogIndexRoute
+  '/case-studies/': typeof CaseStudiesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -168,6 +182,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/dubai/ai-automation-agency': typeof DubaiAiAutomationAgencyRoute
   '/services/ai-automation-agency': typeof ServicesAiAutomationAgencyRoute
   '/services/ai-chatbot-development': typeof ServicesAiChatbotDevelopmentRoute
@@ -177,6 +192,7 @@ export interface FileRoutesByTo {
   '/uk-europe/ai-automation-agency': typeof UkEuropeAiAutomationAgencyRoute
   '/us/ai-automation-agency': typeof UsAiAutomationAgencyRoute
   '/blog': typeof BlogIndexRoute
+  '/case-studies': typeof CaseStudiesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -191,6 +207,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/dubai/ai-automation-agency': typeof DubaiAiAutomationAgencyRoute
   '/services_/ai-automation-agency': typeof ServicesAiAutomationAgencyRoute
   '/services_/ai-chatbot-development': typeof ServicesAiChatbotDevelopmentRoute
@@ -200,6 +217,7 @@ export interface FileRoutesById {
   '/uk-europe/ai-automation-agency': typeof UkEuropeAiAutomationAgencyRoute
   '/us/ai-automation-agency': typeof UsAiAutomationAgencyRoute
   '/blog/': typeof BlogIndexRoute
+  '/case-studies/': typeof CaseStudiesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -215,6 +233,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/chat'
     | '/blog/$slug'
+    | '/case-studies/$slug'
     | '/dubai/ai-automation-agency'
     | '/services/ai-automation-agency'
     | '/services/ai-chatbot-development'
@@ -224,6 +243,7 @@ export interface FileRouteTypes {
     | '/uk-europe/ai-automation-agency'
     | '/us/ai-automation-agency'
     | '/blog/'
+    | '/case-studies/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -237,6 +257,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/chat'
     | '/blog/$slug'
+    | '/case-studies/$slug'
     | '/dubai/ai-automation-agency'
     | '/services/ai-automation-agency'
     | '/services/ai-chatbot-development'
@@ -246,6 +267,7 @@ export interface FileRouteTypes {
     | '/uk-europe/ai-automation-agency'
     | '/us/ai-automation-agency'
     | '/blog'
+    | '/case-studies'
   id:
     | '__root__'
     | '/'
@@ -259,6 +281,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/api/chat'
     | '/blog/$slug'
+    | '/case-studies/$slug'
     | '/dubai/ai-automation-agency'
     | '/services_/ai-automation-agency'
     | '/services_/ai-chatbot-development'
@@ -268,6 +291,7 @@ export interface FileRouteTypes {
     | '/uk-europe/ai-automation-agency'
     | '/us/ai-automation-agency'
     | '/blog/'
+    | '/case-studies/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -282,6 +306,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ApiChatRoute: typeof ApiChatRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
   DubaiAiAutomationAgencyRoute: typeof DubaiAiAutomationAgencyRoute
   ServicesAiAutomationAgencyRoute: typeof ServicesAiAutomationAgencyRoute
   ServicesAiChatbotDevelopmentRoute: typeof ServicesAiChatbotDevelopmentRoute
@@ -291,6 +316,7 @@ export interface RootRouteChildren {
   UkEuropeAiAutomationAgencyRoute: typeof UkEuropeAiAutomationAgencyRoute
   UsAiAutomationAgencyRoute: typeof UsAiAutomationAgencyRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  CaseStudiesIndexRoute: typeof CaseStudiesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -379,6 +405,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/case-studies/': {
+      id: '/case-studies/'
+      path: '/case-studies'
+      fullPath: '/case-studies/'
+      preLoaderRoute: typeof CaseStudiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-studies/$slug': {
+      id: '/case-studies/$slug'
+      path: '/case-studies/$slug'
+      fullPath: '/case-studies/$slug'
+      preLoaderRoute: typeof CaseStudiesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dubai/ai-automation-agency': {
       id: '/dubai/ai-automation-agency'
       path: '/dubai/ai-automation-agency'
@@ -450,6 +490,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ApiChatRoute: ApiChatRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CaseStudiesSlugRoute: CaseStudiesSlugRoute,
   DubaiAiAutomationAgencyRoute: DubaiAiAutomationAgencyRoute,
   ServicesAiAutomationAgencyRoute: ServicesAiAutomationAgencyRoute,
   ServicesAiChatbotDevelopmentRoute: ServicesAiChatbotDevelopmentRoute,
@@ -459,6 +500,7 @@ const rootRouteChildren: RootRouteChildren = {
   UkEuropeAiAutomationAgencyRoute: UkEuropeAiAutomationAgencyRoute,
   UsAiAutomationAgencyRoute: UsAiAutomationAgencyRoute,
   BlogIndexRoute: BlogIndexRoute,
+  CaseStudiesIndexRoute: CaseStudiesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

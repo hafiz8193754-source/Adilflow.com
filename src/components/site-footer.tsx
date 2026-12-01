@@ -5,6 +5,7 @@ import { serviceCatalog } from "@/lib/seo";
 
 const explore = [
   { to: "/portfolio" as const, label: "Work" },
+  { to: "/case-studies" as const, label: "Case studies" },
   { to: "/services" as const, label: "Services" },
   { to: "/about" as const, label: "About" },
   { to: "/pricing" as const, label: "Pricing" },

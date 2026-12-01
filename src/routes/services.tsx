@@ -1,20 +1,16 @@
 import { CtaStrip } from "@/components/cta-strip";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { AiVideos } from "@/components/ai-videos";
+import { CaseStudyCard } from "@/components/case-study-card";
 import { EditorialPhoto } from "@/components/editorial-photo";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
 import { offerCatalogJson, pageHead, serviceCatalog } from "@/lib/seo";
-import {
-  agentAutomation,
-  caseStudies,
-  homeServices,
-  moreServices,
-  process,
-  stack,
-} from "@/lib/site";
-import { cardPhotoSizes, heroPhotoSizes, photoForService } from "@/lib/stock-photos";
+import { caseStudies as realCaseStudies, homeCaseStudySlugs } from "@/lib/case-studies";
+import { agentAutomation, homeServices, moreServices, process, stack } from "@/lib/site";
+import { cardPhotoSizes, photoForService } from "@/lib/stock-photos";
 
 const services = [...homeServices, ...moreServices];
 
@@ -33,33 +29,32 @@ function ServicesPage() {
   return (
     <SiteShell>
       <JsonLd data={offerCatalogJson} />
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap grid items-center gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-7">
-            <p className="text-sm tracking-widest text-accent uppercase">Services</p>
-            <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
-              AI automation, web development, SEO and ads
-            </h1>
-            <p className="mt-4 text-base text-on-ink-muted md:text-lg">
-              From marketing to development to AI automation — scoped as one engagement, or as a
-              precise slice of it.
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {serviceCatalog.map((item) => (
-                <li key={item.path}>
-                  <a
-                    href={item.path}
-                    className="inline-flex min-h-11 items-center rounded-full border border-ink-line px-4 text-sm text-on-ink hover:border-accent hover:text-accent"
-                  >
-                    {item.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <EditorialPhoto id="collab" sizes={heroPhotoSizes} priority className="md:col-span-5" />
+      <PageHero photo="codeLaptop" priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
+          <p className="text-sm tracking-widest text-accent uppercase">Services</p>
+          <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
+            AI automation, web development, SEO and ads
+          </h1>
+          <p className="mt-4 text-base text-on-ink-muted md:text-lg">
+            From marketing to development to AI automation — scoped as one engagement, or as a
+            precise slice of it.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {serviceCatalog.map((item) => (
+              <li key={item.path}>
+                <a
+                  href={item.path}
+                  className="inline-flex min-h-11 items-center rounded-full border border-ink-line px-4 text-sm text-on-ink hover:border-accent hover:text-accent"
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="site-wrap mt-8">
+      </PageHero>
+      <section className="dark-surface bg-ink pb-16">
+        <div className="site-wrap">
           <div className="rounded-2xl border border-accent/40 bg-ink-raised p-6 md:p-8">
             <p className="text-sm tracking-widest text-accent uppercase">
               {agentAutomation.eyebrow}
@@ -97,7 +92,7 @@ function ServicesPage() {
                   <EditorialPhoto
                     id={photo}
                     sizes={cardPhotoSizes}
-                    ratio="aspect-[16/9] md:aspect-[3/2]"
+                    ratio="aspect-[3/2]"
                     className="rounded-none border-0"
                   />
                 ) : null}
@@ -135,30 +130,24 @@ function ServicesPage() {
         </div>
       </section>
 
-      <section className="dark-surface bg-ink py-16 md:py-24">
+      <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap">
-          <h2 className="font-display text-4xl text-on-ink">How the work compounds</h2>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {caseStudies.map((study) => (
-              <article
-                key={study.slug}
-                className="rounded-2xl border border-ink-line bg-ink-raised p-6"
-              >
-                <p className="text-sm tracking-widest text-accent uppercase">{study.sector}</p>
-                <h3 className="mt-2 font-display text-2xl text-on-ink">{study.title}</h3>
-                <p className="mt-1 text-sm text-on-ink-muted">{study.client}</p>
-                <p className="mt-3 text-base text-on-ink-muted">{study.body}</p>
-                <ul className="mt-4 space-y-2">
-                  {study.metrics.map((metric) => (
-                    <li key={metric.label} className="text-base text-on-ink">
-                      <span className="font-display text-2xl text-accent">{metric.value}</span>{" "}
-                      {metric.label}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+          <h2 className="font-display text-4xl">Case studies</h2>
+          <p className="mt-4 max-w-2xl text-base text-muted">
+            Live projects, with the brief and what was built. No estimated performance numbers.
+          </p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {homeCaseStudySlugs.map((slug) => {
+              const study = realCaseStudies.find((item) => item.slug === slug)!;
+              return <CaseStudyCard key={slug} study={study} />;
+            })}
           </div>
+          <Link
+            to="/case-studies"
+            className="mt-8 inline-flex min-h-11 items-center text-base font-medium underline decoration-fg/30 underline-offset-4"
+          >
+            All case studies
+          </Link>
         </div>
       </section>
 

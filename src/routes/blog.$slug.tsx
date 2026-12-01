@@ -4,7 +4,7 @@ import { EditorialPhoto } from "@/components/editorial-photo";
 import { JsonLd } from "@/components/json-ld";
 import { SiteShell } from "@/components/site-shell";
 import { getPost } from "@/lib/blog-posts";
-import { heroPhotoSizes, photoForPost } from "@/lib/stock-photos";
+import { photoForPost } from "@/lib/stock-photos";
 import { ORIGIN, SHARE_IMAGE, breadcrumbJson, faqPageJson, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -89,11 +89,20 @@ function BlogPostPage() {
               })}
             </time>
           </p>
-          {photo ? (
-            <EditorialPhoto id={photo} sizes={heroPhotoSizes} priority className="mt-8" />
-          ) : null}
         </div>
       </section>
+      {photo ? (
+        <div className="dark-surface bg-ink pb-16">
+          <div className="site-wrap">
+            <EditorialPhoto
+              id={photo}
+              sizes="(min-width: 768px) 72rem, 100vw"
+              ratio="aspect-[3/2]"
+              priority
+            />
+          </div>
+        </div>
+      ) : null}
       <section className="bg-cream py-16 text-fg md:py-20">
         <article
           className="blog-prose site-wrap max-w-3xl"

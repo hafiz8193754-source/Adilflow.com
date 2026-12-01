@@ -10,6 +10,7 @@ function isNavActive(pathname: string, to: (typeof nav)[number]["to"]) {
   const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
   if (to === "/services") return path === "/services" || path.startsWith("/services/");
   if (to === "/blog") return path === "/blog" || path.startsWith("/blog/");
+  if (to === "/portfolio") return path === "/portfolio" || path.startsWith("/case-studies");
   return path === to;
 }
 

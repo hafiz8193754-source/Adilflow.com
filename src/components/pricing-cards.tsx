@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { EditorialPhoto } from "@/components/editorial-photo";
 import { Button } from "@/components/ui/button";
-import { heroPhotoSizes } from "@/lib/stock-photos";
 import { pricingServices, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -76,21 +75,20 @@ export function PricingSection({
   return (
     <section id="pricing" className="dark-surface scroll-mt-20 bg-ink py-20 text-on-ink md:py-28">
       <div className="site-wrap">
-        <div className="grid items-center gap-8 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <p className="text-sm tracking-widest text-accent uppercase">Pricing</p>
-            <H className="mt-3 font-display text-4xl md:text-5xl">
-              {heading === "h1"
-                ? "Pricing for web, AI automation and marketing"
-                : "Priced to your market, quoted to your brief"}
-            </H>
-            <p className="mt-4 max-w-2xl text-base text-on-ink-muted md:text-lg">{pricingNote}</p>
-          </div>
+        <div>
+          <p className="text-sm tracking-widest text-accent uppercase">Pricing</p>
+          <H className="mt-3 font-display text-4xl md:text-5xl">
+            {heading === "h1"
+              ? "Pricing for web, AI automation and marketing"
+              : "Priced to your market, quoted to your brief"}
+          </H>
+          <p className="mt-4 max-w-2xl text-base text-on-ink-muted md:text-lg">{pricingNote}</p>
           <EditorialPhoto
             id="meeting"
-            sizes={heroPhotoSizes}
+            sizes="100vw"
             priority={imagePriority}
-            className="md:col-span-5"
+            ratio="aspect-[3/2]"
+            className="mt-8"
           />
         </div>
         <div className="mt-10">

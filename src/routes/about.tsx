@@ -3,10 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { ExperienceFacts } from "@/components/featured-projects";
 import { EditorialPhoto } from "@/components/editorial-photo";
+import { PageHero } from "@/components/page-hero";
 import { ResponsiveImage } from "@/components/responsive-image";
 import { SiteShell } from "@/components/site-shell";
 import { portraitSources } from "@/lib/images";
-import { heroPhotoSizes } from "@/lib/stock-photos";
 import { JsonLd } from "@/components/json-ld";
 import { pageHead, personJson } from "@/lib/seo";
 import { awards, beyond, education, journey, site, skillGroups, traits } from "@/lib/site";
@@ -26,8 +26,8 @@ export function AboutPage() {
   return (
     <SiteShell>
       <JsonLd data={personJson} />
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap max-w-3xl">
+      <PageHero photo="designScreens" priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">About</p>
           <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
             Muhammad Adil, founder of Adilflow
@@ -36,19 +36,19 @@ export function AboutPage() {
             {site.role}. {site.remote}.
           </p>
         </div>
-      </section>
+      </PageHero>
 
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid items-start gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
+          <div className="md:col-span-5">
             <ResponsiveImage
               sources={portraitSources}
-              sizes="(min-width: 768px) 280px, 80vw"
+              sizes="(min-width: 768px) 30rem, 100vw"
               alt="Portrait of Muhammad Adil"
-              className="aspect-[260/285] w-full max-w-[260px] rounded-2xl object-cover object-top"
+              className="aspect-[260/285] w-full rounded-2xl object-cover object-top"
             />
           </div>
-          <div className="md:col-span-8">
+          <div className="md:col-span-7">
             <p className="text-base leading-relaxed text-muted">
               Results-driven full stack developer and digital marketer. I started in digital
               marketing in 2019 and have been building websites since 2022 — multi-platform
@@ -82,9 +82,15 @@ export function AboutPage() {
       </section>
 
       <section className="dark-surface bg-ink py-16 md:py-24">
-        <div className="site-wrap grid items-start gap-10 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <h2 className="font-display text-4xl text-on-ink">The path here</h2>
+        <div className="site-wrap">
+          <h2 className="font-display text-4xl text-on-ink">The path here</h2>
+          <EditorialPhoto
+            id="handsCode"
+            sizes="100vw"
+            ratio="aspect-[3/2]"
+            className="mt-8"
+          />
+          <div className="mt-10 max-w-3xl">
             <ol className="mt-10">
               {journey.map((item) => (
                 <li
@@ -100,20 +106,12 @@ export function AboutPage() {
               ))}
             </ol>
           </div>
-          <EditorialPhoto
-            id="meeting"
-            sizes={heroPhotoSizes}
-            className="md:col-span-5 md:sticky md:top-24"
-          />
         </div>
       </section>
 
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap">
-          <div className="grid items-center gap-8 md:grid-cols-12">
-            <h2 className="font-display text-4xl md:col-span-6">Skills & technologies</h2>
-            <EditorialPhoto id="handsCode" sizes={heroPhotoSizes} className="md:col-span-6" />
-          </div>
+          <h2 className="font-display text-4xl">Skills & technologies</h2>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {skillGroups.map((group) => (
               <div key={group.label}>
