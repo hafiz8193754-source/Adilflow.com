@@ -291,13 +291,8 @@ function ContactPage() {
               href={`mailto:${site.email}`}
             />
             <div className="rounded-2xl border border-line bg-card p-5">
-              <p className="text-base font-medium">Location</p>
-              <address className="mt-1 text-base not-italic text-accent-ink">
-                Adilflow · {site.addressLine}
-                <br />
-                <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
-              </address>
-              <p className="mt-1 text-sm text-muted">Remote · {site.remote}</p>
+              <p className="text-base font-medium">Remote</p>
+              <p className="mt-1 text-base text-accent-ink">{site.remote}</p>
               <p className="mt-1 text-sm text-muted">
                 Replies by email or WhatsApp, around your time zone.
               </p>

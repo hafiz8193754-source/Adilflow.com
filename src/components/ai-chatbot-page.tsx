@@ -146,7 +146,7 @@ const chatbotFaqs = [
     a: "The timeline is agreed in the proposal before work starts. It depends on how many channels you need and how much of your content the assistant has to learn.",
   },
   {
-    q: "Do you work with clients outside Pakistan?",
+    q: "Do you work with clients worldwide?",
     a: "Yes. I work remotely with clients in the US, UK, Europe and the UAE, by email and WhatsApp, around your time zone.",
   },
 ] as const;

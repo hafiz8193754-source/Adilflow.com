@@ -9,7 +9,7 @@ export const chatKnowledge = `
 Identity
 - Adilflow is Muhammad Adil's agency and portfolio brand. Live site: https://www.adilflow.com
 - Muhammad Adil is a full stack developer (custom and WordPress), AI automation specialist and digital marketer.
-- Based in Lahore, Punjab, Pakistan. Works remotely with clients in the United States, the United Kingdom, Europe, the UAE and worldwide.
+- Works remotely with clients in the United States, the United Kingdom, Europe, the UAE and worldwide.
 - Email: ${site.email}. Phone and WhatsApp: ${site.phoneDisplay}. Contact page: https://www.adilflow.com/contact
 - Privacy policy: https://www.adilflow.com/privacy. Terms: https://www.adilflow.com/terms.
 - The contact page says email replies within 24 hours. The WhatsApp card says he usually replies within an hour.

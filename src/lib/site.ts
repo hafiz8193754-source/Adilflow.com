@@ -11,15 +11,6 @@ export const site = {
   whatsappBase: "https://wa.me/447878268504",
   availability: "Available for new projects",
   remote: "Working with clients worldwide",
-  address: {
-    street: "Office 504B, Auriga Centre, Main Boulevard, Gulberg II",
-    locality: "Lahore",
-    region: "Punjab",
-    postalCode: "54660",
-    country: "PK",
-    countryName: "Pakistan",
-  },
-  addressLine: "Lahore, Punjab, Pakistan",
 } as const;
 
 export const socials = {
