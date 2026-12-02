@@ -171,11 +171,11 @@ function Home() {
           <p className="mt-5 max-w-xl text-base text-muted">
             A closer look at live work: the brief, what was built, and the site you can visit.
           </p>
-          <div className="mt-14 grid items-start gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="mt-14 grid items-start gap-12 lg:grid-cols-12 lg:items-stretch lg:gap-8">
             {featuredStudies[0] ? (
               <CaseStudyFeature study={featuredStudies[0]} large />
             ) : null}
-            <div className="grid content-start gap-12 lg:col-span-5">
+            <div className="grid content-start gap-12 lg:col-span-5 lg:h-full lg:gap-8">
               {featuredStudies.slice(1).map((study) => (
                 <CaseStudyFeature key={study.slug} study={study} />
               ))}
@@ -409,36 +409,46 @@ function CaseStudyFeature({
   large?: boolean;
 }) {
   return (
-    <article className={large ? "lg:col-span-7" : undefined}>
+    <article className={large ? "flex flex-col lg:col-span-7 lg:h-full lg:min-h-0" : "flex flex-col"}>
       <Link
         to="/case-studies/$slug"
         params={{ slug: study.slug }}
-        className="group block overflow-hidden rounded-sm shadow-[0_22px_50px_-32px_rgba(7,11,20,0.85)] ring-1 ring-fg/10"
+        className={
+          large
+            ? "group relative block overflow-hidden rounded-sm shadow-[0_22px_50px_-32px_rgba(7,11,20,0.85)] ring-1 ring-fg/10 lg:min-h-0 lg:flex-1"
+            : "group block overflow-hidden rounded-sm shadow-[0_22px_50px_-32px_rgba(7,11,20,0.85)] ring-1 ring-fg/10"
+        }
       >
         <ResponsiveImage
           sources={study.image}
           sizes={large ? "(min-width: 1024px) 42rem, 100vw" : "(min-width: 1024px) 28rem, 100vw"}
           alt={`Screenshot of the ${study.client} website`}
-          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className={
+            large
+              ? "aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto lg:[object-position:left_top]"
+              : "aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          }
         />
       </Link>
-      <p className="mt-5 text-[11px] tracking-[0.22em] text-gold-ink uppercase">{study.industry}</p>
-      <h3 className={large ? "mt-2 font-display text-4xl leading-none" : "mt-2 font-display text-3xl leading-none"}>
+      <div className="shrink-0 pt-5">
+        <p className="text-[11px] tracking-[0.22em] text-gold-ink uppercase">{study.industry}</p>
+        <h3 className={large ? "mt-2 font-display text-4xl leading-none" : "mt-2 font-display text-3xl leading-none"}>
+          <Link
+            to="/case-studies/$slug"
+            params={{ slug: study.slug }}
+            className="hover:text-gold-ink"
+          >
+            {study.client}
+          </Link>
+        </h3>
         <Link
           to="/case-studies/$slug"
           params={{ slug: study.slug }}
-          className="hover:text-gold-ink"
+          className="mt-4 inline-flex min-h-11 items-center text-sm tracking-wide underline decoration-gold/50 underline-offset-4"
         >
-          {study.client}
+          Read the case study
         </Link>
-      </h3>
-      <Link
-        to="/case-studies/$slug"
-        params={{ slug: study.slug }}
-        className="mt-4 inline-flex min-h-11 items-center text-sm tracking-wide underline decoration-gold/50 underline-offset-4"
-      >
-        Read the case study
-      </Link>
+      </div>
     </article>
   );
 }
