@@ -5,10 +5,12 @@ import { stockPhotos, type StockId } from "@/lib/stock-photos";
 export function PageHero({
   photo,
   priority = false,
+  grain = false,
   children,
 }: {
   photo: StockId;
   priority?: boolean;
+  grain?: boolean;
   children: ReactNode;
 }) {
   const image = stockPhotos[photo];
@@ -39,6 +41,7 @@ export function PageHero({
         }}
         aria-hidden="true"
       />
+      {grain ? <div className="hero-grain absolute inset-0" aria-hidden="true" /> : null}
       <div className="relative">{children}</div>
       <p className="relative site-wrap mt-2 pb-2 text-right text-[11px] leading-snug text-on-ink">
         Stock photo · {image.photographer} / Pexels

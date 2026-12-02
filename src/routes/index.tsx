@@ -6,9 +6,9 @@ import { FeaturedProjects } from "@/components/featured-projects";
 import { GuaranteesSection } from "@/components/guarantees";
 import { PricingSection } from "@/components/pricing-cards";
 import { ProjectCard } from "@/components/project-card";
-import { CaseStudyCard } from "@/components/case-study-card";
 import { EditorialPhoto } from "@/components/editorial-photo";
 import { PageHero } from "@/components/page-hero";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { caseStudies, homeCaseStudySlugs } from "@/lib/case-studies";
@@ -57,32 +57,30 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const selected = homeProjectOrder.map((slug) => projects.find((item) => item.slug === slug)!);
+  const featuredStudies = homeCaseStudySlugs.map(
+    (slug) => caseStudies.find((item) => item.slug === slug)!,
+  );
+  const quietStats = heroStats.filter((item) => !item.label.toLowerCase().includes("example"));
 
   return (
     <SiteShell>
       <JsonLd data={faqPageJson(faqs)} />
-      <PageHero photo="heroWorkspace" priority>
-        <div className="site-wrap pt-8 pb-3 md:pt-7 md:pb-2">
+      <PageHero photo="heroWorkspace" priority grain>
+        <div className="home-rise site-wrap pt-10 pb-4 md:pt-16 md:pb-8">
           <div className="max-w-3xl" data-keep-clear>
-            <p className="flex items-center gap-2 text-sm tracking-widest text-on-ink uppercase">
-              <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            <p className="text-[11px] tracking-[0.28em] text-[#d7c4a3] uppercase">
               Available for new projects · Working with clients worldwide
             </p>
-            <h1 className="mt-3 font-display text-4xl leading-[1.08] text-on-ink sm:text-5xl xl:text-[3.15rem]">
+            <h1 className="mt-6 font-display text-[2.7rem] leading-[0.98] tracking-[-0.02em] text-on-ink sm:text-6xl xl:text-[4.4rem] xl:leading-[0.94]">
               AI automation and websites{" "}
               <em className="text-accent italic">that win you clients</em>
             </h1>
-            <p className="mt-3 max-w-xl text-base leading-snug text-on-ink-muted">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-on-ink-muted">
               I'm Muhammad Adil, founder of Adilflow. I design, build and scale high-converting
               websites, AI workflows and SEO & paid-media funnels for businesses in the US, UK,
               Europe and the Gulf — one accountable partner instead of three vendors.
             </p>
-            <p className="mt-3 max-w-xl border-l-2 border-accent pl-4 text-base leading-snug font-medium text-on-ink">
-              I can convert any digital workflow into automation through AI agents — Meta ads,
-              Google ads, LinkedIn ads and TikTok ads campaigns, web development, social media
-              marketing, video generation, and any other digital work your team does today.
-            </p>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button asChild variant="lime" size="lg">
                 <Link to="/contact">Get a quote</Link>
               </Button>
@@ -90,25 +88,27 @@ function Home() {
                 <Link to="/case-studies">See case studies</Link>
               </Button>
             </div>
-            <p className="mt-2 text-base">
+            <p className="mt-3 text-base">
               <a
                 href={site.whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center text-on-ink underline decoration-on-ink/40 underline-offset-4 hover:text-accent hover:decoration-accent"
+                className="inline-flex min-h-11 items-center text-on-ink underline decoration-on-ink/30 underline-offset-4 hover:text-accent hover:decoration-accent"
               >
                 Prefer chat? Message me on WhatsApp
               </a>
             </p>
           </div>
           <div
-            className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/15 pt-4 md:mt-4 md:grid-cols-4"
+            className="mt-8 grid max-w-xl grid-cols-2 gap-8 border-t border-white/20 pt-5 md:mt-12 md:pt-6"
             data-keep-clear
           >
-            {heroStats.map((item) => (
+            {quietStats.map((item) => (
               <div key={item.label}>
-                <p className="font-display text-3xl text-on-ink md:text-4xl">{item.value}</p>
-                <p className="mt-1 text-sm text-on-ink-muted">{item.label}</p>
+                <p className="font-display text-4xl tracking-tight text-on-ink">{item.value}</p>
+                <p className="mt-1 text-xs tracking-[0.16em] text-on-ink-muted uppercase">
+                  {item.label}
+                </p>
               </div>
             ))}
           </div>
@@ -116,16 +116,20 @@ function Home() {
       </PageHero>
 
       <section
-        className="dark-surface border-y border-ink-line bg-ink py-8"
+        className="dark-surface overflow-hidden border-y border-white/10 bg-ink py-7"
         aria-label="Selected clients and projects"
       >
-        <div className="site-wrap">
-          <h2 className="text-center text-sm tracking-widest text-on-ink-muted uppercase">
-            Selected clients and projects
-          </h2>
-          <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3">
-            {clientNames.map((name) => (
-              <li key={name} className="text-sm text-on-ink">
+        <h2 className="site-wrap text-[11px] tracking-[0.28em] text-[#d7c4a3] uppercase">
+          Selected clients and projects
+        </h2>
+        <div className="client-marquee mt-5">
+          <ul className="client-track">
+            {[...clientNames, ...clientNames].map((name, index) => (
+              <li
+                key={`${name}-${index}`}
+                aria-hidden={index >= clientNames.length ? true : undefined}
+                className="font-display text-2xl tracking-tight whitespace-nowrap text-on-ink/80"
+              >
                 {name}
               </li>
             ))}
@@ -133,24 +137,71 @@ function Home() {
         </div>
       </section>
 
+      <section className="bg-cream py-20 text-fg md:py-28">
+        <div className="site-wrap max-w-3xl">
+          <p className="font-display text-3xl leading-snug md:text-[2.6rem] md:leading-[1.15]">
+            I can convert any digital workflow into automation through AI agents — Meta ads, Google
+            ads, LinkedIn ads and TikTok ads campaigns, web development, social media marketing,
+            video generation, and any other digital work your team does today.
+          </p>
+        </div>
+      </section>
+
       <FeaturedProjects />
 
       <section
         id="case-studies"
-        className="scroll-mt-20 border-t border-line bg-cream py-20 text-fg md:py-28"
+        className="scroll-mt-20 border-t border-line bg-cream py-24 text-fg md:py-32"
       >
         <div className="site-wrap">
-          <h2 className="font-display text-4xl leading-tight md:text-5xl">Case studies</h2>
-          <p className="mt-4 max-w-2xl text-base text-muted">
+          <p className="text-[11px] tracking-[0.28em] text-accent-ink uppercase">Selected work</p>
+          <h2 className="mt-3 max-w-xl font-display text-5xl leading-[0.98] md:text-6xl">
+            Case studies
+          </h2>
+          <p className="mt-5 max-w-xl text-base text-muted">
             A closer look at live work: the brief, what was built, and the site you can visit.
           </p>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {homeCaseStudySlugs.map((slug) => {
-              const study = caseStudies.find((item) => item.slug === slug)!;
-              return <CaseStudyCard key={slug} study={study} />;
-            })}
+          <div className="mt-14 grid items-start gap-14 lg:grid-cols-12 lg:gap-x-10">
+            {featuredStudies.map((study, index) => (
+              <article
+                key={study.slug}
+                className={index === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:col-start-8"}
+              >
+                <Link
+                  to="/case-studies/$slug"
+                  params={{ slug: study.slug }}
+                  className="group block overflow-hidden"
+                >
+                  <ResponsiveImage
+                    sources={study.image}
+                    sizes={index === 0 ? "(min-width: 1024px) 42rem, 100vw" : "(min-width: 1024px) 28rem, 100vw"}
+                    alt={`Screenshot of the ${study.client} website`}
+                    className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  />
+                </Link>
+                <p className="mt-5 text-[11px] tracking-[0.22em] text-muted uppercase">
+                  {study.industry}
+                </p>
+                <h3 className="mt-2 font-display text-4xl leading-none">
+                  <Link
+                    to="/case-studies/$slug"
+                    params={{ slug: study.slug }}
+                    className="hover:text-accent-ink"
+                  >
+                    {study.client}
+                  </Link>
+                </h3>
+                <Link
+                  to="/case-studies/$slug"
+                  params={{ slug: study.slug }}
+                  className="mt-4 inline-flex min-h-11 items-center text-sm tracking-wide underline decoration-fg/25 underline-offset-4"
+                >
+                  Read the case study
+                </Link>
+              </article>
+            ))}
           </div>
-          <div className="mt-8">
+          <div className="mt-12">
             <Link
               to="/case-studies"
               className="inline-flex min-h-11 items-center text-base font-medium text-fg underline decoration-fg/30 underline-offset-4"
@@ -192,22 +243,19 @@ function Home() {
       <section id="services" className="dark-surface scroll-mt-20 bg-ink py-20 md:py-28">
         <div className="site-wrap">
           <h2 className="font-display text-4xl text-on-ink md:text-5xl">Services</h2>
-          <div className="mt-8 rounded-2xl border border-accent/40 bg-ink-raised p-6 md:p-8">
-            <p className="text-sm tracking-widest text-accent uppercase">
+          <div className="mt-10 border-t border-white/15 pt-8">
+            <p className="text-[11px] tracking-[0.28em] text-[#d7c4a3] uppercase">
               {agentAutomation.eyebrow}
             </p>
-            <h3 className="mt-2 font-display text-3xl text-on-ink md:text-4xl">
+            <h3 className="mt-3 max-w-3xl font-display text-4xl leading-tight text-on-ink md:text-5xl">
               {agentAutomation.title}
             </h3>
-            <p className="mt-3 max-w-3xl text-base text-on-ink-muted md:text-lg">
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-on-ink-muted">
               {agentAutomation.body}
             </p>
-            <ul className="mt-5 flex flex-wrap gap-2">
+            <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {agentAutomation.areas.map((area) => (
-                <li
-                  key={area}
-                  className="rounded-full border border-ink-line px-3 py-1 text-sm text-on-ink"
-                >
+                <li key={area} className="border-t border-white/15 py-3 text-sm text-on-ink">
                   {area}
                 </li>
               ))}
@@ -223,8 +271,8 @@ function Home() {
                   key={service.slug}
                   className={
                     featured
-                      ? "overflow-hidden rounded-2xl border border-ink-line bg-ink-raised md:col-span-2 md:grid md:grid-cols-2"
-                      : "overflow-hidden rounded-2xl border border-ink-line bg-ink-raised"
+                      ? "overflow-hidden rounded-lg border border-white/10 bg-ink md:col-span-2 md:grid md:grid-cols-2"
+                      : "overflow-hidden rounded-lg border border-white/10 bg-ink"
                   }
                 >
                   {photo ? (
@@ -266,18 +314,13 @@ function Home() {
       <section id="process" className="scroll-mt-20 bg-cream py-20 text-fg md:py-28">
         <div className="site-wrap">
           <h2 className="font-display text-4xl md:text-5xl">Process</h2>
-          <EditorialPhoto
-            id="collab"
-            sizes="100vw"
-            ratio="aspect-[3/2]"
-            className="mt-8"
-          />
-          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <EditorialPhoto id="collab" sizes="100vw" ratio="aspect-[2/1]" className="mt-10 rounded-lg" />
+          <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((step) => (
-              <li key={step.n}>
+              <li key={step.n} className="border-t border-line pt-5">
                 <p className="font-display text-3xl text-accent-ink">{step.n}</p>
-                <h3 className="mt-2 text-base font-medium">{step.title}</h3>
-                <p className="mt-2 text-base text-muted">{step.body}</p>
+                <h3 className="mt-3 font-display text-2xl">{step.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-muted">{step.body}</p>
               </li>
             ))}
           </ol>
@@ -287,21 +330,15 @@ function Home() {
       <section id="results" className="dark-surface scroll-mt-20 bg-ink py-20 md:py-28">
         <div className="site-wrap">
           <h2 className="font-display text-4xl text-on-ink md:text-5xl">Results</h2>
-          <EditorialPhoto
-            id="chartLaptop"
-            sizes="100vw"
-            ratio="aspect-[3/2]"
-            className="mt-8"
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 divide-y divide-white/15 border-y border-white/15">
             {marketingResults.map((item) => (
               <article
                 key={item.label}
-                className="rounded-2xl border border-ink-line bg-ink-raised p-6"
+                className="grid gap-2 py-7 md:grid-cols-12 md:items-baseline md:gap-8"
               >
-                <p className="font-display text-5xl text-accent">{item.value}</p>
-                <h3 className="mt-3 text-base font-medium text-on-ink">{item.label}</h3>
-                <p className="mt-2 text-base text-on-ink-muted">{item.note}</p>
+                <p className="font-display text-4xl text-on-ink md:col-span-3">{item.value}</p>
+                <h3 className="text-base font-medium text-on-ink md:col-span-3">{item.label}</h3>
+                <p className="text-base text-on-ink-muted md:col-span-6">{item.note}</p>
               </article>
             ))}
           </div>
@@ -311,21 +348,18 @@ function Home() {
       <section className="bg-cream py-20 text-fg md:py-28">
         <div className="site-wrap">
           <h2 className="font-display text-4xl md:text-5xl">What partners say</h2>
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-12 md:grid-cols-3">
             {testimonials.map((item) => (
-              <figure
-                key={item.name}
-                className="flex flex-col rounded-2xl border border-line bg-card p-6"
-              >
-                <blockquote className="flex-1 text-base leading-relaxed">“{item.quote}”</blockquote>
-                <figcaption className="mt-6 border-t border-line pt-4">
+              <figure key={item.name} className="border-t border-line pt-6">
+                <blockquote className="font-display text-2xl leading-snug">“{item.quote}”</blockquote>
+                <figcaption className="mt-6">
                   <p className="font-medium">{item.name}</p>
                   <p className="text-sm text-muted">{item.role}</p>
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1 inline-flex min-h-11 items-center text-base underline decoration-fg/30 underline-offset-4"
+                    className="mt-1 inline-flex min-h-11 items-center text-sm underline decoration-fg/30 underline-offset-4"
                   >
                     Visit website
                   </a>
