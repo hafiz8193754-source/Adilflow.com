@@ -483,7 +483,7 @@ export const homeCaseStudySlugs = [
 
 /** Featured studies first, then every other study in its existing order. */
 export function orderedCaseStudies() {
-  const rank = new Map(homeCaseStudySlugs.map((slug, index) => [slug, index]));
+  const rank = new Map<string, number>(homeCaseStudySlugs.map((slug, index) => [slug, index]));
   return caseStudies
     .map((study, index) => ({ study, index }))
     .sort((a, b) => {

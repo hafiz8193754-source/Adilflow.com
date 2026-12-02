@@ -140,17 +140,19 @@ export function FeaturedProjects({
   headingLevel = "h2",
   showFacts = true,
   eyebrowClassName = "text-sm tracking-widest text-accent-ink",
+  sectionClassName = "scroll-mt-20 bg-cream py-16 text-fg md:py-24",
 }: {
   headingLevel?: "h1" | "h2";
   showFacts?: boolean;
   eyebrowClassName?: string;
+  sectionClassName?: string;
 }) {
   const Heading = headingLevel;
   return (
     <section
       id="featured"
       aria-labelledby="featured-heading"
-      className="scroll-mt-20 bg-cream py-16 text-fg md:py-24"
+      className={sectionClassName}
     >
       <div className="site-wrap">
         <p className={`${eyebrowClassName} uppercase`}>Featured live projects</p>

@@ -147,17 +147,10 @@ function Home() {
         </div>
       </section>
 
-      <section className="border-t border-gold/30 bg-cream py-20 text-fg md:py-28">
-        <div className="site-wrap max-w-3xl">
-          <p className="font-display text-3xl leading-snug md:text-[2.6rem] md:leading-[1.15]">
-            I can convert any digital workflow into automation through AI agents — Meta ads, Google
-            ads, LinkedIn ads and TikTok ads campaigns, web development, social media marketing,
-            video generation, and any other digital work your team does today.
-          </p>
-        </div>
-      </section>
-
-      <FeaturedProjects eyebrowClassName="text-[11px] tracking-[0.32em] text-gold-ink" />
+      <FeaturedProjects
+        eyebrowClassName="text-[11px] tracking-[0.32em] text-gold-ink"
+        sectionClassName="scroll-mt-20 bg-cream pt-8 pb-16 text-fg md:pt-10 md:pb-24"
+      />
 
       <section
         id="case-studies"
