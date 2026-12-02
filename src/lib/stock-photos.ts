@@ -2,7 +2,7 @@
  * Pexels stock photography used as section art.
  * These are not photos of Muhammad Adil, the Adilflow team, an Adilflow office, or named clients.
  * No Pakistan, Lahore, or local-street imagery is included.
- * Photographer credit is also shown on each image.
+ * Photographer names stay in this file and are not rendered on the site.
  */
 import type { LandingPath } from "@/lib/landing";
 
