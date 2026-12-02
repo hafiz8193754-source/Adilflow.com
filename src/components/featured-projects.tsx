@@ -1,5 +1,7 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ResponsiveImage } from "@/components/responsive-image";
+import { projectCaseStudySlug } from "@/lib/case-studies";
 import { projectSources } from "@/lib/images";
 import { experience, featuredProjects, type FeaturedProject } from "@/lib/site";
 
@@ -69,7 +71,18 @@ function FeaturedCard({ project, headingLevel }: { project: FeaturedProject; hea
 
         {project.note ? <p className="mt-4 text-base text-muted">{project.note}</p> : null}
 
-        <div className="mt-auto pt-5">
+        <div className="mt-auto flex flex-col items-start gap-1 pt-5">
+          {project.slug in projectCaseStudySlug ? (
+            <Link
+              to="/case-studies/$slug"
+              params={{
+                slug: projectCaseStudySlug[project.slug as keyof typeof projectCaseStudySlug],
+              }}
+              className="inline-flex min-h-11 items-center text-base font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-fg"
+            >
+              Read the case study
+            </Link>
+          ) : null}
           {project.href ? (
             <a
               href={project.href}

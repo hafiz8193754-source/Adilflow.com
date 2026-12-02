@@ -1,5 +1,7 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { ResponsiveImage } from "@/components/responsive-image";
+import { projectCaseStudySlug } from "@/lib/case-studies";
 import { projectSources } from "@/lib/images";
 import type { Project } from "@/lib/site";
 
@@ -26,6 +28,15 @@ export function ProjectCard({
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-2xl leading-tight">{label ?? project.title}</h3>
         <p className="mt-2 flex-1 text-base text-muted">{project.description}</p>
+        {project.slug in projectCaseStudySlug ? (
+          <Link
+            to="/case-studies/$slug"
+            params={{ slug: projectCaseStudySlug[project.slug as keyof typeof projectCaseStudySlug] }}
+            className="mt-4 inline-flex min-h-11 items-center text-base font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-fg"
+          >
+            Read the case study
+          </Link>
+        ) : null}
         <a
           href={project.href}
           target="_blank"

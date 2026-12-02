@@ -26,10 +26,9 @@ export type CaseStudy = {
 const shot = (key: keyof typeof projectSources) => projectSources[key];
 
 /**
- * Facts are copied from src/lib/site.ts (projects / featuredProjects) or, for
- * Learn Quran With Kifayat, from the existing screenshot
- * public/images/projects/kafayat-1200.webp. Nothing here is a new client,
- * quote, logo, or performance number.
+ * Facts come from src/lib/site.ts, existing screenshots in
+ * public/images/projects/, or the project's own public homepage.
+ * Nothing here is a new client, quote, logo, or performance number.
  */
 export const caseStudies = [
   {
@@ -197,7 +196,277 @@ export const caseStudies = [
     stack: ["React", "Vite", "Framer Motion", "Schema.org SEO"],
     outcome: "A credible public-facing presence with destination storytelling.",
   },
+  {
+    slug: "peptide-dosage-info",
+    client: "Peptide Dosage Info",
+    industry: "Research reference site",
+    liveHref: "https://peptidedosageinfo.com/",
+    liveLabel: "peptidedosageinfo.com",
+    image: shot("peptide-dosage-info"),
+    summary:
+      "Case study: the Peptide Dosage Info reference, with class browsing and research-only framing.",
+    challenge:
+      "An educational, research-only peptide reference — searchable by class, with strengths, unit conversions, and recorded side effects. Not medical advice.",
+    built: [
+      "Class browsing, including Metabolic, Recovery, Hormone signaling, Longevity, Cognitive, and Immune",
+      "Search across the reference",
+      "Research-only framing throughout",
+    ],
+    stack: ["React", "Vercel"],
+    outcome: "Searchable, category-led reference UX with research-only framing throughout.",
+  },
+  {
+    slug: "nb-fashion",
+    client: "NB Fashion",
+    industry: "Wedding and occasion wear",
+    liveHref: "https://nbfashion.shop/",
+    liveLabel: "nbfashion.shop",
+    image: shot("nbfashion"),
+    summary:
+      "Case study: the NB Fashion shop, with bridal collections, a cart, and a path from lookbook to order.",
+    challenge:
+      "A storefront for hand-embroidered wedding fashion — collections, craftsmanship, and a path from lookbook to order without friction.",
+    built: [
+      "Shop, About, FAQs, Blog, and Contact pages",
+      "Featured bridal and party-wear collections, including hand embroidery",
+      "Cart, wishlist, and product compare",
+    ],
+    stack: ["WordPress"],
+    outcome: "Catalogue UX and product storytelling for a heritage fashion label.",
+  },
+  {
+    slug: "al-bashar-store",
+    client: "Al Bashar Store",
+    industry: "Consumer electronics retail",
+    liveHref: "https://albasharstore.com/",
+    liveLabel: "albasharstore.com",
+    image: shot("albashar"),
+    summary:
+      "Case study: the Al Bashar Store, with headphones, speakers, earbuds, watches, and checkout.",
+    challenge:
+      "An online electronics store for headphones, earbuds, speakers, and wearables — merchandised to compare, trust, and check out on mobile.",
+    built: [
+      "Category browsing for watches, headphones, speakers, and earbuds",
+      "Product search, cart, wishlist, and checkout",
+      "About and Contact pages",
+    ],
+    stack: ["WordPress"],
+    outcome: "Product-first commerce with secure checkout and search-ready copy.",
+  },
+  {
+    slug: "ferienwohnung-fiescheralp",
+    client: "Ferienwohnung Fiescheralp",
+    industry: "Alpine holiday apartment, Switzerland",
+    liveHref: "https://ferienwohnung.godigitalhost.com",
+    liveLabel: "ferienwohnung.godigitalhost.com",
+    image: shot("fiescher"),
+    summary:
+      "Case study: the Ferienwohnung Fiescheralp site, with the apartment, amenities, booking, and contact.",
+    challenge:
+      "A hospitality site for a ski-in apartment at 2,200 m — photography, seasonality, and booking information presented with editorial calm.",
+    built: [
+      "Pages for the apartment, amenities, availability and booking, and experiences",
+      "A reviews page and a contact path",
+      "Homepage framing for a stay directly on the ski run and hiking trail",
+    ],
+    stack: [],
+    outcome: "A destination-grade stay page for an alpine rental.",
+  },
+  {
+    slug: "tikmove",
+    client: "TikMove",
+    industry: "TikTok Shop growth partner",
+    liveHref: "https://www.tikmove.com/",
+    liveLabel: "tikmove.com",
+    image: shot("tikmove"),
+    summary:
+      "Case study: the TikMove site, with services, an FAQ, and a path to a strategy call or WhatsApp.",
+    challenge:
+      "A sharp marketing site for a TikTok Shop growth partner — positioning, proof, and a direct path from interest to a strategy conversation.",
+    built: [
+      "Home, Services, Case Studies, About, and Contact pages",
+      "A services section and an FAQ",
+      "Booking a call and a WhatsApp conversation from the page",
+    ],
+    stack: ["React"],
+    outcome:
+      "Agency-grade narrative, high-contrast visual system, and conversion-led landing structure.",
+  },
+  {
+    slug: "team-pat-the-roc",
+    client: "Team Pat The Roc",
+    industry: "Sports and entertainment brand",
+    liveHref: "https://teampattheroc.com",
+    liveLabel: "teampattheroc.com",
+    image: shot("patroc"),
+    summary:
+      "Case study: the Team Pat The Roc site, with teams, tryouts, training, merchandise, and registration.",
+    challenge:
+      "A brand site for a sports and entertainment team — identity, story, and a direct line to the community around the name.",
+    built: [
+      "Home, About, Tryouts, Teams, Training, Merchandise, and Contact pages",
+      "Registration for tryouts and for the girls and boys teams",
+      "Social links and a contact path",
+    ],
+    stack: ["WordPress"],
+    outcome: "A memorable public presence with clear brand hierarchy.",
+  },
+  {
+    slug: "ai-aunties",
+    client: "AI Aunties",
+    industry: "AI product studio",
+    liveHref: "https://aiaunties.com/",
+    liveLabel: "aiaunties.com",
+    image: shot("aiaunties"),
+    summary:
+      "Case study: the AI Aunties site, with digital workers, project delivery, and a way to describe the gap.",
+    challenge:
+      "A product marketing site for an AI studio — positioning the offer with restraint so the product, not the decoration, does the talking.",
+    built: [
+      "Pages for Digital Workers, Governed Project Delivery, and Strategic Consultancy",
+      "A path to build a digital worker and to describe the gap",
+      "About, Partners, Insights, and Connect",
+    ],
+    stack: ["WordPress"],
+    outcome: "A focused, high-clarity presence for an AI brand.",
+  },
+  {
+    slug: "psco",
+    client: "PSCO",
+    industry: "Clinical oncology society",
+    liveHref: "https://home.psco.com.pk/",
+    liveLabel: "home.psco.com.pk",
+    image: shot("psco"),
+    summary:
+      "Case study: the PSCO site, with membership, the ONCO program, abstracts, and member login.",
+    challenge:
+      "A public site for a clinical oncology society — membership, scientific programs, and a way for members to sign in.",
+    built: [
+      "About, Research and Development, Membership, and Contact",
+      "ONCO program pages and an abstract submission path",
+      "Member login and a dashboard",
+    ],
+    stack: [],
+    outcome: "Clear information architecture for a multi-part public organisation.",
+  },
+  {
+    slug: "visit-amargosa",
+    client: "Visit Amargosa",
+    industry: "Destination marketing, USA",
+    liveHref: "https://visitamargosa.com/",
+    liveLabel: "visitamargosa.com",
+    image: shot("amargosa"),
+    summary: "Case study: the Visit Amargosa destination site.",
+    challenge:
+      "A destination site for Amargosa — places to go, reasons to stay, and a visitor-facing narrative for a desert town.",
+    built: ["A visitor-facing destination presence", "Practical visitor information alongside the place story"],
+    stack: [],
+    outcome: "Tourism storytelling with practical visitor information.",
+  },
+  {
+    slug: "urke-gartneri",
+    client: "Urke Gartneri",
+    industry: "Horticulture, Norway",
+    liveHref: "https://urkegartneri.no/",
+    liveLabel: "urkegartneri.no",
+    image: shot("urke"),
+    summary:
+      "Case study: the Urke Gartneri site, with the nursery, its produce, and a contact path.",
+    challenge:
+      "A Norwegian nursery site — plants, seasons, and a horticulture business presented with Scandinavian restraint.",
+    built: [
+      "Home, About, and Services and products pages",
+      "A homepage for the greenhouse nursery, including tomatoes, cucumbers, and summer flowers",
+      "A contact path",
+    ],
+    stack: ["WordPress"],
+    outcome: "A clean, local-first web presence for a Nordic grower.",
+  },
+  {
+    slug: "birahvis-farm",
+    client: "Birahvis Farm",
+    industry: "Organic farm powders",
+    liveHref: "https://birahvis.com",
+    liveLabel: "birahvis.com",
+    image: shot("birahvis"),
+    summary:
+      "Case study: the Birahvis Farm shop for chikoo, papaya, and moringa powders.",
+    challenge:
+      "A farm-to-shelf store for organic chikoo, papaya, and moringa powders — grown, harvested, and processed on the farm.",
+    built: [
+      "A shop for fruit powders, moringa powder, chikoo powder, and papaya powder",
+      "About, blog, and contact pages",
+      "Farm-grown, chemical-free framing on the homepage",
+    ],
+    stack: ["WordPress"],
+    outcome: "Product credibility and a direct-to-consumer catalogue.",
+  },
+  {
+    slug: "probuilt-window-screens",
+    client: "ProBuilt Window Screens",
+    industry: "Window screen contractor, USA",
+    liveHref: "https://probuiltwindowscreens.godigitalhost.com/",
+    liveLabel: "probuiltwindowscreens.godigitalhost.com",
+    image: shot("probuilt"),
+    summary:
+      "Case study: the ProBuilt Window Screens site, with repair, custom screens, service areas, and a quote form.",
+    challenge:
+      "A trades site for window screen repair and installation — services, coverage, and a straightforward estimate request.",
+    built: [
+      "Pages for window screen repair, custom screens, types and frames, and service areas",
+      "A quote form with name, phone, email, and message",
+      "About and Contact",
+    ],
+    stack: ["WordPress"],
+    outcome: "Service structure that matches how homeowners actually enquire.",
+  },
+  {
+    slug: "hammad-trade-store",
+    client: "Hammad Trade Store",
+    industry: "General merchandise retail",
+    liveHref: "https://hammadtrade.shop/",
+    liveLabel: "hammadtrade.shop",
+    image: shot("hammad"),
+    summary:
+      "Case study: the Hammad Trade Store, with category browsing, search, and a cart.",
+    challenge:
+      "A multi-category trade storefront — catalogue structure, product pages, and a checkout path built for repeat retail orders.",
+    built: [
+      "Home, About, Shop, Blog, and Contact",
+      "Category browsing, including beverages, biscuits and snacks, breads and bakery, breakfast and dairy, and frozen foods",
+      "Product search and a cart",
+    ],
+    stack: [],
+    outcome: "A working shop with clear merchandising and mobile commerce.",
+  },
 ] as const satisfies readonly CaseStudy[];
+
+/** Portfolio project slug → case study slug. */
+export const projectCaseStudySlug = {
+  "falak-raj": "falak-raj-studio",
+  onyx: "onyx-research",
+  metax: "metax-payments",
+  "nad-go": "nadgo",
+  inzimation: "inzimation-edu",
+  saucedo: "saucedo-pools",
+  "peptide-dosage-info": "peptide-dosage-info",
+  nbfashion: "nb-fashion",
+  albashar: "al-bashar-store",
+  fiescher: "ferienwohnung-fiescheralp",
+  ptpc: "ptpc",
+  "ptpc-com": "ptpc",
+  nadgo: "nadgo",
+  "onyx-featured": "onyx-research",
+  tikmove: "tikmove",
+  patroc: "team-pat-the-roc",
+  aiaunties: "ai-aunties",
+  psco: "psco",
+  amargosa: "visit-amargosa",
+  urke: "urke-gartneri",
+  birahvis: "birahvis-farm",
+  probuilt: "probuilt-window-screens",
+  hammad: "hammad-trade-store",
+} as const satisfies Record<string, CaseStudySlug>;
 
 export type CaseStudySlug = (typeof caseStudies)[number]["slug"];
 

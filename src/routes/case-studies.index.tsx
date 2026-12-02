@@ -41,7 +41,7 @@ function CaseStudiesPage() {
         </div>
       </PageHero>
       <section className="bg-cream py-16 text-fg md:py-24">
-        <div className="site-wrap grid gap-5 md:grid-cols-2">
+        <div className="site-wrap grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((study) => (
             <CaseStudyCard key={study.slug} study={study} />
           ))}
