@@ -415,7 +415,7 @@ function CaseStudyFeature({
         params={{ slug: study.slug }}
         className={
           large
-            ? "group relative block overflow-hidden rounded-sm shadow-[0_22px_50px_-32px_rgba(7,11,20,0.85)] ring-1 ring-fg/10 lg:min-h-0 lg:flex-1"
+            ? "group relative block overflow-hidden rounded-sm bg-card shadow-[0_22px_50px_-32px_rgba(7,11,20,0.85)] ring-1 ring-fg/10 lg:flex lg:min-h-0 lg:flex-1 lg:items-center lg:justify-center lg:p-3"
             : "group block overflow-hidden rounded-sm shadow-[0_22px_50px_-32px_rgba(7,11,20,0.85)] ring-1 ring-fg/10"
         }
       >
@@ -425,7 +425,7 @@ function CaseStudyFeature({
           alt={`Screenshot of the ${study.client} website`}
           className={
             large
-              ? "aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] lg:absolute lg:inset-0 lg:h-full lg:aspect-auto lg:[object-position:left_top]"
+              ? "aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:aspect-auto lg:h-auto lg:max-h-full lg:w-full lg:object-contain lg:object-center"
               : "aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           }
         />
