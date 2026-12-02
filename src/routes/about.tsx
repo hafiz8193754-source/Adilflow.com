@@ -133,7 +133,7 @@ export function AboutPage() {
       </section>
 
       <section className="dark-surface bg-ink py-16 md:py-24">
-        <div className="site-wrap grid gap-5 md:grid-cols-2">
+        <div className="site-wrap grid items-start gap-5 md:grid-cols-2">
           <article className="rounded-2xl border border-ink-line bg-ink-raised p-6">
             <h2 className="font-display text-3xl text-on-ink">Education</h2>
             <ul className="mt-5 space-y-5">

@@ -805,11 +805,6 @@ export const education = [
     org: "Bahauddin Zakariya University",
     meta: "CGPA 3.79 / 4 — First Division",
   },
-  {
-    title: "F.Sc. (Pre-Medical)",
-    org: "BZU",
-    meta: "792 / 1100 — First Division",
-  },
 ] as const;
 
 export const awards = [
