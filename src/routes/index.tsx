@@ -171,15 +171,10 @@ function Home() {
           <p className="mt-5 max-w-xl text-base text-muted">
             A closer look at live work: the brief, what was built, and the site you can visit.
           </p>
-          <div className="mt-14 flex flex-col gap-14 lg:gap-16">
-            {featuredStudies[0] ? (
-              <CaseStudyFeature study={featuredStudies[0]} featured />
-            ) : null}
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-8">
-              {featuredStudies.slice(1).map((study) => (
-                <CaseStudyFeature key={study.slug} study={study} />
-              ))}
-            </div>
+          <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-14">
+            {featuredStudies.map((study) => (
+              <CaseStudyFeature key={study.slug} study={study} />
+            ))}
           </div>
           <div className="mt-12">
             <Link
@@ -401,13 +396,7 @@ function Home() {
   );
 }
 
-function CaseStudyFeature({
-  study,
-  featured = false,
-}: {
-  study: (typeof caseStudies)[number];
-  featured?: boolean;
-}) {
+function CaseStudyFeature({ study }: { study: (typeof caseStudies)[number] }) {
   return (
     <article>
       <Link
@@ -417,20 +406,14 @@ function CaseStudyFeature({
       >
         <ResponsiveImage
           sources={study.image}
-          sizes={featured ? "(min-width: 1024px) 72rem, 100vw" : "(min-width: 1024px) 36rem, 100vw"}
+          sizes="(min-width: 1024px) 36rem, 100vw"
           alt={`Screenshot of the ${study.client} website`}
           className="aspect-[16/10] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       </Link>
       <div className="pt-5">
         <p className="text-[11px] tracking-[0.22em] text-gold-ink uppercase">{study.industry}</p>
-        <h3
-          className={
-            featured
-              ? "mt-2 font-display text-4xl leading-none md:text-5xl"
-              : "mt-2 font-display text-3xl leading-none"
-          }
-        >
+        <h3 className="mt-2 font-display text-3xl leading-none md:text-4xl">
           <Link
             to="/case-studies/$slug"
             params={{ slug: study.slug }}

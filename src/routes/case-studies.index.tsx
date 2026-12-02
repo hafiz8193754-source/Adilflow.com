@@ -4,7 +4,7 @@ import { CtaStrip } from "@/components/cta-strip";
 import { PageHero } from "@/components/page-hero";
 import { JsonLd } from "@/components/json-ld";
 import { SiteShell } from "@/components/site-shell";
-import { caseStudies } from "@/lib/case-studies";
+import { orderedCaseStudies } from "@/lib/case-studies";
 import { breadcrumbJson, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/case-studies/")({
@@ -42,7 +42,7 @@ function CaseStudiesPage() {
       </PageHero>
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((study) => (
+          {orderedCaseStudies().map((study) => (
             <CaseStudyCard key={study.slug} study={study} />
           ))}
         </div>

@@ -136,7 +136,7 @@ function ServicesPage() {
           <p className="mt-4 max-w-2xl text-base text-muted">
             Live projects, with the brief and what was built. No estimated performance numbers.
           </p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
             {homeCaseStudySlugs.map((slug) => {
               const study = realCaseStudies.find((item) => item.slug === slug)!;
               return <CaseStudyCard key={slug} study={study} />;

@@ -475,7 +475,21 @@ export function getCaseStudy(slug: string) {
 }
 
 export const homeCaseStudySlugs = [
-  "falak-raj-studio",
-  "inzimation-edu",
-  "learn-quran-with-kifayat",
+  "nadgo",
+  "onyx-research",
+  "metax-payments",
+  "ptpc",
 ] as const;
+
+/** Featured studies first, then every other study in its existing order. */
+export function orderedCaseStudies() {
+  const rank = new Map(homeCaseStudySlugs.map((slug, index) => [slug, index]));
+  return caseStudies
+    .map((study, index) => ({ study, index }))
+    .sort((a, b) => {
+      const left = rank.get(a.study.slug) ?? homeCaseStudySlugs.length + a.index;
+      const right = rank.get(b.study.slug) ?? homeCaseStudySlugs.length + b.index;
+      return left - right;
+    })
+    .map((item) => item.study);
+}

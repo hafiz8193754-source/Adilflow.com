@@ -10,6 +10,19 @@ import { projects, type ProjectCategory } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const filters = ["All", "Web Development", "E-commerce", "Brand & Growth"] as const;
+const leadProjectSlugs = ["nad-go", "onyx", "metax", "ptpc"] as const;
+
+function withLeadProjectsFirst(list: readonly (typeof projects)[number][]) {
+  const rank = new Map<string, number>(leadProjectSlugs.map((slug, index) => [slug, index]));
+  return list
+    .map((project, index) => ({ project, index }))
+    .sort((a, b) => {
+      const left = rank.get(a.project.slug) ?? leadProjectSlugs.length + a.index;
+      const right = rank.get(b.project.slug) ?? leadProjectSlugs.length + b.index;
+      return left - right;
+    })
+    .map((item) => item.project);
+}
 
 export const Route = createFileRoute("/portfolio")({
   component: PortfolioPage,
@@ -24,13 +37,13 @@ export const Route = createFileRoute("/portfolio")({
 
 function PortfolioPage() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-  const list = useMemo(
-    () =>
+  const list = useMemo(() => {
+    const filtered =
       filter === "All"
         ? projects
-        : projects.filter((project) => project.category === (filter as ProjectCategory)),
-    [filter],
-  );
+        : projects.filter((project) => project.category === (filter as ProjectCategory));
+    return withLeadProjectsFirst(filtered);
+  }, [filter]);
 
   return (
     <SiteShell>

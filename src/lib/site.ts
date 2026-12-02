@@ -253,44 +253,6 @@ export type FeaturedProject = {
  */
 export const featuredProjects: readonly FeaturedProject[] = [
   {
-    slug: "falak-raj",
-    title: "Falak Raj Studio",
-    domain: "falakraj.com",
-    href: "https://falakraj.com",
-    image: "falak-raj",
-    recent: false,
-    overview:
-      "An editorial luxury storefront for a couture bridal and made-to-measure pret atelier — curated collection showcases, a bespoke lookbook, and a direct WhatsApp path for orders and consultations.",
-    role: "Full Stack Developer (Custom)",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
-    features: [
-      "Curated collection showcases, including Bridals '26",
-      "Bespoke lookbook presentation",
-      "Direct WhatsApp order and consultation flow",
-      "Instagram and Facebook integration",
-      "Responsive, mobile-first layout",
-    ],
-  },
-  {
-    slug: "ptpc-com",
-    title: "PTPC — Pakistan Tourism Promotion Council",
-    domain: "ptpctourism.com",
-    href: "https://ptpctourism.com/",
-    image: "featured-ptpc",
-    recent: true,
-    overview:
-      "A large tourism portal for Pakistan: destinations, cities, religious and heritage sites, transport, food and culture, organised into fourteen travel categories with trip-planning tools built in.",
-    role: "Full Stack Developer (Custom & WordPress)",
-    stack: ["React", "Vite", "Framer Motion", "Schema.org SEO"],
-    features: [
-      "Mega-menu across 14 travel categories plus city and place guides",
-      "Interactive region map of Pakistan with highlights per region",
-      "“Build your own itinerary” tool: pick interests and days, get a route, send it on WhatsApp",
-      "Sample 3, 7 and 14-day itineraries and e-Visa guidance",
-      "AI trip assistant, dark mode, news & events, hero slider",
-    ],
-  },
-  {
     slug: "nadgo",
     title: "NadGo",
     domain: "nad-go.com",
@@ -326,6 +288,43 @@ export const featuredProjects: readonly FeaturedProject[] = [
       "Product catalogue with bestseller / latest / specials tabs, wishlist and cart",
       "Trader (B2B) login and wholesale supply application",
       "“Check Code” product authenticity lookup and quality & testing pages",
+    ],
+  },
+  {
+    slug: "metax",
+    title: "MetaX Payments",
+    domain: "metaxpayments.com",
+    href: "https://www.metaxpayments.com/",
+    image: "metax",
+    recent: false,
+    overview:
+      "A trust-first fintech site for a global payments platform — business and personal accounts, multi-currency rails (GBP Faster Payments, EUR SEPA Instant, USD ACH/SWIFT, AED accounts), live FX rates, and a clear path to opening a business account.",
+    role: "Full Stack Developer (Custom)",
+    stack: ["Custom Web", "Fintech UX", "Lead Capture"],
+    features: [
+      "Business and personal account journeys",
+      "Multi-currency rails: GBP Faster Payments, EUR SEPA Instant, USD ACH/SWIFT, and AED accounts",
+      "Live FX rates",
+      "A path to open a business account",
+    ],
+  },
+  {
+    slug: "ptpc-com",
+    title: "PTPC — Pakistan Tourism Promotion Council",
+    domain: "ptpctourism.com",
+    href: "https://ptpctourism.com/",
+    image: "featured-ptpc",
+    recent: true,
+    overview:
+      "A large tourism portal for Pakistan: destinations, cities, religious and heritage sites, transport, food and culture, organised into fourteen travel categories with trip-planning tools built in.",
+    role: "Full Stack Developer (Custom & WordPress)",
+    stack: ["React", "Vite", "Framer Motion", "Schema.org SEO"],
+    features: [
+      "Mega-menu across 14 travel categories plus city and place guides",
+      "Interactive region map of Pakistan with highlights per region",
+      "“Build your own itinerary” tool: pick interests and days, get a route, send it on WhatsApp",
+      "Sample 3, 7 and 14-day itineraries and e-Visa guidance",
+      "AI trip assistant, dark mode, news & events, hero slider",
     ],
   },
 ];
