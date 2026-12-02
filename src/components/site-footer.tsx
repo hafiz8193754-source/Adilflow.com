@@ -29,11 +29,11 @@ export function SiteFooter() {
           <address className="mt-5 text-sm not-italic text-on-ink">
             Adilflow{showPlace ? ` · ${site.addressLine}` : ""}
             <br />
-            <a href={`tel:${site.phoneTel}`} className="hover:text-accent">
+            <a href={`tel:${site.phoneTel}`} className="hover:text-gold">
               {site.phoneDisplay}
             </a>{" "}
             ·{" "}
-            <a href={`mailto:${site.email}`} className="hover:text-accent">
+            <a href={`mailto:${site.email}`} className="hover:text-gold">
               {site.email}
             </a>
           </address>
@@ -51,7 +51,7 @@ export function SiteFooter() {
                   href={href}
                   target="_blank"
                   rel="noreferrer me"
-                  className="inline-flex min-h-11 items-center text-on-ink-muted hover:text-accent"
+                  className="inline-flex min-h-11 items-center text-on-ink-muted hover:text-gold"
                 >
                   {label}
                 </a>
@@ -66,7 +66,7 @@ export function SiteFooter() {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-gold"
                 >
                   {item.label}
                 </Link>
@@ -77,7 +77,7 @@ export function SiteFooter() {
                 <Link
                   to="/"
                   hash={item.hash}
-                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-gold"
                 >
                   {item.label}
                 </Link>
@@ -86,7 +86,7 @@ export function SiteFooter() {
             <li>
               <Link
                 to="/services/ai-chatbot-development"
-                className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-gold"
               >
                 Chatbots
               </Link>
@@ -100,7 +100,7 @@ export function SiteFooter() {
               <li key={item.path}>
                 <a
                   href={item.path}
-                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-gold"
                 >
                   {item.name}
                 </a>
@@ -117,7 +117,7 @@ export function SiteFooter() {
               <li key={href}>
                 <a
                   href={href}
-                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                  className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-gold"
                 >
                   {label}
                 </a>
@@ -131,7 +131,7 @@ export function SiteFooter() {
                 href={site.whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-gold"
               >
                 WhatsApp {site.phoneDisplay}
               </a>
@@ -139,7 +139,7 @@ export function SiteFooter() {
             <li>
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-accent"
+                className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-gold"
               >
                 {site.email}
               </a>
@@ -150,10 +150,10 @@ export function SiteFooter() {
       <div className="site-wrap flex flex-wrap items-center justify-between gap-3 border-t border-ink-line py-5 text-sm text-on-ink-muted">
         <p>© {new Date().getFullYear()} Adilflow. All rights reserved.</p>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
-          <Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-accent">
+          <Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-gold">
             Privacy Policy
           </Link>
-          <Link to="/terms" className="inline-flex min-h-11 items-center hover:text-accent">
+          <Link to="/terms" className="inline-flex min-h-11 items-center hover:text-gold">
             Terms of Service
           </Link>
         </nav>

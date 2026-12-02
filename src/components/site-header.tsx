@@ -62,7 +62,7 @@ export function SiteHeader() {
                   className={cn(
                     "inline-flex min-h-11 items-center px-2.5 text-sm text-on-ink-muted hover:text-on-ink",
                     active &&
-                      "text-on-ink underline decoration-accent decoration-2 underline-offset-[10px]",
+                      "text-on-ink underline decoration-gold decoration-2 underline-offset-[10px]",
                   )}
                 >
                   {item.label}
@@ -105,7 +105,7 @@ export function SiteHeader() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "inline-flex min-h-11 items-center border-b border-ink-line text-base text-on-ink",
-                    active && "text-accent",
+                    active && "text-gold",
                   )}
                 >
                   {item.label}

@@ -17,8 +17,8 @@ function sources(file: string): readonly [Source, Source] {
 
 export const stockPhotos = {
   /**
-   * Home hero background. Not a photo of Muhammad Adil or a client.
-   * https://www.pexels.com/photo/eyeglasses-in-front-of-laptop-577585/
+   * Home hero background. Not a photo of Muhammad Adil, the team, or a client.
+   * https://www.pexels.com/photo/low-angle-photography-of-high-rise-building-3316916/
    */
   heroWorkspace: {
     sources: [
@@ -26,8 +26,8 @@ export const stockPhotos = {
       { src: "/images/stock/hero-workspace-1280.webp", w: 1280, h: 720 },
       { src: "/images/stock/hero-workspace-1920.webp", w: 1920, h: 1080 },
     ],
-    photographer: "Kevin Ku",
-    alt: "Stock photo of eyeglasses in front of monitors showing code",
+    photographer: "David Underland",
+    alt: "Stock photo of a dark glass building corner",
   },
   /** https://www.pexels.com/photo/computer-coding-on-a-computer-screen-6424589/ */
   codeLaptop: {

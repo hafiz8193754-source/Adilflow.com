@@ -139,9 +139,11 @@ export function ExperienceFacts({ tone = "light" }: { tone?: "light" | "dark" })
 export function FeaturedProjects({
   headingLevel = "h2",
   showFacts = true,
+  eyebrowClassName = "text-sm tracking-widest text-accent-ink",
 }: {
   headingLevel?: "h1" | "h2";
   showFacts?: boolean;
+  eyebrowClassName?: string;
 }) {
   const Heading = headingLevel;
   return (
@@ -151,7 +153,7 @@ export function FeaturedProjects({
       className="scroll-mt-20 bg-cream py-16 text-fg md:py-24"
     >
       <div className="site-wrap">
-        <p className="text-sm tracking-widest text-accent-ink uppercase">Featured live projects</p>
+        <p className={`${eyebrowClassName} uppercase`}>Featured live projects</p>
         <Heading id="featured-heading" className="mt-3 font-display text-4xl leading-tight md:text-5xl">
           Recent builds, live in production.
         </Heading>
