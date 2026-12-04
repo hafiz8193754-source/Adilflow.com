@@ -77,10 +77,6 @@ export const pricingServices = [
   },
 ] as const;
 
-export const heroStats = [
-  { value: "4", label: "Ad platforms automated by AI agents" },
-] as const;
-
 export const clientNames = [
   "ONYX Research",
   "MetaX Payments",

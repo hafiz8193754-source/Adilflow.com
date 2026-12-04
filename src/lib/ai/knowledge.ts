@@ -65,7 +65,7 @@ Pricing
 - Chatbot packages on the chatbot page are all "Custom quote" / "Starting from — contact us": Website assistant; Leads and booking; Multi-channel and commerce. They differ by scope, not by a published price.
 
 Published figures (do not extend them)
-- Do not state a count of live websites or projects. The homepage hero says "4 ad platforms automated by AI agents".
+- Do not state a count of live websites or projects. Do not say the homepage lists a number of ad platforms.
 - About page: building websites since 2022. "100+ AI projects" covering AI agents, workflow automation and AI video. B.S. Software Engineering, CGPA 3.79 / 4.
 - Do not quote ROAS, traffic lift, cost-per-lead, audience size, or revenue. Those figures are not on the site.
 

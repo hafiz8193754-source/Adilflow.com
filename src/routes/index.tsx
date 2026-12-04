@@ -13,7 +13,6 @@ import { faqPageJson, pageHead } from "@/lib/seo";
 import {
   agentAutomation,
   faqs,
-  heroStats,
   homeServices,
   process,
   site,
@@ -55,7 +54,7 @@ function Home() {
     <SiteShell>
       <JsonLd data={faqPageJson(faqs)} />
       <PageHero photo="heroWorkspace" priority grain cinematic>
-        <div className="site-wrap pt-10 pb-4 md:pt-20 md:pb-6">
+        <div className="site-wrap pt-10 pb-12 md:pt-20 md:pb-16">
           <div className="max-w-4xl" data-keep-clear>
             <p className="home-rise text-[11px] tracking-[0.32em] text-gold uppercase">
               Available for new projects · Working with clients worldwide
@@ -96,20 +95,6 @@ function Home() {
                 Prefer chat? Message me on WhatsApp
               </a>
             </p>
-          </div>
-          <div
-            className="home-rise mt-8 max-w-xs border-t border-gold/40 pt-5 md:mt-10 md:pt-6"
-            style={{ animationDelay: "420ms" }}
-            data-keep-clear
-          >
-            {heroStats.map((item) => (
-              <div key={item.label}>
-                <p className="font-display text-4xl tracking-tight text-on-ink">{item.value}</p>
-                <p className="mt-1 text-xs tracking-[0.16em] text-gold uppercase">
-                  {item.label}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </PageHero>
