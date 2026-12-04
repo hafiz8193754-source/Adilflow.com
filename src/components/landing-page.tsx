@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { CtaStrip } from "@/components/cta-strip";
 import { JsonLd } from "@/components/json-ld";
+import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { landings, type Landing, type LandingPath } from "@/lib/landing";
+import { landingPhoto } from "@/lib/stock-photos";
 import { breadcrumbJson, faqPageJson, pageHead, serviceJson } from "@/lib/seo";
-import { projects, site } from "@/lib/site";
+import { projects } from "@/lib/site";
 
 export function landingHead(path: LandingPath) {
   const l: Landing = landings[path];
@@ -14,17 +16,22 @@ export function landingHead(path: LandingPath) {
 
 export function LandingPage({ path }: { path: LandingPath }) {
   const l: Landing = landings[path];
-  const work = l.projectSlugs.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined);
+  const work = l.projectSlugs
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p) => p !== undefined);
   const crumbs = l.path.startsWith("/services/")
-    ? [{ name: "Services", path: "/services" }, { name: l.crumb, path: l.path }]
+    ? [
+        { name: "Services", path: "/services" },
+        { name: l.crumb, path: l.path },
+      ]
     : [{ name: l.crumb, path: l.path }];
   return (
     <SiteShell>
       <JsonLd data={serviceJson(l.serviceName, l.path, l.description, l.areaServed)} />
       <JsonLd data={faqPageJson(l.faqs)} />
       <JsonLd data={breadcrumbJson(crumbs)} />
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap max-w-3xl">
+      <PageHero photo={landingPhoto[path]} priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">{l.eyebrow}</p>
           <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">{l.h1}</h1>
           <p className="mt-4 text-base text-on-ink-muted md:text-lg">{l.intro}</p>
@@ -33,13 +40,11 @@ export function LandingPage({ path }: { path: LandingPath }) {
               <Link to="/contact">Get a quote</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <a href={site.whatsapp} target="_blank" rel="noreferrer">
-                WhatsApp {site.phoneDisplay}
-              </a>
+              <Link to="/case-studies">See case studies</Link>
             </Button>
           </div>
         </div>
-      </section>
+      </PageHero>
 
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid gap-4 md:grid-cols-2">
@@ -51,7 +56,10 @@ export function LandingPage({ path }: { path: LandingPath }) {
                 <ul className="mt-4 space-y-2 text-base">
                   {s.points.map((point) => (
                     <li key={point} className="flex gap-2">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent-ink" aria-hidden="true" />
+                      <span
+                        className="mt-2 size-1.5 shrink-0 rounded-full bg-accent-ink"
+                        aria-hidden="true"
+                      />
                       {point}
                     </li>
                   ))}
@@ -67,12 +75,20 @@ export function LandingPage({ path }: { path: LandingPath }) {
           <h2 className="font-display text-4xl text-on-ink">Related work</h2>
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
             {work.map((p) => (
-              <article key={p.slug} className="rounded-2xl border border-ink-line bg-ink-raised p-6">
+              <article
+                key={p.slug}
+                className="rounded-2xl border border-ink-line bg-ink-raised p-6"
+              >
                 <p className="text-sm tracking-widest text-accent uppercase">{p.category}</p>
                 <h3 className="mt-2 font-display text-2xl text-on-ink">{p.title}</h3>
                 <p className="mt-1 text-sm text-on-ink-muted">{p.client}</p>
                 <p className="mt-3 text-base text-on-ink-muted">{p.description}</p>
-                <a href={p.href} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center text-base text-accent underline underline-offset-4">
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex min-h-11 items-center text-base text-accent underline underline-offset-4"
+                >
                   View live site
                 </a>
               </article>
@@ -96,7 +112,10 @@ export function LandingPage({ path }: { path: LandingPath }) {
           <ul className="mt-4 flex flex-wrap gap-2">
             {l.related.map((r) => (
               <li key={r}>
-                <a href={r} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm hover:border-fg">
+                <a
+                  href={r}
+                  className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm hover:border-fg"
+                >
                   {landings[r as LandingPath]?.crumb ?? r}
                 </a>
               </li>

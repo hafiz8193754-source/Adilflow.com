@@ -11,15 +11,6 @@ export const site = {
   whatsappBase: "https://wa.me/447878268504",
   availability: "Available for new projects",
   remote: "Working with clients worldwide",
-  address: {
-    street: "Office 504B, Auriga Centre, Main Boulevard, Gulberg II",
-    locality: "Lahore",
-    region: "Punjab",
-    postalCode: "54660",
-    country: "PK",
-    countryName: "Pakistan",
-  },
-  addressLine: "Lahore, Punjab, Pakistan",
 } as const;
 
 export const socials = {
@@ -31,13 +22,19 @@ export const socials = {
 } as const;
 
 export const nav = [
-  { hash: "featured", label: "Featured" },
-  { hash: "work", label: "Work" },
-  { hash: "services", label: "Services" },
+  { to: "/portfolio", label: "Work" },
+  { to: "/services", label: "Services" },
+  { to: "/about", label: "About" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/blog", label: "Blog" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+/** Homepage sections removed from the header. The Explore Work link still goes to /portfolio. */
+export const homeSectionLinks = [
+  { hash: "case-studies", label: "Featured work" },
   { hash: "process", label: "Process" },
-  { hash: "results", label: "Results" },
-  { hash: "videos", label: "AI Videos" },
-  { hash: "pricing", label: "Pricing" },
+  { hash: "services", label: "Services" },
   { hash: "faq", label: "FAQ" },
 ] as const;
 
@@ -80,41 +77,6 @@ export const pricingServices = [
   },
 ] as const;
 
-export const heroStats = [
-  { value: "40+", label: "Live websites shipped" },
-  { value: "4", label: "Ad platforms automated by AI agents" },
-  { value: "Up to 3×", label: "Example paid-media ROAS" },
-  { value: "Up to 4×", label: "Example organic traffic lift" },
-] as const;
-
-export const marketingResults = [
-  {
-    value: "Up to 3×",
-    label: "Example ROAS",
-    note: "Illustrative: best-case Google Ads + Meta accounts; results vary by offer and budget",
-  },
-  {
-    value: "Up to 4×",
-    label: "Example organic traffic lift",
-    note: "Illustrative: example range from technical SEO and content work; not a guarantee",
-  },
-  {
-    value: "Up to 60%",
-    label: "Lower cost-per-lead (example)",
-    note: "Illustrative: example reduction versus prior in-house campaigns; varies by account",
-  },
-  {
-    value: "30K+",
-    label: "Audience grown",
-    note: "Illustrative: combined owned social and email audiences across client accounts",
-  },
-  {
-    value: "Up to 2×",
-    label: "Qualified leads (example)",
-    note: "Illustrative: example lift after tracking, landing pages, and follow-up automation",
-  },
-] as const;
-
 export const clientNames = [
   "ONYX Research",
   "MetaX Payments",
@@ -140,10 +102,7 @@ export const caseStudies = [
     client: "Multi-brand retainers",
     channels: ["Google Ads", "Meta Ads", "TikTok Ads"],
     body: "Creative, landing pages, and conversion tracking planned together. Budgets moved toward the campaigns that produced qualified conversations — not vanity clicks.",
-    metrics: [
-      { value: "Up to 3×", label: "Example blended ROAS (illustrative)" },
-      { value: "Up to 60%", label: "Example cost-per-lead reduction (illustrative)" },
-    ],
+    metrics: [],
   },
   {
     slug: "commerce",
@@ -152,10 +111,7 @@ export const caseStudies = [
     client: "Fashion, electronics, and specialty retail",
     channels: ["Store UX", "SEO", "CRO"],
     body: "Catalogue architecture, product credibility, and mobile checkout paths for independent brands — from wedding fashion to electronics and specialty retail.",
-    metrics: [
-      { value: "7", label: "Live commerce storefronts" },
-      { value: "Up to 2×", label: "Example qualified enquiry lift (illustrative)" },
-    ],
+    metrics: [],
   },
 ] as const;
 
@@ -197,6 +153,10 @@ export type Project = {
   href: string;
   tech: string[];
   homeLabel?: string;
+  /** Key in projectSources when it differs from slug. */
+  image?: string;
+  /** False hides the live-site link when the site is down. */
+  live?: boolean;
 };
 
 /** Experience facts shown on the homepage and About page. */
@@ -206,7 +166,6 @@ export const experience = {
   roles: [
     {
       org: "MetaX Payments",
-      location: "London · remote",
       period: "2022 – now",
     },
   ],
@@ -245,44 +204,6 @@ export type FeaturedProject = {
  */
 export const featuredProjects: readonly FeaturedProject[] = [
   {
-    slug: "falak-raj",
-    title: "Falak Raj Studio",
-    domain: "falakraj.com",
-    href: "https://falakraj.com",
-    image: "falak-raj",
-    recent: false,
-    overview:
-      "An editorial luxury storefront for a couture bridal and made-to-measure pret atelier — curated collection showcases, a bespoke lookbook, and a direct WhatsApp path for orders and consultations.",
-    role: "Full Stack Developer (Custom)",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
-    features: [
-      "Curated collection showcases, including Bridals '26",
-      "Bespoke lookbook presentation",
-      "Direct WhatsApp order and consultation flow",
-      "Instagram and Facebook integration",
-      "Responsive, mobile-first layout",
-    ],
-  },
-  {
-    slug: "ptpc-com",
-    title: "PTPC — Pakistan Tourism Promotion Council",
-    domain: "ptpctourism.com",
-    href: "https://ptpctourism.com/",
-    image: "featured-ptpc",
-    recent: true,
-    overview:
-      "A large tourism portal for Pakistan: destinations, cities, religious and heritage sites, transport, food and culture, organised into fourteen travel categories with trip-planning tools built in.",
-    role: "Full Stack Developer (Custom & WordPress)",
-    stack: ["React", "Vite", "Framer Motion", "Schema.org SEO"],
-    features: [
-      "Mega-menu across 14 travel categories plus city and place guides",
-      "Interactive region map of Pakistan with highlights per region",
-      "“Build your own itinerary” tool: pick interests and days, get a route, send it on WhatsApp",
-      "Sample 3, 7 and 14-day itineraries and e-Visa guidance",
-      "AI trip assistant, dark mode, news & events, hero slider",
-    ],
-  },
-  {
     slug: "nadgo",
     title: "NadGo",
     domain: "nad-go.com",
@@ -320,6 +241,43 @@ export const featuredProjects: readonly FeaturedProject[] = [
       "“Check Code” product authenticity lookup and quality & testing pages",
     ],
   },
+  {
+    slug: "metax",
+    title: "MetaX Payments",
+    domain: "metaxpayments.com",
+    href: "https://www.metaxpayments.com/",
+    image: "metax",
+    recent: false,
+    overview:
+      "A trust-first fintech site for a global payments platform — business and personal accounts, multi-currency rails (GBP Faster Payments, EUR SEPA Instant, USD ACH/SWIFT, AED accounts), live FX rates, and a clear path to opening a business account.",
+    role: "Full Stack Developer (Custom)",
+    stack: ["Custom Web", "Fintech UX", "Lead Capture"],
+    features: [
+      "Business and personal account journeys",
+      "Multi-currency rails: GBP Faster Payments, EUR SEPA Instant, USD ACH/SWIFT, and AED accounts",
+      "Live FX rates",
+      "A path to open a business account",
+    ],
+  },
+  {
+    slug: "ptpc-com",
+    title: "PTPC — Pakistan Tourism Promotion Council",
+    domain: "ptpctourism.com",
+    href: "https://ptpctourism.com/",
+    image: "featured-ptpc",
+    recent: true,
+    overview:
+      "A large tourism portal for Pakistan: destinations, cities, religious and heritage sites, transport, food and culture, organised into fourteen travel categories with trip-planning tools built in.",
+    role: "Full Stack Developer (Custom & WordPress)",
+    stack: ["React", "Vite", "Framer Motion", "Schema.org SEO"],
+    features: [
+      "Mega-menu across 14 travel categories plus city and place guides",
+      "Interactive region map of Pakistan with highlights per region",
+      "“Build your own itinerary” tool: pick interests and days, get a route, send it on WhatsApp",
+      "Sample 3, 7 and 14-day itineraries and e-Visa guidance",
+      "AI trip assistant, dark mode, news & events, hero slider",
+    ],
+  },
 ];
 
 export const homeProjectOrder = [
@@ -342,13 +300,15 @@ export const projects: Project[] = [
     category: "E-commerce",
     description:
       "An editorial luxury storefront for a couture bridal and made-to-measure pret atelier — curated collections, including Bridals '26, a bespoke lookbook, and WhatsApp ordering and consultations.",
-    outcome: "Collection showcases, lookbook presentation, and WhatsApp consultation in one mobile-first storefront.",
+    outcome:
+      "Collection showcases, lookbook presentation, and WhatsApp consultation in one mobile-first storefront.",
     href: "https://falakraj.com",
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     homeLabel: "Falak Raj Studio",
   },
   {
     slug: "onyx",
+    image: "featured-onyx",
     title: "ONYX Research",
     client: "Research-grade laboratory materials brand, UK & EU",
     category: "E-commerce",
@@ -373,12 +333,14 @@ export const projects: Project[] = [
   },
   {
     slug: "nad-go",
+    image: "featured-nadgo",
     title: "NadGo™",
     client: "NAD+ wellness & longevity brand, UK & EU",
     category: "E-commerce",
     description:
       "A premium multilingual storefront for a NAD+ wellness and longevity brand — product range including the Dual Chamber Pen, a research journal, B2B wholesale partnerships, and purity and quality standards front and centre.",
-    outcome: "Education-led shopping, wholesale enquiries, and international shipping in one brand system.",
+    outcome:
+      "Education-led shopping, wholesale enquiries, and international shipping in one brand system.",
     href: "https://www.nad-go.com/",
     tech: ["E-commerce", "Multilingual", "SEO"],
     homeLabel: "NadGo™",
@@ -386,6 +348,7 @@ export const projects: Project[] = [
   {
     slug: "inzimation",
     title: "Inzimation Edu",
+    live: false,
     client: "Mathematics tutoring platform",
     category: "Web Development",
     description:
@@ -394,6 +357,18 @@ export const projects: Project[] = [
     href: "https://www.inzimationedu.com/",
     tech: ["React", "Scheduling", "Lead Capture"],
     homeLabel: "Inzimation Edu",
+  },
+  {
+    slug: "kafayat",
+    title: "Learn Quran With Kafayat",
+    client: "Quran education",
+    category: "Web Development",
+    description:
+      "A public site for the teaching offer, with pages for enrolment and WhatsApp contact.",
+    outcome:
+      "A public site that presents the teaching offer and a way to enrol or message on WhatsApp.",
+    href: "https://learnquranwithkafayat.com",
+    tech: ["Web"],
   },
   {
     slug: "saucedo",
@@ -454,6 +429,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ptpc",
+    image: "featured-ptpc",
     title: "PTPC Tourism",
     client: "Tourism promotion council",
     category: "Brand & Growth",
@@ -470,7 +446,8 @@ export const projects: Project[] = [
     category: "Brand & Growth",
     description:
       "A sharp marketing site for a TikTok Shop growth partner — positioning, proof, and a direct path from interest to a strategy conversation.",
-    outcome: "Agency-grade narrative, high-contrast visual system, and conversion-led landing structure.",
+    outcome:
+      "Agency-grade narrative, high-contrast visual system, and conversion-led landing structure.",
     href: "https://www.tikmove.com/",
     tech: ["React", "Landing Systems", "Performance"],
     homeLabel: "TikMove",
@@ -505,7 +482,7 @@ export const projects: Project[] = [
     description:
       "A corporate site for an industrial group — capabilities, divisions, and a professional enquiry path for B2B buyers.",
     outcome: "Clear information architecture for a multi-division business.",
-    href: "https://home.psco.com.pk/",
+    href: "https://psco.com.pk/",
     tech: ["Corporate Web", "IA", "SEO"],
   },
   {
@@ -522,6 +499,7 @@ export const projects: Project[] = [
   {
     slug: "urke",
     title: "Urke Gartneri",
+    live: false,
     client: "Horticulture, Norway",
     category: "Web Development",
     description:
@@ -569,7 +547,7 @@ export const projects: Project[] = [
 export const agentAutomation = {
   eyebrow: "AI agents",
   title: "Any digital workflow, automated with AI agents.",
-  body: "I can convert any digital workflow into automation through AI agents — Meta ads, Google ads, LinkedIn ads, TikTok ads, web development, social media marketing, video generation, and any other digital work your team repeats on a screen. I map the workflow, build the agents, and connect them to your existing tools, with human review where it matters.",
+  body: "Meta ads, Google ads, LinkedIn ads, TikTok ads, web development, social media marketing, video generation, and any other digital work your team repeats on a screen. I map the workflow, build the agents, and connect them to your existing tools, with human review where it matters.",
   areas: [
     "Meta ads",
     "Google ads",
@@ -735,7 +713,7 @@ export const journey = [
   {
     year: "2024",
     title: "Growth & scale",
-    body: "Dozens of sites shipped, six-figure audience growth across client accounts, and work with teams abroad.",
+    body: "Dozens of sites shipped, and work with teams abroad.",
   },
   {
     year: "2025",
@@ -744,12 +722,7 @@ export const journey = [
   },
 ] as const;
 
-export const traits = [
-  "Data-driven",
-  "Result-focused",
-  "AI-powered",
-  "Always learning",
-] as const;
+export const traits = ["Data-driven", "Result-focused", "AI-powered", "Always learning"] as const;
 
 export const skillGroups = [
   {
@@ -783,7 +756,14 @@ export const skillGroups = [
   },
   {
     label: "AI & ops",
-    items: ["AI agents", "Workflow automation", "ChatGPT API", "AI video generation", "Prompt systems", "Workflow design"],
+    items: [
+      "AI agents",
+      "Workflow automation",
+      "ChatGPT API",
+      "AI video generation",
+      "Prompt systems",
+      "Workflow design",
+    ],
   },
 ] as const;
 
@@ -793,15 +773,10 @@ export const education = [
     org: "Bahauddin Zakariya University",
     meta: "CGPA 3.79 / 4 — First Division",
   },
-  {
-    title: "F.Sc. (Pre-Medical)",
-    org: "BZU",
-    meta: "792 / 1100 — First Division",
-  },
 ] as const;
 
 export const awards = [
-  "Provincial Champion — 2nd Place, Chief Minister’s Debate Competition",
+  "2nd place, Provincial Champion, Chief Minister’s Debate Competition",
   "Academic excellence — 3.79 / 4 CGPA, consecutive First Division",
   "Passion Certificate — Jamia Arabia Anwar-ul-Uloom",
   "Computer Proficiency Certificate — Jinn-e-Hunar Foundation",
@@ -833,7 +808,6 @@ export const testimonials = [
       "Muhammad built our entire mathematics tutoring platform from scratch. The student progress tracking, class scheduling, and responsive design exceeded our expectations. Professional, timely, and technically brilliant.",
     name: "M. Inzimam Sajid",
     role: "Founder, Inzimation Edu",
-    href: "https://www.inzimationedu.com/",
   },
   {
     quote:
@@ -934,7 +908,8 @@ export const aiVideos = [
     src: "/videos/ai-agents/01.mp4",
     poster: "/videos/ai-agents/01.jpg",
     title: "Onyx Dual-Chamber Pen — 3D explainer",
-    caption: "3D product explainer mixing teaser and technical breakdown, created through AI agents.",
+    caption:
+      "3D product explainer mixing teaser and technical breakdown, created through AI agents.",
   },
   {
     src: "/videos/ai-agents/02.mp4",
@@ -946,7 +921,8 @@ export const aiVideos = [
     src: "/videos/ai-agents/03.mp4",
     poster: "/videos/ai-agents/03.jpg",
     title: "Onyx Health — brand film I",
-    caption: "Brand film for the Onyx Health research range (BPC-157, MOTS-c, NAD+), created through AI agents.",
+    caption:
+      "Brand film for the Onyx Health research range (BPC-157, MOTS-c, NAD+), created through AI agents.",
   },
   {
     src: "/videos/ai-agents/04.mp4",

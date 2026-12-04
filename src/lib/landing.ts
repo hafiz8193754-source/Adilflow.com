@@ -106,7 +106,7 @@ export const landings = {
     eyebrow: "Full-stack web development",
     title: "Custom Web Development & WordPress | Adilflow",
     description:
-      "Custom websites and web apps in React, Next.js, TanStack and Laravel, or WordPress when it fits. Fast, responsive, SEO built in. See 40+ live projects.",
+      "Custom websites and web apps in React, Next.js, TanStack and Laravel, or WordPress when it fits. Fast, responsive, SEO built in.",
     h1: "Custom websites and web apps that load fast and convert",
     intro:
       "I have been building websites since 2022: WordPress first, then React.js, Laravel and Node.js. Every build is fast, responsive and built to convert, from first sketch to production.",

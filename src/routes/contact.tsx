@@ -9,6 +9,7 @@ import {
 } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 import { EnquiryLegalNote } from "@/components/enquiry-legal-note";
 import { LinkedInIcon } from "@/components/icons";
 import { SiteShell } from "@/components/site-shell";
@@ -115,8 +116,8 @@ function ContactPage() {
     <SiteShell>
       <JsonLd data={contactPageJson} />
       <JsonLd data={faqPageJson(faqs)} />
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap max-w-3xl">
+      <PageHero photo="chartLaptop" priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">Contact</p>
           <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
             Get a quote for your project
@@ -126,7 +127,7 @@ function ContactPage() {
             worldwide.
           </p>
         </div>
-      </section>
+      </PageHero>
 
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid items-start gap-8 lg:grid-cols-12">
@@ -266,7 +267,7 @@ function ContactPage() {
                 >
                   {status === "sending" ? "Sending…" : "Send message"}
                 </Button>
-                <Button asChild variant="outline" size="lg" className="w-full">
+                <Button asChild variant="outlineInk" size="lg" className="w-full">
                   <a href={whatsappHref} target="_blank" rel="noreferrer">
                     Or chat on WhatsApp
                   </a>
@@ -290,13 +291,8 @@ function ContactPage() {
               href={`mailto:${site.email}`}
             />
             <div className="rounded-2xl border border-line bg-card p-5">
-              <p className="text-base font-medium">Location</p>
-              <address className="mt-1 text-base not-italic text-accent-ink">
-                Adilflow · {site.addressLine}
-                <br />
-                <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
-              </address>
-              <p className="mt-1 text-sm text-muted">Remote · {site.remote}</p>
+              <p className="text-base font-medium">Remote</p>
+              <p className="mt-1 text-base text-accent-ink">{site.remote}</p>
               <p className="mt-1 text-sm text-muted">
                 Replies by email or WhatsApp, around your time zone.
               </p>

@@ -2,7 +2,9 @@ import { site, socials } from "@/lib/site";
 
 export const ORIGIN = "https://www.adilflow.com";
 
-export const SHARE_IMAGE = `${ORIGIN}/event-horizon-premium-horizontal.png`;
+export const SHARE_IMAGE = `${ORIGIN}/og/adilflow.png`;
+export const SHARE_WIDTH = "1200";
+export const SHARE_HEIGHT = "630";
 
 export function absoluteUrl(path: string) {
   if (path === "/") return `${ORIGIN}/`;
@@ -14,11 +16,15 @@ export function pageHead({
   description,
   path,
   type = "website",
+  image = SHARE_IMAGE,
+  imageAlt = "Adilflow",
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
+  image?: string;
+  imageAlt?: string;
 }) {
   const url = absoluteUrl(path);
   return {
@@ -30,15 +36,15 @@ export function pageHead({
       { property: "og:url", content: url },
       { property: "og:type", content: type },
       { property: "og:site_name", content: "Adilflow" },
-      { property: "og:image", content: SHARE_IMAGE },
-      { property: "og:image:width", content: "2000" },
-      { property: "og:image:height", content: "715" },
-      { property: "og:image:alt", content: "Adilflow" },
+      { property: "og:image", content: image },
+      { property: "og:image:width", content: SHARE_WIDTH },
+      { property: "og:image:height", content: SHARE_HEIGHT },
+      { property: "og:image:alt", content: imageAlt },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: SHARE_IMAGE },
-      { name: "twitter:image:alt", content: "Adilflow" },
+      { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: imageAlt },
     ],
     links: [{ rel: "canonical", href: url }],
   };
@@ -57,14 +63,6 @@ export const professionalServiceJson = {
   priceRange: "$$",
   description:
     "Adilflow builds AI agents, chatbots, workflow automation, full-stack websites, SEO and Google/Meta ads for businesses in the US, UK, Europe, the UAE and worldwide.",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    addressLocality: site.address.locality,
-    addressRegion: site.address.region,
-    postalCode: site.address.postalCode,
-    addressCountry: site.address.country,
-  },
   founder: { "@id": `${ORIGIN}/about#adil` },
   areaServed: [
     { "@type": "Country", name: "United States" },
@@ -73,8 +71,15 @@ export const professionalServiceJson = {
     { "@type": "Country", name: "United Arab Emirates" },
     "Worldwide",
   ],
-  knowsAbout: ["Web development", "AI agents automation", "AI chatbots", "SEO", "Google ads", "Meta ads"],
-  sameAs: [site.whatsappBase, socials.facebook, socials.instagram, socials.tiktok, socials.x],
+  knowsAbout: ["Web development", "AI agents and automation", "AI chatbots", "SEO", "Google ads", "Meta ads"],
+  sameAs: [
+    site.whatsappBase,
+    socials.facebook,
+    socials.instagram,
+    socials.tiktok,
+    socials.x,
+    socials.linkedinPerson,
+  ],
   hasOfferCatalog: { "@id": `${ORIGIN}/services#catalog` },
   contactPoint: [
     {

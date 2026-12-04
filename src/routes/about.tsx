@@ -2,6 +2,8 @@ import { CtaStrip } from "@/components/cta-strip";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { ExperienceFacts } from "@/components/featured-projects";
+import { EditorialPhoto } from "@/components/editorial-photo";
+import { PageHero } from "@/components/page-hero";
 import { ResponsiveImage } from "@/components/responsive-image";
 import { SiteShell } from "@/components/site-shell";
 import { portraitSources } from "@/lib/images";
@@ -24,33 +26,35 @@ export function AboutPage() {
   return (
     <SiteShell>
       <JsonLd data={personJson} />
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap max-w-3xl">
+      <PageHero photo="designScreens" priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">About</p>
-          <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">Muhammad Adil, founder of Adilflow</h1>
+          <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
+            Muhammad Adil, founder of Adilflow
+          </h1>
           <p className="mt-4 text-base text-on-ink-muted md:text-lg">
             {site.role}. {site.remote}.
           </p>
         </div>
-      </section>
+      </PageHero>
 
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid items-start gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
+          <div className="md:col-span-5">
             <ResponsiveImage
               sources={portraitSources}
-              sizes="(min-width: 768px) 280px, 80vw"
+              sizes="(min-width: 768px) 30rem, 100vw"
               alt="Portrait of Muhammad Adil"
-              className="aspect-[260/285] w-full max-w-[260px] rounded-2xl object-cover object-top"
+              className="aspect-[260/285] w-full rounded-2xl object-cover object-top"
             />
           </div>
-          <div className="md:col-span-8">
+          <div className="md:col-span-7">
             <p className="text-base leading-relaxed text-muted">
               Results-driven full stack developer and digital marketer. I started in digital
               marketing in 2019 and have been building websites since 2022 — multi-platform
               advertising, AI automation, and conversion-focused campaigns. I combine technical
-              product skills with data-driven marketing to build high-performing digital systems
-              for B2B and B2C teams.
+              product skills with data-driven marketing to build high-performing digital systems for
+              B2B and B2C teams.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted">
               Since 2022 I have worked with MetaX Payments (London, remote), and I have delivered
@@ -78,19 +82,30 @@ export function AboutPage() {
       </section>
 
       <section className="dark-surface bg-ink py-16 md:py-24">
-        <div className="site-wrap max-w-3xl">
+        <div className="site-wrap">
           <h2 className="font-display text-4xl text-on-ink">The path here</h2>
-          <ol className="mt-10">
-            {journey.map((item) => (
-              <li key={item.year} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-ink-line py-5">
-                <p className="font-display text-xl text-accent">{item.year}</p>
-                <div>
-                  <h3 className="text-base font-medium text-on-ink">{item.title}</h3>
-                  <p className="mt-1 text-base text-on-ink-muted">{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <EditorialPhoto
+            id="handsCode"
+            sizes="100vw"
+            ratio="aspect-[3/2]"
+            className="mt-8"
+          />
+          <div className="mt-10 max-w-3xl">
+            <ol className="mt-10">
+              {journey.map((item) => (
+                <li
+                  key={item.year}
+                  className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-ink-line py-5"
+                >
+                  <p className="font-display text-xl text-accent">{item.year}</p>
+                  <div>
+                    <h3 className="text-base font-medium text-on-ink">{item.title}</h3>
+                    <p className="mt-1 text-base text-on-ink-muted">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -103,7 +118,10 @@ export function AboutPage() {
                 <h3 className="text-base font-medium">{group.label}</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <li key={item} className="rounded-full border border-line px-3 py-2 text-sm text-muted">
+                    <li
+                      key={item}
+                      className="rounded-full border border-line px-3 py-2 text-sm text-muted"
+                    >
                       {item}
                     </li>
                   ))}
@@ -115,7 +133,7 @@ export function AboutPage() {
       </section>
 
       <section className="dark-surface bg-ink py-16 md:py-24">
-        <div className="site-wrap grid gap-5 md:grid-cols-2">
+        <div className="site-wrap grid items-start gap-5 md:grid-cols-2">
           <article className="rounded-2xl border border-ink-line bg-ink-raised p-6">
             <h2 className="font-display text-3xl text-on-ink">Education</h2>
             <ul className="mt-5 space-y-5">

@@ -10,6 +10,7 @@ import {
 import { Link } from "@tanstack/react-router";
 import { Check, CheckCircle2 } from "lucide-react";
 import { ChatPanel } from "@/components/chat-panel";
+import { PageHero } from "@/components/page-hero";
 import { CtaStrip } from "@/components/cta-strip";
 import { EnquiryLegalNote } from "@/components/enquiry-legal-note";
 import { FaqList } from "@/components/faq-list";
@@ -122,7 +123,7 @@ const chatbotFaqs = [
   },
   {
     q: "Will the chatbot use our own information?",
-    a: "Yes. It is trained on your pages, FAQs and documents so replies match your products and policies. This demo on adilflow.com only knows Adilflow's own site.",
+    a: "Yes. It is trained on your pages, FAQs and documents so replies match your products and policies. The assistant on this site only answers from Adilflow's own pages.",
   },
   {
     q: "What happens when it cannot answer?",
@@ -145,7 +146,7 @@ const chatbotFaqs = [
     a: "The timeline is agreed in the proposal before work starts. It depends on how many channels you need and how much of your content the assistant has to learn.",
   },
   {
-    q: "Do you work with clients outside Pakistan?",
+    q: "Do you work with clients worldwide?",
     a: "Yes. I work remotely with clients in the US, UK, Europe and the UAE, by email and WhatsApp, around your time zone.",
   },
 ] as const;
@@ -167,8 +168,8 @@ export function AiChatbotPage() {
         ])}
       />
 
-      <section className="dark-surface bg-ink py-16 md:py-20">
-        <div className="site-wrap max-w-3xl">
+      <PageHero photo="phoneChat" priority>
+        <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">AI chatbot services</p>
           <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
             AI chatbot services for your website, WhatsApp and social
@@ -184,7 +185,7 @@ export function AiChatbotPage() {
               <a href="#quote">Get a quote</a>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <a href="#demo">Try the demo</a>
+              <a href="#assistant">Try the assistant</a>
             </Button>
             <Button asChild variant="outline" size="lg">
               <a href={site.whatsapp} target="_blank" rel="noreferrer">
@@ -193,7 +194,7 @@ export function AiChatbotPage() {
             </Button>
           </div>
         </div>
-      </section>
+      </PageHero>
 
       <section className="bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap">
@@ -291,10 +292,10 @@ export function AiChatbotPage() {
         </div>
       </section>
 
-      <section id="demo" className="scroll-mt-20 bg-cream py-16 text-fg md:py-24">
+      <section id="assistant" className="scroll-mt-20 bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid items-start gap-8 lg:grid-cols-2">
           <div>
-            <h2 className="font-display text-4xl">Try the demo</h2>
+            <h2 className="font-display text-4xl">Try the assistant</h2>
             <p className="mt-4 text-base text-muted">
               This assistant only answers questions about Adilflow, using the copy on this site. It
               will say when it does not know, and it will not invent a price. A bot built for your
@@ -309,7 +310,7 @@ export function AiChatbotPage() {
               .
             </p>
             <p className="mt-4 text-base text-muted">
-              This demo sends what you type to Google Gemini to generate a reply. Do not share
+              This assistant sends what you type to Google Gemini to generate a reply. Do not share
               passwords, payment details, or confidential business data here.
             </p>
           </div>

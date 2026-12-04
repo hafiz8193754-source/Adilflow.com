@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ChatWidget } from "@/components/chat-widget";
+import { FabGuard } from "@/components/fab-guard";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { professionalServiceJson } from "@/lib/seo";
 
@@ -23,10 +24,14 @@ export function SiteShell({
         Skip to content
       </a>
       <SiteHeader />
-      <main id="content">{children}</main>
+      <main id="content" className="pb-32">
+        {children}
+      </main>
       <SiteFooter />
-      <ChatWidget />
-      <WhatsAppFab />
+      <FabGuard>
+        <ChatWidget />
+        <WhatsAppFab />
+      </FabGuard>
     </>
   );
 }

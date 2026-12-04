@@ -1,5 +1,7 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ResponsiveImage } from "@/components/responsive-image";
+import { projectCaseStudySlug } from "@/lib/case-studies";
 import { projectSources } from "@/lib/images";
 import { experience, featuredProjects, type FeaturedProject } from "@/lib/site";
 
@@ -69,7 +71,18 @@ function FeaturedCard({ project, headingLevel }: { project: FeaturedProject; hea
 
         {project.note ? <p className="mt-4 text-base text-muted">{project.note}</p> : null}
 
-        <div className="mt-auto pt-5">
+        <div className="mt-auto flex flex-col items-start gap-1 pt-5">
+          {project.slug in projectCaseStudySlug ? (
+            <Link
+              to="/case-studies/$slug"
+              params={{
+                slug: projectCaseStudySlug[project.slug as keyof typeof projectCaseStudySlug],
+              }}
+              className="inline-flex min-h-11 items-center text-base font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-fg"
+            >
+              Read the case study
+            </Link>
+          ) : null}
           {project.href ? (
             <a
               href={project.href}
@@ -102,9 +115,7 @@ export function ExperienceFacts({ tone = "light" }: { tone?: "light" | "dark" })
           <dd className="mt-1 font-display text-4xl">{experience.websitesSince}</dd>
         </div>
         <div>
-          <dt className={`text-sm ${muted}`}>
-            {role.org} · {role.location}
-          </dt>
+          <dt className={`text-sm ${muted}`}>{role.org}</dt>
           <dd className="mt-1 font-display text-4xl">{role.period}</dd>
         </div>
         <div>
@@ -126,25 +137,29 @@ export function ExperienceFacts({ tone = "light" }: { tone?: "light" | "dark" })
 export function FeaturedProjects({
   headingLevel = "h2",
   showFacts = true,
+  eyebrowClassName = "text-sm tracking-widest text-accent-ink",
+  sectionClassName = "scroll-mt-20 bg-cream py-16 text-fg md:py-24",
 }: {
   headingLevel?: "h1" | "h2";
   showFacts?: boolean;
+  eyebrowClassName?: string;
+  sectionClassName?: string;
 }) {
   const Heading = headingLevel;
   return (
     <section
       id="featured"
       aria-labelledby="featured-heading"
-      className="scroll-mt-20 bg-cream py-16 text-fg md:py-24"
+      className={sectionClassName}
     >
       <div className="site-wrap">
-        <p className="text-sm tracking-widest text-accent-ink uppercase">Featured live projects</p>
+        <p className={`${eyebrowClassName} uppercase`}>Featured live projects</p>
         <Heading id="featured-heading" className="mt-3 font-display text-4xl leading-tight md:text-5xl">
           Recent builds, live in production.
         </Heading>
         <p className="mt-4 max-w-2xl text-base text-muted">
-          Full stack, React / Next.js and AI automation work — and open to remote roles with European teams.
-          Each case study describes what you can see on the live site today.
+          Full stack, React / Next.js and AI automation work. Each case study describes what you can
+          see on the live site today.
         </p>
         {showFacts ? (
           <div className="mt-8">
