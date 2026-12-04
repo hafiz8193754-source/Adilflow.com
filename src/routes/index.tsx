@@ -54,7 +54,7 @@ function Home() {
     <SiteShell>
       <JsonLd data={faqPageJson(faqs)} />
       <PageHero photo="heroWorkspace" priority grain cinematic>
-        <div className="site-wrap pt-10 pb-12 md:pt-20 md:pb-16">
+        <div className="site-wrap pt-10 pb-2 md:pt-20 md:pb-3">
           <div className="max-w-4xl" data-keep-clear>
             <p className="home-rise text-[11px] tracking-[0.32em] text-gold uppercase">
               Available for new projects · Working with clients worldwide
@@ -101,7 +101,7 @@ function Home() {
 
       <section
         id="case-studies"
-        className="scroll-mt-20 border-t border-gold/30 bg-cream py-24 text-fg md:py-32"
+        className="scroll-mt-20 border-t border-gold/30 bg-cream pt-6 pb-24 text-fg md:pt-8 md:pb-32"
       >
         <div className="site-wrap">
           <p className="text-[11px] tracking-[0.32em] text-gold-ink uppercase">Selected work</p>
