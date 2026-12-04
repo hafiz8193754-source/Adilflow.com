@@ -15,7 +15,6 @@ import {
   faqs,
   heroStats,
   homeServices,
-  liveProjectCount,
   process,
   site,
   testimonials,
@@ -52,11 +51,6 @@ function Home() {
   const featuredStudies = homeCaseStudySlugs.map(
     (slug) => caseStudies.find((item) => item.slug === slug)!,
   );
-  const quietStats = [
-    { value: String(liveProjectCount), label: "Live projects" },
-    ...heroStats,
-  ];
-
   return (
     <SiteShell>
       <JsonLd data={faqPageJson(faqs)} />
@@ -104,11 +98,11 @@ function Home() {
             </p>
           </div>
           <div
-            className="home-rise mt-8 grid max-w-xl grid-cols-2 gap-8 border-t border-gold/40 pt-5 md:mt-10 md:pt-6"
+            className="home-rise mt-8 max-w-xs border-t border-gold/40 pt-5 md:mt-10 md:pt-6"
             style={{ animationDelay: "420ms" }}
             data-keep-clear
           >
-            {quietStats.map((item) => (
+            {heroStats.map((item) => (
               <div key={item.label}>
                 <p className="font-display text-4xl tracking-tight text-on-ink">{item.value}</p>
                 <p className="mt-1 text-xs tracking-[0.16em] text-gold uppercase">

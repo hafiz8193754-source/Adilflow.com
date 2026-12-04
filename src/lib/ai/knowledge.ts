@@ -1,4 +1,4 @@
-import { liveProjectCount, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /**
  * Facts the demo assistant is allowed to use.
@@ -65,7 +65,7 @@ Pricing
 - Chatbot packages on the chatbot page are all "Custom quote" / "Starting from — contact us": Website assistant; Leads and booking; Multi-channel and commerce. They differ by scope, not by a published price.
 
 Published figures (do not extend them)
-- The portfolio lists ${liveProjectCount} live projects. The homepage hero uses that same count, plus "4 ad platforms automated by AI agents".
+- Do not state a count of live websites or projects. The homepage hero says "4 ad platforms automated by AI agents".
 - About page: building websites since 2022. "100+ AI projects" covering AI agents, workflow automation and AI video. B.S. Software Engineering, CGPA 3.79 / 4.
 - Do not quote ROAS, traffic lift, cost-per-lead, audience size, or revenue. Those figures are not on the site.
 

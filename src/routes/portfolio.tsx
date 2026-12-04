@@ -6,7 +6,7 @@ import { FeaturedProjects } from "@/components/featured-projects";
 import { ProjectCard } from "@/components/project-card";
 import { SiteShell } from "@/components/site-shell";
 import { pageHead } from "@/lib/seo";
-import { liveProjectCount, projects, type ProjectCategory } from "@/lib/site";
+import { projects, type ProjectCategory } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const filters = ["All", "Web Development", "E-commerce", "Brand & Growth"] as const;
@@ -28,8 +28,9 @@ export const Route = createFileRoute("/portfolio")({
   component: PortfolioPage,
   head: () =>
     pageHead({
-      title: `Portfolio: ${liveProjectCount} Live Projects | Adilflow`,
-      description: `See ${liveProjectCount} live projects built by Adilflow: websites, AI agents and automation.`,
+      title: "Portfolio | Adilflow",
+      description:
+        "Live websites, AI agents and automation projects built by Adilflow.",
       path: "/portfolio",
     }),
 });
@@ -50,7 +51,7 @@ function PortfolioPage() {
         <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">Work</p>
           <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
-            Selected work: {liveProjectCount} live projects
+            Selected work
           </h1>
           <p className="mt-4 text-base text-on-ink-muted md:text-lg">
             Live products across education, hospitality, home services, commerce, and growth. Open
@@ -94,9 +95,6 @@ function PortfolioPage() {
               </button>
             ))}
           </div>
-          <p className="mt-6 text-base text-muted">
-            {list.length} live {list.length === 1 ? "project" : "projects"} in this view · {liveProjectCount} in the full portfolio
-          </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {list.map((project) => (
               <ProjectCard key={project.slug} project={project} />

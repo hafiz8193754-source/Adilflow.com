@@ -548,8 +548,6 @@ export const projects: Project[] = [
   },
 ];
 
-export const liveProjectCount = projects.length;
-
 export const agentAutomation = {
   eyebrow: "AI agents",
   title: "Any digital workflow, automated with AI agents.",
