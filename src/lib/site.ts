@@ -32,11 +32,9 @@ export const nav = [
 
 /** Homepage sections removed from the header. The Explore Work link still goes to /portfolio. */
 export const homeSectionLinks = [
-  { hash: "featured", label: "Featured" },
-  { hash: "work", label: "Work" },
+  { hash: "case-studies", label: "Featured work" },
   { hash: "process", label: "Process" },
-  { hash: "results", label: "Results" },
-  { hash: "videos", label: "AI Videos" },
+  { hash: "services", label: "Services" },
   { hash: "faq", label: "FAQ" },
 ] as const;
 
