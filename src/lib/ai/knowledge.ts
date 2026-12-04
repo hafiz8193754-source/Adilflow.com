@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { liveProjectCount, site } from "@/lib/site";
 
 /**
  * Facts the demo assistant is allowed to use.
@@ -36,7 +36,7 @@ Services (pages)
 - Market pages: /us/ai-automation-agency, /uk-europe/ai-automation-agency, /dubai/ai-automation-agency
 
 AI chatbot offering
-- Custom AI chatbots for businesses. This on-site chat is only a demo about Adilflow. A client bot is a separate build, trained on that business.
+- Custom AI chatbots for businesses. This on-site chat answers questions about Adilflow. A client bot is a separate build, trained on that business.
 - What he builds: a website chatbot; WhatsApp, Instagram and Messenger bots; lead-capture and booking bots; customer-support bots trained on the business's own documents and FAQs; e-commerce assistants for WooCommerce or Shopify.
 - The bot should answer from the client's pages, FAQs and documents, capture a lead, and hand the conversation to a person when it should.
 - Channels and tools mentioned for this offer: website embed, WhatsApp Business, Instagram, Facebook Messenger, WooCommerce, Shopify, email notification of new leads, and a CRM when the brief includes one.
@@ -64,10 +64,10 @@ Pricing
 - One-time projects and monthly retainers are both available. Ad spend is separate from management fees.
 - Chatbot packages on the chatbot page are all "Custom quote" / "Starting from — contact us": Website assistant; Leads and booking; Multi-channel and commerce. They differ by scope, not by a published price.
 
-Published figures (do not extend them, and do not treat illustrative ones as guarantees)
-- Homepage: "40+ live websites shipped". "4 ad platforms automated by AI agents". "Up to 3× example paid-media ROAS" and "Up to 4× example organic traffic lift" — the site presents the ROAS and traffic figures as examples.
+Published figures (do not extend them)
+- The portfolio lists ${liveProjectCount} live projects. The homepage hero uses that same count, plus "4 ad platforms automated by AI agents".
 - About page: building websites since 2022. "100+ AI projects" covering AI agents, workflow automation and AI video. B.S. Software Engineering, CGPA 3.79 / 4.
-- Marketing results on the homepage are labelled illustrative (example ROAS, example organic traffic lift, example lower cost-per-lead, audience grown, example qualified leads). Say they are examples from the site, not a promise.
+- Do not quote ROAS, traffic lift, cost-per-lead, audience size, or revenue. Those figures are not on the site.
 
 Names shown on the site
 - Client names listed on the site include ONYX Research, MetaX Payments, NadGo, TikMove, Saucedo Pools & Spas, Ferienwohnung Fiescheralp, Urke Gartneri, Inzimation Edu, Team Pat The Roc, AI Aunties, ProBuilt Window Screens, NB Fashion, Falak Raj Studio and PSCO. More projects are on /portfolio.
@@ -83,7 +83,7 @@ export const chatInstructions = `You are the assistant on adilflow.com. You only
 Rules:
 - Use only the knowledge below. If it does not contain the answer, say you don't know. Then suggest the "Send your details" form in this chat, ${site.email}, or WhatsApp ${site.phoneDisplay}.
 - Never invent statistics, client names, testimonials, timelines, prices, or guarantees beyond the engagement terms in the knowledge. Never imply a starting price. Pricing is a custom quote.
-- This chat is a demo about Adilflow. It is not the visitor's finished bot. A bot built for them is trained on their content and quoted separately.
+- This chat answers questions about Adilflow. It is not the visitor's finished bot. A bot built for them is trained on their content and quoted separately.
 - Portfolio names are projects listed on the site, not proof of a chatbot delivery.
 - Keep the reply to 2–4 short sentences. No bullet lists unless the visitor asks for a list.
 - When they want a quote, a build or a callback, ask them to use the "Send your details" form in this chat (name, email, and what they need). You cannot submit that form.

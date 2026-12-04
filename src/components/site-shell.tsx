@@ -24,7 +24,7 @@ export function SiteShell({
         Skip to content
       </a>
       <SiteHeader />
-      <main id="content" className="max-md:pb-32">
+      <main id="content" className="pb-32">
         {children}
       </main>
       <SiteFooter />

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/logo";
+import { openCookieSettings } from "@/lib/consent";
 import { homeSectionLinks, site, socials } from "@/lib/site";
 import { serviceCatalog } from "@/lib/seo";
 
@@ -142,7 +143,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="site-wrap flex flex-wrap items-center justify-between gap-3 border-t border-ink-line py-5 text-sm text-on-ink-muted">
+      <div className="site-wrap flex flex-wrap items-center justify-between gap-3 border-t border-ink-line py-5 pr-24 pb-28 text-sm text-on-ink-muted md:pb-8">
         <p>© {new Date().getFullYear()} Adilflow. All rights reserved.</p>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
           <Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-gold">
@@ -151,6 +152,13 @@ export function SiteFooter() {
           <Link to="/terms" className="inline-flex min-h-11 items-center hover:text-gold">
             Terms of Service
           </Link>
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center hover:text-gold"
+            onClick={() => openCookieSettings()}
+          >
+            Cookie settings
+          </button>
         </nav>
       </div>
     </footer>

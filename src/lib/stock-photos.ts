@@ -27,103 +27,103 @@ export const stockPhotos = {
       { src: "/images/stock/hero-workspace-1920.webp", w: 1920, h: 1080 },
     ],
     photographer: "David Underland",
-    alt: "Stock photo of a dark glass building corner",
+    alt: "A dark glass building corner",
   },
   /** https://www.pexels.com/photo/computer-coding-on-a-computer-screen-6424589/ */
   codeLaptop: {
     sources: sources("code-laptop"),
     photographer: "Nemuel Sereti",
-    alt: "Stock photo of a laptop screen filled with code in a dark room",
+    alt: "A laptop screen filled with code in a dark room",
   },
   /** https://www.pexels.com/photo/person-in-brown-long-sleeve-shirt-typing-on-a-keyboard-9553909/ */
   devDesk: {
     sources: sources("dev-desk"),
     photographer: "Mikhail Fesenko",
-    alt: "Stock photo of a programmer working at a laptop and external monitor",
+    alt: "A programmer working at a laptop and external monitor",
   },
   /** https://www.pexels.com/photo/a-person-holding-a-cellphone-9898392/ */
   phoneChat: {
     sources: sources("phone-chat"),
     photographer: "Ron Lach",
-    alt: "Stock photo of hands holding a phone open to a generic text conversation",
+    alt: "Hands holding a phone open to a generic text conversation",
   },
   /** https://www.pexels.com/photo/graph-on-laptop-screen-3861957/ */
   chartLaptop: {
     sources: sources("chart-laptop"),
     photographer: "ThisIsEngineering",
-    alt: "Stock photo of a laptop displaying a line chart in an office",
+    alt: "A laptop displaying a line chart in an office",
   },
   /** https://www.pexels.com/photo/woman-in-red-top-pointing-on-the-graph-7688455/ */
   marketing: {
     sources: sources("marketing"),
     photographer: "Kindel Media",
-    alt: "Stock photo of two people reviewing marketing charts and a laptop on a table",
+    alt: "Two people reviewing marketing charts and a laptop on a table",
   },
   /** https://www.pexels.com/photo/man-pointing-at-computer-display-3183126/ */
   meeting: {
     sources: sources("meeting"),
     photographer: "fauxels",
-    alt: "Stock photo of people reviewing charts on a laptop during a meeting",
+    alt: "People reviewing charts on a laptop during a meeting",
   },
   /** https://www.pexels.com/photo/a-group-of-people-using-laptops-6476261/ */
   collab: {
     sources: sources("collab"),
     photographer: "Mikael Blomkvist",
-    alt: "Stock photo of colleagues comparing charts on laptops around a table",
+    alt: "Colleagues comparing charts on laptops around a table",
   },
   /** https://www.pexels.com/photo/professional-video-editing-interface-on-computer-screen-31718971/ */
   videoEdit: {
     sources: sources("video-edit"),
     photographer: "Fuka jaz",
-    alt: "Stock photo of a video editing timeline on a computer screen",
+    alt: "A video editing timeline on a computer screen",
   },
   /** https://www.pexels.com/photo/macbook-pro-displaying-website-version-2-on-table-285814/ */
   designScreens: {
     sources: sources("design-screens"),
     photographer: "Tranmautritam",
-    alt: "Stock photo of a desk with a laptop and monitors showing website layouts",
+    alt: "A desk with a laptop and monitors showing website layouts",
   },
   /** https://www.pexels.com/photo/dubai-downtown-with-burj-khalifa-15693274/ */
   dubai: {
     sources: sources("dubai"),
     photographer: "Ahsan Elahi",
-    alt: "Stock photo of the downtown Dubai skyline at night, including Burj Khalifa",
+    alt: "The downtown Dubai skyline at night, including Burj Khalifa",
   },
   /** https://www.pexels.com/photo/skyline-view-of-london-s-financial-district-32174388/ */
   london: {
     sources: sources("london"),
     photographer: "INDU BIKASH SARKER",
-    alt: "Stock photo of London's financial district skyline along the Thames",
+    alt: "London's financial district skyline along the Thames",
   },
   /** https://www.pexels.com/photo/office-buildings-of-manhattan-27088996/ */
   nyc: {
     sources: sources("nyc"),
     photographer: "Aiden Zich",
-    alt: "Stock photo of office towers in Manhattan",
+    alt: "Office towers in Manhattan",
   },
   /** https://www.pexels.com/photo/busy-female-talking-on-smartphone-and-checking-messages-during-work-in-contemporary-office-4476635/ */
   officeCall: {
     sources: sources("office-call"),
     photographer: "kaboompics",
-    alt: "Stock photo of a person on a phone call at a desk with a computer in a bright office",
+    alt: "A person on a phone call at a desk with a computer in a bright office",
   },
   /** https://www.pexels.com/photo/person-using-silver-and-black-laptop-computer-5496464/ */
   handsCode: {
     sources: sources("hands-code"),
     photographer: "Pavel Danilyuk",
-    alt: "Stock photo of hands typing on a laptop in a dark room",
+    alt: "Hands typing on a laptop in a dark room",
   },
   /** https://www.pexels.com/photo/professional-analyzing-data-on-computer-screen-30535628/ */
   analytics: {
     sources: sources("analytics"),
     photographer: "Vitaly Gariev",
-    alt: "Stock photo of a person on a phone beside a monitor showing charts and tables",
+    alt: "A person on a phone beside a monitor showing charts and tables",
   },
   /** https://www.pexels.com/photo/man-in-blue-suit-using-silver-laptop-7109243/ */
   dashboard: {
     sources: sources("dashboard"),
     photographer: "Tiger Lily",
-    alt: "Stock photo of a person reviewing a data dashboard on a laptop",
+    alt: "A person reviewing a data dashboard on a laptop",
   },
 } as const;
 

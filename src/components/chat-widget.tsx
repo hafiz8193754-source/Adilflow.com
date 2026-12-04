@@ -57,7 +57,7 @@ export function ChatWidget() {
       <button
         ref={buttonRef}
         type="button"
-        className="fab-launcher dark-surface fixed right-3 bottom-[4.25rem] z-40 grid size-11 place-items-center rounded-full bg-accent text-ink shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-accent-hover md:bottom-6 md:left-6 md:right-auto md:size-14"
+        className="fab-launcher dark-surface fixed right-4 bottom-[4.75rem] z-40 grid size-11 place-items-center rounded-full bg-accent text-ink shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-accent-hover"
         aria-expanded={open}
         aria-controls="adilflow-chat"
         onClick={() => setOpen((value) => !value)}
@@ -72,7 +72,7 @@ export function ChatWidget() {
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed right-3 bottom-[7.25rem] z-40 w-[min(24rem,calc(100%-1.5rem))] md:bottom-24 md:left-6 md:right-auto"
+          className="fixed right-4 bottom-[8rem] z-40 w-[min(24rem,calc(100%-2rem))]"
         >
           <ChatPanel
             inputIdPrefix="widget"

@@ -123,7 +123,7 @@ const chatbotFaqs = [
   },
   {
     q: "Will the chatbot use our own information?",
-    a: "Yes. It is trained on your pages, FAQs and documents so replies match your products and policies. This demo on adilflow.com only knows Adilflow's own site.",
+    a: "Yes. It is trained on your pages, FAQs and documents so replies match your products and policies. The assistant on this site only answers from Adilflow's own pages.",
   },
   {
     q: "What happens when it cannot answer?",
@@ -185,7 +185,7 @@ export function AiChatbotPage() {
               <a href="#quote">Get a quote</a>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <a href="#demo">Try the demo</a>
+              <a href="#assistant">Try the assistant</a>
             </Button>
             <Button asChild variant="outline" size="lg">
               <a href={site.whatsapp} target="_blank" rel="noreferrer">
@@ -292,10 +292,10 @@ export function AiChatbotPage() {
         </div>
       </section>
 
-      <section id="demo" className="scroll-mt-20 bg-cream py-16 text-fg md:py-24">
+      <section id="assistant" className="scroll-mt-20 bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap grid items-start gap-8 lg:grid-cols-2">
           <div>
-            <h2 className="font-display text-4xl">Try the demo</h2>
+            <h2 className="font-display text-4xl">Try the assistant</h2>
             <p className="mt-4 text-base text-muted">
               This assistant only answers questions about Adilflow, using the copy on this site. It
               will say when it does not know, and it will not invent a price. A bot built for your
@@ -310,7 +310,7 @@ export function AiChatbotPage() {
               .
             </p>
             <p className="mt-4 text-base text-muted">
-              This demo sends what you type to Google Gemini to generate a reply. Do not share
+              This assistant sends what you type to Google Gemini to generate a reply. Do not share
               passwords, payment details, or confidential business data here.
             </p>
           </div>

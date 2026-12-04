@@ -251,7 +251,7 @@ function LeadForm() {
           email,
           subject: "AI chatbot enquiry",
           budget: "AI chatbot — custom quote",
-          message: `Sent from the Adilflow chat demo.\n\nWhat they need:\n${need}`,
+          message: `Sent from the Adilflow website chat.\n\nWhat they need:\n${need}`,
           website,
         },
       });

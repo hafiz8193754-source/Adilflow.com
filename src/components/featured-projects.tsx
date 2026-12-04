@@ -115,9 +115,7 @@ export function ExperienceFacts({ tone = "light" }: { tone?: "light" | "dark" })
           <dd className="mt-1 font-display text-4xl">{experience.websitesSince}</dd>
         </div>
         <div>
-          <dt className={`text-sm ${muted}`}>
-            {role.org} · {role.location}
-          </dt>
+          <dt className={`text-sm ${muted}`}>{role.org}</dt>
           <dd className="mt-1 font-display text-4xl">{role.period}</dd>
         </div>
         <div>
@@ -160,8 +158,8 @@ export function FeaturedProjects({
           Recent builds, live in production.
         </Heading>
         <p className="mt-4 max-w-2xl text-base text-muted">
-          Full stack, React / Next.js and AI automation work — and open to remote roles with European teams.
-          Each case study describes what you can see on the live site today.
+          Full stack, React / Next.js and AI automation work. Each case study describes what you can
+          see on the live site today.
         </p>
         {showFacts ? (
           <div className="mt-8">

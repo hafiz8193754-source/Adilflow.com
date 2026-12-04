@@ -5,7 +5,14 @@ import { ResponsiveImage } from "@/components/responsive-image";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
-import { breadcrumbJson, pageHead } from "@/lib/seo";
+import { ORIGIN, breadcrumbJson, pageHead } from "@/lib/seo";
+
+const caseStudyOg: Record<string, { image: string; alt: string }> = {
+  nadgo: { image: `${ORIGIN}/og/nadgo.png`, alt: "NadGo case study" },
+  "onyx-research": { image: `${ORIGIN}/og/onyx-research.png`, alt: "ONYX Research case study" },
+  "metax-payments": { image: `${ORIGIN}/og/metax-payments.png`, alt: "MetaX Payments case study" },
+  ptpc: { image: `${ORIGIN}/og/ptpc.png`, alt: "PTPC case study" },
+};
 
 export const Route = createFileRoute("/case-studies/$slug")({
   loader: ({ params }) => {
@@ -19,6 +26,8 @@ export const Route = createFileRoute("/case-studies/$slug")({
           title: `${loaderData.client} Case Study | Adilflow`,
           description: loaderData.summary,
           path: `/case-studies/${loaderData.slug}`,
+          image: caseStudyOg[loaderData.slug]?.image,
+          imageAlt: caseStudyOg[loaderData.slug]?.alt,
         })
       : {},
   component: CaseStudyPage,
@@ -54,11 +63,13 @@ function CaseStudyPage() {
             <Button asChild variant="lime" size="lg">
               <Link to="/contact">Get a quote</Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href={study.liveHref} target="_blank" rel="noreferrer">
-                Visit {study.liveLabel}
-              </a>
-            </Button>
+            {"visit" in study && study.visit === false ? null : (
+              <Button asChild variant="outline" size="lg">
+                <a href={study.liveHref} target="_blank" rel="noreferrer">
+                  Visit {study.liveLabel}
+                </a>
+              </Button>
+            )}
           </div>
         </div>
       </section>

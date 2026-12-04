@@ -267,7 +267,7 @@ function ContactPage() {
                 >
                   {status === "sending" ? "Sending…" : "Send message"}
                 </Button>
-                <Button asChild variant="outline" size="lg" className="w-full">
+                <Button asChild variant="outlineInk" size="lg" className="w-full">
                   <a href={whatsappHref} target="_blank" rel="noreferrer">
                     Or chat on WhatsApp
                   </a>

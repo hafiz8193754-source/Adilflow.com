@@ -12,7 +12,8 @@ export function ProjectCard({
   project: Project;
   label?: string;
 }) {
-  const sources = projectSources[project.slug as keyof typeof projectSources];
+  const imageKey = (project.image ?? project.slug) as keyof typeof projectSources;
+  const sources = projectSources[imageKey];
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card text-fg">
       <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
@@ -37,15 +38,17 @@ export function ProjectCard({
             Read the case study
           </Link>
         ) : null}
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-fg"
-        >
-          Visit live site
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
+        {project.live === false ? null : (
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-fg"
+          >
+            Visit live site
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        )}
       </div>
     </article>
   );

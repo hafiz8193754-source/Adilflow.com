@@ -8,6 +8,8 @@ export type CaseStudy = {
   industry: string;
   liveHref: string;
   liveLabel: string;
+  /** False when the live site should not be linked. */
+  visit?: boolean;
   image: readonly Source[];
   /** One sentence for the page description. */
   summary: string;
@@ -59,6 +61,7 @@ export const caseStudies = [
     industry: "Mathematics tutoring platform",
     liveHref: "https://www.inzimationedu.com/",
     liveLabel: "inzimationedu.com",
+    visit: false,
     image: shot("inzimation"),
     summary:
       "Case study: the Inzimation Edu tutoring product, with class scheduling and progress tracking for O-Level, A-Level, and IGCSE.",
@@ -74,13 +77,13 @@ export const caseStudies = [
   },
   {
     slug: "learn-quran-with-kifayat",
-    client: "Learn Quran With Kifayat",
+    client: "Learn Quran With Kafayat",
     industry: "Quran education",
     liveHref: "https://learnquranwithkafayat.com",
-    liveLabel: "LearnQuranWithKafayat.com",
+    liveLabel: "learnquranwithkafayat.com",
     image: shot("kafayat"),
     summary:
-      "Case study: the Learn Quran With Kifayat site, with pages for the teaching offer plus enrolment and WhatsApp contact.",
+      "Case study: the Learn Quran With Kafayat site, with pages for the teaching offer plus enrolment and WhatsApp contact.",
     challenge:
       "The live homepage introduces Muhammad Kifayat Ullah teaching the Holy Quran with Tajweed, Tarjamah, and Tafseer, and offers enrolment and WhatsApp contact.",
     built: [
@@ -334,8 +337,8 @@ export const caseStudies = [
     slug: "psco",
     client: "PSCO",
     industry: "Clinical oncology society",
-    liveHref: "https://home.psco.com.pk/",
-    liveLabel: "home.psco.com.pk",
+    liveHref: "https://psco.com.pk/",
+    liveLabel: "psco.com.pk",
     image: shot("psco"),
     summary:
       "Case study: the PSCO site, with membership, the ONCO program, abstracts, and member login.",
@@ -365,6 +368,7 @@ export const caseStudies = [
   },
   {
     slug: "urke-gartneri",
+    visit: false,
     client: "Urke Gartneri",
     industry: "Horticulture, Norway",
     liveHref: "https://urkegartneri.no/",
@@ -466,6 +470,7 @@ export const projectCaseStudySlug = {
   birahvis: "birahvis-farm",
   probuilt: "probuilt-window-screens",
   hammad: "hammad-trade-store",
+  kafayat: "learn-quran-with-kifayat",
 } as const satisfies Record<string, CaseStudySlug>;
 
 export type CaseStudySlug = (typeof caseStudies)[number]["slug"];

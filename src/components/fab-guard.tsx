@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 const CLEARANCE =
-  "[data-keep-clear], main h1, main h2, main h3, main p, main li, main a, main button, footer a, footer button";
+  "[data-keep-clear], main h1, main h2, main h3, main p, main li, main a, main button, main input, main textarea, main select, main label, footer a, footer button";
 
 /**
  * On small screens the launchers sit in the bottom-right corner. Hide them
@@ -13,21 +13,20 @@ export function FabGuard({ children }: { children: ReactNode }) {
   const [covered, setCovered] = useState(false);
 
   useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 767px)");
     let frame = 0;
 
     const check = () => {
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
-        if (!mobile.matches || document.getElementById("adilflow-chat")) {
+        if (document.getElementById("adilflow-chat")) {
           setCovered(false);
           return;
         }
         const zone = {
-          left: window.innerWidth - 76,
-          right: window.innerWidth - 4,
-          top: window.innerHeight - 136,
-          bottom: window.innerHeight - 4,
+          left: window.innerWidth - 80,
+          right: window.innerWidth - 8,
+          top: window.innerHeight - 132,
+          bottom: window.innerHeight - 8,
         };
         let hit = false;
         for (const node of document.querySelectorAll(CLEARANCE)) {
@@ -51,12 +50,10 @@ export function FabGuard({ children }: { children: ReactNode }) {
     check();
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
-    mobile.addEventListener("change", check);
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
-      mobile.removeEventListener("change", check);
     };
   }, []);
 

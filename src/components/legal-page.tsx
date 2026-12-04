@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteShell } from "@/components/site-shell";
 
-export const legalUpdated = "26 November 2026";
+export const legalUpdated = "4 December 2026";
 
 export const legalLinkClass = "text-accent-ink underline underline-offset-4";
 

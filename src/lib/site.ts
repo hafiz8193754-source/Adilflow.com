@@ -80,38 +80,7 @@ export const pricingServices = [
 ] as const;
 
 export const heroStats = [
-  { value: "40+", label: "Live websites shipped" },
   { value: "4", label: "Ad platforms automated by AI agents" },
-  { value: "Up to 3×", label: "Example paid-media ROAS" },
-  { value: "Up to 4×", label: "Example organic traffic lift" },
-] as const;
-
-export const marketingResults = [
-  {
-    value: "Up to 3×",
-    label: "Example ROAS",
-    note: "Illustrative: best-case Google Ads + Meta accounts; results vary by offer and budget",
-  },
-  {
-    value: "Up to 4×",
-    label: "Example organic traffic lift",
-    note: "Illustrative: example range from technical SEO and content work; not a guarantee",
-  },
-  {
-    value: "Up to 60%",
-    label: "Lower cost-per-lead (example)",
-    note: "Illustrative: example reduction versus prior in-house campaigns; varies by account",
-  },
-  {
-    value: "30K+",
-    label: "Audience grown",
-    note: "Illustrative: combined owned social and email audiences across client accounts",
-  },
-  {
-    value: "Up to 2×",
-    label: "Qualified leads (example)",
-    note: "Illustrative: example lift after tracking, landing pages, and follow-up automation",
-  },
 ] as const;
 
 export const clientNames = [
@@ -139,10 +108,7 @@ export const caseStudies = [
     client: "Multi-brand retainers",
     channels: ["Google Ads", "Meta Ads", "TikTok Ads"],
     body: "Creative, landing pages, and conversion tracking planned together. Budgets moved toward the campaigns that produced qualified conversations — not vanity clicks.",
-    metrics: [
-      { value: "Up to 3×", label: "Example blended ROAS (illustrative)" },
-      { value: "Up to 60%", label: "Example cost-per-lead reduction (illustrative)" },
-    ],
+    metrics: [],
   },
   {
     slug: "commerce",
@@ -151,10 +117,7 @@ export const caseStudies = [
     client: "Fashion, electronics, and specialty retail",
     channels: ["Store UX", "SEO", "CRO"],
     body: "Catalogue architecture, product credibility, and mobile checkout paths for independent brands — from wedding fashion to electronics and specialty retail.",
-    metrics: [
-      { value: "7", label: "Live commerce storefronts" },
-      { value: "Up to 2×", label: "Example qualified enquiry lift (illustrative)" },
-    ],
+    metrics: [],
   },
 ] as const;
 
@@ -196,6 +159,10 @@ export type Project = {
   href: string;
   tech: string[];
   homeLabel?: string;
+  /** Key in projectSources when it differs from slug. */
+  image?: string;
+  /** False hides the live-site link when the site is down. */
+  live?: boolean;
 };
 
 /** Experience facts shown on the homepage and About page. */
@@ -205,7 +172,6 @@ export const experience = {
   roles: [
     {
       org: "MetaX Payments",
-      location: "London · remote",
       period: "2022 – now",
     },
   ],
@@ -348,6 +314,7 @@ export const projects: Project[] = [
   },
   {
     slug: "onyx",
+    image: "featured-onyx",
     title: "ONYX Research",
     client: "Research-grade laboratory materials brand, UK & EU",
     category: "E-commerce",
@@ -372,6 +339,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nad-go",
+    image: "featured-nadgo",
     title: "NadGo™",
     client: "NAD+ wellness & longevity brand, UK & EU",
     category: "E-commerce",
@@ -386,6 +354,7 @@ export const projects: Project[] = [
   {
     slug: "inzimation",
     title: "Inzimation Edu",
+    live: false,
     client: "Mathematics tutoring platform",
     category: "Web Development",
     description:
@@ -394,6 +363,18 @@ export const projects: Project[] = [
     href: "https://www.inzimationedu.com/",
     tech: ["React", "Scheduling", "Lead Capture"],
     homeLabel: "Inzimation Edu",
+  },
+  {
+    slug: "kafayat",
+    title: "Learn Quran With Kafayat",
+    client: "Quran education",
+    category: "Web Development",
+    description:
+      "A public site for the teaching offer, with pages for enrolment and WhatsApp contact.",
+    outcome:
+      "A public site that presents the teaching offer and a way to enrol or message on WhatsApp.",
+    href: "https://learnquranwithkafayat.com",
+    tech: ["Web"],
   },
   {
     slug: "saucedo",
@@ -454,6 +435,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ptpc",
+    image: "featured-ptpc",
     title: "PTPC Tourism",
     client: "Tourism promotion council",
     category: "Brand & Growth",
@@ -506,7 +488,7 @@ export const projects: Project[] = [
     description:
       "A corporate site for an industrial group — capabilities, divisions, and a professional enquiry path for B2B buyers.",
     outcome: "Clear information architecture for a multi-division business.",
-    href: "https://home.psco.com.pk/",
+    href: "https://psco.com.pk/",
     tech: ["Corporate Web", "IA", "SEO"],
   },
   {
@@ -523,6 +505,7 @@ export const projects: Project[] = [
   {
     slug: "urke",
     title: "Urke Gartneri",
+    live: false,
     client: "Horticulture, Norway",
     category: "Web Development",
     description:
@@ -567,10 +550,12 @@ export const projects: Project[] = [
   },
 ];
 
+export const liveProjectCount = projects.length;
+
 export const agentAutomation = {
   eyebrow: "AI agents",
   title: "Any digital workflow, automated with AI agents.",
-  body: "I can convert any digital workflow into automation through AI agents — Meta ads, Google ads, LinkedIn ads, TikTok ads, web development, social media marketing, video generation, and any other digital work your team repeats on a screen. I map the workflow, build the agents, and connect them to your existing tools, with human review where it matters.",
+  body: "Meta ads, Google ads, LinkedIn ads, TikTok ads, web development, social media marketing, video generation, and any other digital work your team repeats on a screen. I map the workflow, build the agents, and connect them to your existing tools, with human review where it matters.",
   areas: [
     "Meta ads",
     "Google ads",
@@ -736,7 +721,7 @@ export const journey = [
   {
     year: "2024",
     title: "Growth & scale",
-    body: "Dozens of sites shipped, six-figure audience growth across client accounts, and work with teams abroad.",
+    body: "Dozens of sites shipped, and work with teams abroad.",
   },
   {
     year: "2025",
@@ -799,7 +784,7 @@ export const education = [
 ] as const;
 
 export const awards = [
-  "Provincial Champion — 2nd Place, Chief Minister’s Debate Competition",
+  "2nd place, Provincial Champion, Chief Minister’s Debate Competition",
   "Academic excellence — 3.79 / 4 CGPA, consecutive First Division",
   "Passion Certificate — Jamia Arabia Anwar-ul-Uloom",
   "Computer Proficiency Certificate — Jinn-e-Hunar Foundation",
@@ -831,7 +816,6 @@ export const testimonials = [
       "Muhammad built our entire mathematics tutoring platform from scratch. The student progress tracking, class scheduling, and responsive design exceeded our expectations. Professional, timely, and technically brilliant.",
     name: "M. Inzimam Sajid",
     role: "Founder, Inzimation Edu",
-    href: "https://www.inzimationedu.com/",
   },
   {
     quote:

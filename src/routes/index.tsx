@@ -1,11 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
-import { AiVideos } from "@/components/ai-videos";
-import { FeaturedProjects } from "@/components/featured-projects";
 import { GuaranteesSection } from "@/components/guarantees";
-import { PricingSection } from "@/components/pricing-cards";
-import { ProjectCard } from "@/components/project-card";
 import { EditorialPhoto } from "@/components/editorial-photo";
 import { PageHero } from "@/components/page-hero";
 import { ResponsiveImage } from "@/components/responsive-image";
@@ -16,14 +12,11 @@ import { cardPhotoSizes, photoForService, stockPhotos } from "@/lib/stock-photos
 import { faqPageJson, pageHead } from "@/lib/seo";
 import {
   agentAutomation,
-  clientNames,
   faqs,
   heroStats,
-  homeProjectOrder,
   homeServices,
-  marketingResults,
+  liveProjectCount,
   process,
-  projects,
   site,
   testimonials,
 } from "@/lib/site";
@@ -56,11 +49,13 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const selected = homeProjectOrder.map((slug) => projects.find((item) => item.slug === slug)!);
   const featuredStudies = homeCaseStudySlugs.map(
     (slug) => caseStudies.find((item) => item.slug === slug)!,
   );
-  const quietStats = heroStats.filter((item) => !item.label.toLowerCase().includes("example"));
+  const quietStats = [
+    { value: String(liveProjectCount), label: "Live projects" },
+    ...heroStats,
+  ];
 
   return (
     <SiteShell>
@@ -126,33 +121,6 @@ function Home() {
       </PageHero>
 
       <section
-        className="dark-surface overflow-hidden border-y border-gold/25 bg-ink py-8"
-        aria-label="Selected clients and projects"
-      >
-        <h2 className="site-wrap text-[11px] tracking-[0.32em] text-gold uppercase">
-          Selected clients and projects
-        </h2>
-        <div className="client-marquee mt-5">
-          <ul className="client-track">
-            {[...clientNames, ...clientNames].map((name, index) => (
-              <li
-                key={`${name}-${index}`}
-                aria-hidden={index >= clientNames.length ? true : undefined}
-                className="font-display text-2xl tracking-tight whitespace-nowrap text-gold/80"
-              >
-                {name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <FeaturedProjects
-        eyebrowClassName="text-[11px] tracking-[0.32em] text-gold-ink"
-        sectionClassName="scroll-mt-20 bg-cream pt-8 pb-16 text-fg md:pt-10 md:pb-24"
-      />
-
-      <section
         id="case-studies"
         className="scroll-mt-20 border-t border-gold/30 bg-cream py-24 text-fg md:py-32"
       >
@@ -180,30 +148,47 @@ function Home() {
         </div>
       </section>
 
-      <section
-        id="work"
-        className="scroll-mt-20 border-t border-gold/30 bg-cream py-20 text-fg md:py-28"
-      >
+      <section id="process" className="scroll-mt-20 bg-cream py-20 text-fg md:py-28">
         <div className="site-wrap">
-          <h2 className="font-display text-4xl leading-tight md:text-5xl">
-            Live products, built to convert.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base text-muted">
-            A selection from 40+ shipped websites — growth brands, home services, hospitality,
-            education and healthcare.
-          </p>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {selected.map((project) => (
-              <ProjectCard key={project.slug} project={project} label={project.homeLabel} />
+          <h2 className="font-display text-4xl md:text-5xl">Process</h2>
+          <EditorialPhoto id="officeCall" sizes="100vw" ratio="aspect-[2/1]" className="mt-10 rounded-lg" />
+          <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {process.map((step) => (
+              <li key={step.n} className="border-t border-gold/40 pt-5">
+                <p className="font-display text-3xl text-gold-ink">{step.n}</p>
+                <h3 className="mt-3 font-display text-2xl">{step.title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-muted">{step.body}</p>
+              </li>
             ))}
-          </div>
-          <div className="mt-8">
-            <Link
-              to="/portfolio"
-              className="inline-flex min-h-11 items-center text-base font-medium text-fg underline decoration-fg/30 underline-offset-4"
-            >
-              Full portfolio
-            </Link>
+          </ol>
+        </div>
+      </section>
+
+      <GuaranteesSection />
+
+      <section className="bg-cream py-20 text-fg md:py-28">
+        <div className="site-wrap">
+          <h2 className="font-display text-4xl md:text-5xl">What partners say</h2>
+          <div className="mt-12 grid gap-12 md:grid-cols-3">
+            {testimonials.map((item) => (
+              <figure key={item.name} className="border-t border-gold/40 pt-6">
+                <blockquote className="font-display text-2xl leading-snug">“{item.quote}”</blockquote>
+                <figcaption className="mt-6">
+                  <p className="font-medium">{item.name}</p>
+                  <p className="text-sm text-muted">{item.role}</p>
+                  {"href" in item && item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1 inline-flex min-h-11 items-center text-sm underline decoration-fg/30 underline-offset-4"
+                    >
+                      Visit website
+                    </a>
+                  ) : null}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
@@ -277,71 +262,6 @@ function Home() {
         </div>
       </section>
 
-      <AiVideos />
-
-      <section id="process" className="scroll-mt-20 bg-cream py-20 text-fg md:py-28">
-        <div className="site-wrap">
-          <h2 className="font-display text-4xl md:text-5xl">Process</h2>
-          <EditorialPhoto id="collab" sizes="100vw" ratio="aspect-[2/1]" className="mt-10 rounded-lg" />
-          <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((step) => (
-              <li key={step.n} className="border-t border-gold/40 pt-5">
-                <p className="font-display text-3xl text-gold-ink">{step.n}</p>
-                <h3 className="mt-3 font-display text-2xl">{step.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section id="results" className="dark-surface scroll-mt-20 bg-ink py-20 md:py-28">
-        <div className="site-wrap">
-          <h2 className="font-display text-4xl text-on-ink md:text-5xl">Results</h2>
-          <div className="mt-12 divide-y divide-gold/25 border-y border-gold/30">
-            {marketingResults.map((item) => (
-              <article
-                key={item.label}
-                className="grid gap-2 py-7 md:grid-cols-12 md:items-baseline md:gap-8"
-              >
-                <p className="font-display text-4xl text-on-ink md:col-span-3">{item.value}</p>
-                <h3 className="text-base font-medium text-on-ink md:col-span-3">{item.label}</h3>
-                <p className="text-base text-on-ink-muted md:col-span-6">{item.note}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-cream py-20 text-fg md:py-28">
-        <div className="site-wrap">
-          <h2 className="font-display text-4xl md:text-5xl">What partners say</h2>
-          <div className="mt-12 grid gap-12 md:grid-cols-3">
-            {testimonials.map((item) => (
-              <figure key={item.name} className="border-t border-gold/40 pt-6">
-                <blockquote className="font-display text-2xl leading-snug">“{item.quote}”</blockquote>
-                <figcaption className="mt-6">
-                  <p className="font-medium">{item.name}</p>
-                  <p className="text-sm text-muted">{item.role}</p>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-1 inline-flex min-h-11 items-center text-sm underline decoration-fg/30 underline-offset-4"
-                  >
-                    Visit website
-                  </a>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <PricingSection />
-
-      <GuaranteesSection />
-
       <section id="faq" className="dark-surface scroll-mt-20 bg-ink py-20 text-on-ink md:py-28">
         <div className="site-wrap max-w-3xl">
           <h2 className="font-display text-4xl md:text-5xl">FAQ</h2>
@@ -356,12 +276,6 @@ function Home() {
         className="dark-surface scroll-mt-20 border-t border-ink-line bg-ink py-20 md:py-28"
       >
         <div className="site-wrap">
-          <EditorialPhoto
-            id="officeCall"
-            sizes="100vw"
-            ratio="aspect-[3/2]"
-            className="mb-10"
-          />
           <div className="max-w-3xl">
             <h2 className="font-display text-4xl text-on-ink md:text-5xl">
               Have a project in mind? Let's talk.
