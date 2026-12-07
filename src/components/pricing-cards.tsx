@@ -84,7 +84,7 @@ export function PricingSection({
           </H>
           <p className="mt-4 max-w-2xl text-base text-on-ink-muted md:text-lg">{pricingNote}</p>
           <EditorialPhoto
-            id="meeting"
+            id="chartHands"
             sizes="100vw"
             priority={imagePriority}
             ratio="aspect-[3/2]"

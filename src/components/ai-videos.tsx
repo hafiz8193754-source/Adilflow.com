@@ -19,7 +19,7 @@ export function AiVideos({ id = "videos" }: { id?: string }) {
           </p>
         </div>
         <EditorialPhoto
-          id="videoEdit"
+          id="pairCode"
           sizes="100vw"
           ratio="aspect-[3/2]"
           className="mt-8"

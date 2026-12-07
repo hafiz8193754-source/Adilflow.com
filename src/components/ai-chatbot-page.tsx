@@ -168,7 +168,7 @@ export function AiChatbotPage() {
         ])}
       />
 
-      <PageHero photo="phoneChat" priority>
+      <PageHero photo="sunlitTalk" priority>
         <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">AI chatbot services</p>
           <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">

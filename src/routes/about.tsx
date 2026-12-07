@@ -26,7 +26,7 @@ export function AboutPage() {
   return (
     <SiteShell>
       <JsonLd data={personJson} />
-      <PageHero photo="designScreens" priority>
+      <PageHero photo="sunlitTalk" priority>
         <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">About</p>
           <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
@@ -85,7 +85,7 @@ export function AboutPage() {
         <div className="site-wrap">
           <h2 className="font-display text-4xl text-on-ink">The path here</h2>
           <EditorialPhoto
-            id="handsCode"
+            id="chartHands"
             sizes="100vw"
             ratio="aspect-[3/2]"
             className="mt-8"

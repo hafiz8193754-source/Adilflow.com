@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
         "AI agents, chatbots and fast websites that bring in leads. Adilflow builds for clients in the US, UK, Europe and Dubai. Get a quote on WhatsApp.",
       path: "/",
     });
-    const hero = stockPhotos.heroWorkspace;
+    const hero = stockPhotos.heroMeeting;
     return {
       ...head,
       links: [
@@ -36,8 +36,11 @@ export const Route = createFileRoute("/")({
         {
           rel: "preload",
           as: "image",
-          href: hero.sources[1].src,
-          imageSrcSet: hero.sources.map((item) => `${item.src} ${item.w}w`).join(", "),
+          href: hero.sources[1].src.replace(/\.webp$/, ".avif"),
+          type: "image/avif",
+          imageSrcSet: hero.sources
+            .map((item) => `${item.src.replace(/\.webp$/, ".avif")} ${item.w}w`)
+            .join(", "),
           imageSizes: "100vw",
           fetchPriority: "high",
         },
@@ -53,7 +56,7 @@ function Home() {
   return (
     <SiteShell>
       <JsonLd data={faqPageJson(faqs)} />
-      <PageHero photo="heroWorkspace" priority grain cinematic>
+      <PageHero photo="heroMeeting" priority grain cinematic>
         <div className="site-wrap pt-10 pb-2 md:pt-20 md:pb-3">
           <div className="max-w-4xl" data-keep-clear>
             <p className="home-rise text-[11px] tracking-[0.32em] text-gold uppercase">
@@ -130,7 +133,7 @@ function Home() {
       <section id="process" className="scroll-mt-20 bg-cream py-20 text-fg md:py-28">
         <div className="site-wrap">
           <h2 className="font-display text-4xl md:text-5xl">Process</h2>
-          <EditorialPhoto id="officeCall" sizes="100vw" ratio="aspect-[2/1]" className="mt-10 rounded-lg" />
+          <EditorialPhoto id="whiteboard" sizes="100vw" ratio="aspect-[2/1]" className="mt-10 rounded-lg" />
           <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((step) => (
               <li key={step.n} className="border-t border-gold/40 pt-5">

@@ -28,6 +28,7 @@ export function EditorialPhoto({
         sizes={sizes}
         alt={photo.alt}
         priority={priority}
+        avif
         className={cn(
           ratio,
           "w-full max-w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]",

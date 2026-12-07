@@ -116,7 +116,7 @@ function ContactPage() {
     <SiteShell>
       <JsonLd data={contactPageJson} />
       <JsonLd data={faqPageJson(faqs)} />
-      <PageHero photo="chartLaptop" priority>
+      <PageHero photo="windowNotes" priority>
         <div className="site-wrap max-w-3xl py-16 md:py-24">
           <p className="text-sm tracking-widest text-accent uppercase">Contact</p>
           <h1 className="mt-3 font-display text-5xl text-on-ink md:text-6xl">
