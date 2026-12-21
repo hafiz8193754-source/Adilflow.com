@@ -53,6 +53,8 @@ const routes = {
   "/blog/ai-automation-for-small-businesses": ["src/lib/blog-posts.ts"],
   "/blog/how-much-does-a-website-cost": ["src/lib/blog-posts.ts"],
   "/blog/remote-web-developer-vs-local-agency": ["src/lib/blog-posts.ts"],
+  "/blog/ai-workflow-automation-agency-uk-london": ["src/lib/blog-posts.ts"],
+  "/blog/api-and-ai-integration-agency": ["src/lib/blog-posts.ts"],
 };
 const today = new Date().toISOString().slice(0, 10);
 const lastmod = (files) => {
