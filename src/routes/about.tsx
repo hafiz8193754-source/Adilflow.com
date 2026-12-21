@@ -15,9 +15,9 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () =>
     pageHead({
-      title: "About Muhammad Adil — Founder of Adilflow",
+      title: "About Adilflow | Muhammad Adil, Web & AI Developer",
       description:
-        "Muhammad Adil is a full-stack developer and AI automation specialist working with clients in the US, UK, Europe and Dubai. Read his story, stack and results.",
+        "Muhammad Adil founded Adilflow to build websites, AI agents and automation for businesses in the UK, Europe, USA and Dubai. Read his story and stack.",
       path: "/about",
     }),
 });

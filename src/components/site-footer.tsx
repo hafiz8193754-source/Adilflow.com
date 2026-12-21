@@ -109,6 +109,8 @@ export function SiteFooter() {
               ["USA", "/us/ai-automation-agency"],
               ["UK & Europe", "/uk-europe/ai-automation-agency"],
               ["Dubai & UAE", "/dubai/ai-automation-agency"],
+              ["Web development UK & Europe", "/uk-europe/web-development"],
+              ["Web development Dubai & UAE", "/dubai/web-development"],
             ].map(([label, href]) => (
               <li key={href}>
                 <a

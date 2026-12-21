@@ -28,9 +28,9 @@ export const Route = createFileRoute("/portfolio")({
   component: PortfolioPage,
   head: () =>
     pageHead({
-      title: "Portfolio | Adilflow",
+      title: "Web Design & AI Automation Portfolio | Adilflow",
       description:
-        "Live websites, AI agents and automation projects built by Adilflow.",
+        "Live websites, online stores and AI automation projects built by Adilflow for clients in the UK, Europe, USA and beyond. View the work.",
       path: "/portfolio",
     }),
 });

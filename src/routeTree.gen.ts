@@ -25,12 +25,14 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.index'
 import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
 import { Route as DubaiAiAutomationAgencyRouteImport } from './routes/dubai.ai-automation-agency'
+import { Route as DubaiWebDevelopmentRouteImport } from './routes/dubai.web-development'
 import { Route as ServicesAiAutomationAgencyRouteImport } from './routes/services_.ai-automation-agency'
 import { Route as ServicesAiChatbotDevelopmentRouteImport } from './routes/services_.ai-chatbot-development'
 import { Route as ServicesPaidAdsRouteImport } from './routes/services_.paid-ads'
 import { Route as ServicesSeoServicesRouteImport } from './routes/services_.seo-services'
 import { Route as ServicesWebDevelopmentRouteImport } from './routes/services_.web-development'
 import { Route as UkEuropeAiAutomationAgencyRouteImport } from './routes/uk-europe.ai-automation-agency'
+import { Route as UkEuropeWebDevelopmentRouteImport } from './routes/uk-europe.web-development'
 import { Route as UsAiAutomationAgencyRouteImport } from './routes/us.ai-automation-agency'
 
 const IndexRoute = IndexRouteImport.update({
@@ -113,6 +115,11 @@ const DubaiAiAutomationAgencyRoute = DubaiAiAutomationAgencyRouteImport.update({
   path: '/dubai/ai-automation-agency',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DubaiWebDevelopmentRoute = DubaiWebDevelopmentRouteImport.update({
+  id: '/dubai/web-development',
+  path: '/dubai/web-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesAiAutomationAgencyRoute =
   ServicesAiAutomationAgencyRouteImport.update({
     id: '/services_/ai-automation-agency',
@@ -146,6 +153,11 @@ const UkEuropeAiAutomationAgencyRoute =
     path: '/uk-europe/ai-automation-agency',
     getParentRoute: () => rootRouteImport,
   } as any)
+const UkEuropeWebDevelopmentRoute = UkEuropeWebDevelopmentRouteImport.update({
+  id: '/uk-europe/web-development',
+  path: '/uk-europe/web-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UsAiAutomationAgencyRoute = UsAiAutomationAgencyRouteImport.update({
   id: '/us/ai-automation-agency',
   path: '/us/ai-automation-agency',
@@ -167,12 +179,14 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/dubai/ai-automation-agency': typeof DubaiAiAutomationAgencyRoute
+  '/dubai/web-development': typeof DubaiWebDevelopmentRoute
   '/services/ai-automation-agency': typeof ServicesAiAutomationAgencyRoute
   '/services/ai-chatbot-development': typeof ServicesAiChatbotDevelopmentRoute
   '/services/paid-ads': typeof ServicesPaidAdsRoute
   '/services/seo-services': typeof ServicesSeoServicesRoute
   '/services/web-development': typeof ServicesWebDevelopmentRoute
   '/uk-europe/ai-automation-agency': typeof UkEuropeAiAutomationAgencyRoute
+  '/uk-europe/web-development': typeof UkEuropeWebDevelopmentRoute
   '/us/ai-automation-agency': typeof UsAiAutomationAgencyRoute
   '/blog/': typeof BlogIndexRoute
   '/case-studies/': typeof CaseStudiesIndexRoute
@@ -192,12 +206,14 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/dubai/ai-automation-agency': typeof DubaiAiAutomationAgencyRoute
+  '/dubai/web-development': typeof DubaiWebDevelopmentRoute
   '/services/ai-automation-agency': typeof ServicesAiAutomationAgencyRoute
   '/services/ai-chatbot-development': typeof ServicesAiChatbotDevelopmentRoute
   '/services/paid-ads': typeof ServicesPaidAdsRoute
   '/services/seo-services': typeof ServicesSeoServicesRoute
   '/services/web-development': typeof ServicesWebDevelopmentRoute
   '/uk-europe/ai-automation-agency': typeof UkEuropeAiAutomationAgencyRoute
+  '/uk-europe/web-development': typeof UkEuropeWebDevelopmentRoute
   '/us/ai-automation-agency': typeof UsAiAutomationAgencyRoute
   '/blog': typeof BlogIndexRoute
   '/case-studies': typeof CaseStudiesIndexRoute
@@ -218,12 +234,14 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/dubai/ai-automation-agency': typeof DubaiAiAutomationAgencyRoute
+  '/dubai/web-development': typeof DubaiWebDevelopmentRoute
   '/services_/ai-automation-agency': typeof ServicesAiAutomationAgencyRoute
   '/services_/ai-chatbot-development': typeof ServicesAiChatbotDevelopmentRoute
   '/services_/paid-ads': typeof ServicesPaidAdsRoute
   '/services_/seo-services': typeof ServicesSeoServicesRoute
   '/services_/web-development': typeof ServicesWebDevelopmentRoute
   '/uk-europe/ai-automation-agency': typeof UkEuropeAiAutomationAgencyRoute
+  '/uk-europe/web-development': typeof UkEuropeWebDevelopmentRoute
   '/us/ai-automation-agency': typeof UsAiAutomationAgencyRoute
   '/blog/': typeof BlogIndexRoute
   '/case-studies/': typeof CaseStudiesIndexRoute
@@ -245,12 +263,14 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/case-studies/$slug'
     | '/dubai/ai-automation-agency'
+    | '/dubai/web-development'
     | '/services/ai-automation-agency'
     | '/services/ai-chatbot-development'
     | '/services/paid-ads'
     | '/services/seo-services'
     | '/services/web-development'
     | '/uk-europe/ai-automation-agency'
+    | '/uk-europe/web-development'
     | '/us/ai-automation-agency'
     | '/blog/'
     | '/case-studies/'
@@ -270,12 +290,14 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/case-studies/$slug'
     | '/dubai/ai-automation-agency'
+    | '/dubai/web-development'
     | '/services/ai-automation-agency'
     | '/services/ai-chatbot-development'
     | '/services/paid-ads'
     | '/services/seo-services'
     | '/services/web-development'
     | '/uk-europe/ai-automation-agency'
+    | '/uk-europe/web-development'
     | '/us/ai-automation-agency'
     | '/blog'
     | '/case-studies'
@@ -295,12 +317,14 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/case-studies/$slug'
     | '/dubai/ai-automation-agency'
+    | '/dubai/web-development'
     | '/services_/ai-automation-agency'
     | '/services_/ai-chatbot-development'
     | '/services_/paid-ads'
     | '/services_/seo-services'
     | '/services_/web-development'
     | '/uk-europe/ai-automation-agency'
+    | '/uk-europe/web-development'
     | '/us/ai-automation-agency'
     | '/blog/'
     | '/case-studies/'
@@ -321,12 +345,14 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
   DubaiAiAutomationAgencyRoute: typeof DubaiAiAutomationAgencyRoute
+  DubaiWebDevelopmentRoute: typeof DubaiWebDevelopmentRoute
   ServicesAiAutomationAgencyRoute: typeof ServicesAiAutomationAgencyRoute
   ServicesAiChatbotDevelopmentRoute: typeof ServicesAiChatbotDevelopmentRoute
   ServicesPaidAdsRoute: typeof ServicesPaidAdsRoute
   ServicesSeoServicesRoute: typeof ServicesSeoServicesRoute
   ServicesWebDevelopmentRoute: typeof ServicesWebDevelopmentRoute
   UkEuropeAiAutomationAgencyRoute: typeof UkEuropeAiAutomationAgencyRoute
+  UkEuropeWebDevelopmentRoute: typeof UkEuropeWebDevelopmentRoute
   UsAiAutomationAgencyRoute: typeof UsAiAutomationAgencyRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CaseStudiesIndexRoute: typeof CaseStudiesIndexRoute
@@ -446,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DubaiAiAutomationAgencyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dubai/web-development': {
+      id: '/dubai/web-development'
+      path: '/dubai/web-development'
+      fullPath: '/dubai/web-development'
+      preLoaderRoute: typeof DubaiWebDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services_/ai-automation-agency': {
       id: '/services_/ai-automation-agency'
       path: '/services/ai-automation-agency'
@@ -488,6 +521,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UkEuropeAiAutomationAgencyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uk-europe/web-development': {
+      id: '/uk-europe/web-development'
+      path: '/uk-europe/web-development'
+      fullPath: '/uk-europe/web-development'
+      preLoaderRoute: typeof UkEuropeWebDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/us/ai-automation-agency': {
       id: '/us/ai-automation-agency'
       path: '/us/ai-automation-agency'
@@ -513,12 +553,14 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   CaseStudiesSlugRoute: CaseStudiesSlugRoute,
   DubaiAiAutomationAgencyRoute: DubaiAiAutomationAgencyRoute,
+  DubaiWebDevelopmentRoute: DubaiWebDevelopmentRoute,
   ServicesAiAutomationAgencyRoute: ServicesAiAutomationAgencyRoute,
   ServicesAiChatbotDevelopmentRoute: ServicesAiChatbotDevelopmentRoute,
   ServicesPaidAdsRoute: ServicesPaidAdsRoute,
   ServicesSeoServicesRoute: ServicesSeoServicesRoute,
   ServicesWebDevelopmentRoute: ServicesWebDevelopmentRoute,
   UkEuropeAiAutomationAgencyRoute: UkEuropeAiAutomationAgencyRoute,
+  UkEuropeWebDevelopmentRoute: UkEuropeWebDevelopmentRoute,
   UsAiAutomationAgencyRoute: UsAiAutomationAgencyRoute,
   BlogIndexRoute: BlogIndexRoute,
   CaseStudiesIndexRoute: CaseStudiesIndexRoute,

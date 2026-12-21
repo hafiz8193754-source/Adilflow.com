@@ -20,14 +20,15 @@ import { faqs } from "@/lib/site";
 import { budgets, site, subjects } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { sendContact } from "@/lib/contact/send-contact";
+import { TrustBlock, trustCaseStudies } from "@/components/trust-block";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () =>
     pageHead({
-      title: "Contact Adilflow — Get a Quote",
+      title: "Contact Adilflow | Get a Website or AI Automation Quote",
       description:
-        "Tell Adilflow about your project. Reply within 24 hours by email (hello@adilflow.com) or WhatsApp (+44 7878 268504).",
+        "Tell Adilflow about your website or AI automation project. Reply within 24 hours by email (hello@adilflow.com) or WhatsApp +44 7878 268504.",
       path: "/contact",
     }),
 });
@@ -300,6 +301,7 @@ function ContactPage() {
           </aside>
         </div>
       </section>
+      <TrustBlock caseStudySlugs={trustCaseStudies["/contact"]} />
     </SiteShell>
   );
 }

@@ -3,11 +3,36 @@ import { CtaStrip } from "@/components/cta-strip";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
+import { TrustBlock, trustCaseStudies } from "@/components/trust-block";
+import { GuaranteeGrid } from "@/components/guarantees";
 import { Button } from "@/components/ui/button";
 import { landings, type Landing, type LandingPath } from "@/lib/landing";
 import { landingPhoto } from "@/lib/stock-photos";
 import { breadcrumbJson, faqPageJson, pageHead, serviceJson } from "@/lib/seo";
 import { projects } from "@/lib/site";
+
+/** Renders [label](href) markdown links inside section text; plain text otherwise. */
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+        return m ? (
+          <a
+            key={i}
+            href={m[2]}
+            className="underline decoration-fg/30 underline-offset-4 hover:text-accent-ink"
+          >
+            {m[1]}
+          </a>
+        ) : (
+          <span key={i}>{part}</span>
+        );
+      })}
+    </>
+  );
+}
 
 export function landingHead(path: LandingPath) {
   const l: Landing = landings[path];
@@ -51,7 +76,11 @@ export function LandingPage({ path }: { path: LandingPath }) {
           {l.sections.map((s) => (
             <article key={s.heading} className="rounded-2xl border border-line bg-card p-6">
               <h2 className="font-display text-3xl">{s.heading}</h2>
-              {s.body ? <p className="mt-3 text-base text-muted">{s.body}</p> : null}
+              {s.body ? (
+                <p className="mt-3 text-base text-muted">
+                  <RichText text={s.body} />
+                </p>
+              ) : null}
               {s.points ? (
                 <ul className="mt-4 space-y-2 text-base">
                   {s.points.map((point) => (
@@ -121,8 +150,33 @@ export function LandingPage({ path }: { path: LandingPath }) {
               </li>
             ))}
           </ul>
+          {l.links?.length ? (
+            <ul className="mt-6 space-y-2">
+              {l.links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="inline-flex min-h-11 items-center text-base underline decoration-fg/30 underline-offset-4 hover:text-accent-ink"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </section>
+      {l.guarantees ? (
+        <section className="bg-cream pb-16 text-fg md:pb-24">
+          <div className="site-wrap">
+            <h2 className="font-display text-4xl">Guarantees</h2>
+            <div className="mt-8">
+              <GuaranteeGrid />
+            </div>
+          </div>
+        </section>
+      ) : null}
+      {trustCaseStudies[path] ? <TrustBlock caseStudySlugs={trustCaseStudies[path]} /> : null}
       <CtaStrip />
     </SiteShell>
   );

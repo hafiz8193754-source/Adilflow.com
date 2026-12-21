@@ -130,6 +130,8 @@ export const landingPhoto = {
   "/uk-europe/ai-automation-agency": "windowNotes",
   "/us/ai-automation-agency": "pairCode",
   "/dubai/ai-automation-agency": "planning",
+  "/uk-europe/web-development": "windowLaptop",
+  "/dubai/web-development": "planning",
 } as const satisfies Record<LandingPath, StockId>;
 
 const blogPhoto = {

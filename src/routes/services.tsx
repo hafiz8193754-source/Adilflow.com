@@ -18,9 +18,9 @@ export const Route = createFileRoute("/services")({
   component: ServicesPage,
   head: () =>
     pageHead({
-      title: "Services: AI Agents, Web Dev, SEO & Ads | Adilflow",
+      title: "AI Automation, Web Development & SEO Services | Adilflow",
       description:
-        "AI automation, chatbot development, full-stack websites, SEO and Google/Meta ads under one roof. See what each service includes and request a quote.",
+        "AI agents, workflow automation, chatbots, websites, SEO and Google/Meta ads for businesses in the UK, US and UAE. See what each service includes.",
       path: "/services",
     }),
 });
