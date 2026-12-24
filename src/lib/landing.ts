@@ -230,6 +230,7 @@ export const landings = {
         href: "/blog/ai-workflow-automation-agency-uk-london",
         label: "AI workflow automation agency UK: London buyer's guide",
       },
+      { href: "/blog/api-and-ai-integration-agency", label: "API and AI integration agency: how to choose one" },
     ],
   },
   "/us/ai-automation-agency": {
@@ -251,6 +252,9 @@ export const landings = {
     projectSlugs: ["saucedo", "amargosa", "probuilt"],
     faqs: [{ q: "Do you quote in USD?", a: "Yes. Quotes are given in USD for US clients." }, remoteFaq, pricingFaq],
     related: ["/services/ai-chatbot-development", "/services/ai-automation-agency"],
+    links: [
+      { href: "/blog/ai-automation-for-small-businesses", label: "AI automation for small businesses: 10 workflows" },
+    ],
   },
   "/dubai/ai-automation-agency": {
     path: "/dubai/ai-automation-agency",
@@ -271,6 +275,10 @@ export const landings = {
     projectSlugs: ["metax", "nad-go", "aiaunties"],
     faqs: [{ q: "Can you build Arabic websites?", a: "Yes. Sites can be built in English and Arabic." }, remoteFaq, pricingFaq],
     related: ["/services/ai-chatbot-development", "/services/web-development", "/dubai/web-development"],
+    links: [
+      { href: "/blog/ai-automation-agency-dubai-uae", label: "AI automation agency in Dubai and the UAE: buyer's guide" },
+      { href: "/blog/ai-automation-for-small-businesses", label: "AI automation for small businesses: 10 workflows" },
+    ],
   },
   "/uk-europe/web-development": {
     path: "/uk-europe/web-development",
@@ -335,6 +343,8 @@ export const landings = {
       { href: "/case-studies/metax-payments", label: "MetaX Payments case study" },
       { href: "/case-studies/nadgo", label: "NadGo case study" },
       { href: "/case-studies/onyx-research", label: "ONYX Research case study" },
+      { href: "/blog/remote-web-developer-vs-local-agency", label: "Remote web developer vs local agency" },
+      { href: "/blog/how-much-does-a-website-cost", label: "How much does a website cost in 2026?" },
     ],
     guarantees: true,
   },
@@ -392,6 +402,8 @@ export const landings = {
       { href: "/case-studies/metax-payments", label: "MetaX Payments case study" },
       { href: "/case-studies/nadgo", label: "NadGo case study" },
       { href: "/case-studies/ai-aunties", label: "AI Aunties case study" },
+      { href: "/blog/web-design-development-company-dubai-uae", label: "How to choose a web design company in Dubai and the UAE" },
+      { href: "/blog/how-much-does-a-website-cost", label: "How much does a website cost in 2026?" },
     ],
   },
 } satisfies Record<string, Landing>;

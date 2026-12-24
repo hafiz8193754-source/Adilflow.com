@@ -57,6 +57,8 @@ const routes = {
   "/blog/remote-web-developer-vs-local-agency": ["src/lib/blog-posts.ts"],
   "/blog/ai-workflow-automation-agency-uk-london": ["src/lib/blog-posts.ts"],
   "/blog/api-and-ai-integration-agency": ["src/lib/blog-posts.ts"],
+  "/blog/web-design-development-company-dubai-uae": ["src/lib/blog-posts.ts"],
+  "/blog/ai-automation-agency-dubai-uae": ["src/lib/blog-posts.ts"],
 };
 const today = new Date().toISOString().slice(0, 10);
 const lastmod = (files) => {
