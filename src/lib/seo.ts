@@ -100,6 +100,7 @@ export const serviceCatalog = [
   { name: "Full-stack web development", path: "/services/web-development" },
   { name: "SEO services", path: "/services/seo-services" },
   { name: "Paid media (Google & Meta ads)", path: "/services/paid-ads" },
+  { name: "App development", path: "/services/app-development" },
 ] as const;
 
 const SERVED = ["United States", "United Kingdom", "European Union", "United Arab Emirates", "Worldwide"];

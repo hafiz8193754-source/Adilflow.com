@@ -28,6 +28,7 @@ import { Route as DubaiAiAutomationAgencyRouteImport } from './routes/dubai.ai-a
 import { Route as DubaiWebDevelopmentRouteImport } from './routes/dubai.web-development'
 import { Route as ServicesAiAutomationAgencyRouteImport } from './routes/services_.ai-automation-agency'
 import { Route as ServicesAiChatbotDevelopmentRouteImport } from './routes/services_.ai-chatbot-development'
+import { Route as ServicesAppDevelopmentRouteImport } from './routes/services_.app-development'
 import { Route as ServicesPaidAdsRouteImport } from './routes/services_.paid-ads'
 import { Route as ServicesSeoServicesRouteImport } from './routes/services_.seo-services'
 import { Route as ServicesWebDevelopmentRouteImport } from './routes/services_.web-development'
@@ -132,6 +133,11 @@ const ServicesAiChatbotDevelopmentRoute =
     path: '/services/ai-chatbot-development',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesAppDevelopmentRoute = ServicesAppDevelopmentRouteImport.update({
+  id: '/services_/app-development',
+  path: '/services/app-development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesPaidAdsRoute = ServicesPaidAdsRouteImport.update({
   id: '/services_/paid-ads',
   path: '/services/paid-ads',
@@ -182,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/dubai/web-development': typeof DubaiWebDevelopmentRoute
   '/services/ai-automation-agency': typeof ServicesAiAutomationAgencyRoute
   '/services/ai-chatbot-development': typeof ServicesAiChatbotDevelopmentRoute
+  '/services/app-development': typeof ServicesAppDevelopmentRoute
   '/services/paid-ads': typeof ServicesPaidAdsRoute
   '/services/seo-services': typeof ServicesSeoServicesRoute
   '/services/web-development': typeof ServicesWebDevelopmentRoute
@@ -209,6 +216,7 @@ export interface FileRoutesByTo {
   '/dubai/web-development': typeof DubaiWebDevelopmentRoute
   '/services/ai-automation-agency': typeof ServicesAiAutomationAgencyRoute
   '/services/ai-chatbot-development': typeof ServicesAiChatbotDevelopmentRoute
+  '/services/app-development': typeof ServicesAppDevelopmentRoute
   '/services/paid-ads': typeof ServicesPaidAdsRoute
   '/services/seo-services': typeof ServicesSeoServicesRoute
   '/services/web-development': typeof ServicesWebDevelopmentRoute
@@ -237,6 +245,7 @@ export interface FileRoutesById {
   '/dubai/web-development': typeof DubaiWebDevelopmentRoute
   '/services_/ai-automation-agency': typeof ServicesAiAutomationAgencyRoute
   '/services_/ai-chatbot-development': typeof ServicesAiChatbotDevelopmentRoute
+  '/services_/app-development': typeof ServicesAppDevelopmentRoute
   '/services_/paid-ads': typeof ServicesPaidAdsRoute
   '/services_/seo-services': typeof ServicesSeoServicesRoute
   '/services_/web-development': typeof ServicesWebDevelopmentRoute
@@ -266,6 +275,7 @@ export interface FileRouteTypes {
     | '/dubai/web-development'
     | '/services/ai-automation-agency'
     | '/services/ai-chatbot-development'
+    | '/services/app-development'
     | '/services/paid-ads'
     | '/services/seo-services'
     | '/services/web-development'
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/dubai/web-development'
     | '/services/ai-automation-agency'
     | '/services/ai-chatbot-development'
+    | '/services/app-development'
     | '/services/paid-ads'
     | '/services/seo-services'
     | '/services/web-development'
@@ -320,6 +331,7 @@ export interface FileRouteTypes {
     | '/dubai/web-development'
     | '/services_/ai-automation-agency'
     | '/services_/ai-chatbot-development'
+    | '/services_/app-development'
     | '/services_/paid-ads'
     | '/services_/seo-services'
     | '/services_/web-development'
@@ -348,6 +360,7 @@ export interface RootRouteChildren {
   DubaiWebDevelopmentRoute: typeof DubaiWebDevelopmentRoute
   ServicesAiAutomationAgencyRoute: typeof ServicesAiAutomationAgencyRoute
   ServicesAiChatbotDevelopmentRoute: typeof ServicesAiChatbotDevelopmentRoute
+  ServicesAppDevelopmentRoute: typeof ServicesAppDevelopmentRoute
   ServicesPaidAdsRoute: typeof ServicesPaidAdsRoute
   ServicesSeoServicesRoute: typeof ServicesSeoServicesRoute
   ServicesWebDevelopmentRoute: typeof ServicesWebDevelopmentRoute
@@ -493,6 +506,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesAiChatbotDevelopmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services_/app-development': {
+      id: '/services_/app-development'
+      path: '/services/app-development'
+      fullPath: '/services/app-development'
+      preLoaderRoute: typeof ServicesAppDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services_/paid-ads': {
       id: '/services_/paid-ads'
       path: '/services/paid-ads'
@@ -556,6 +576,7 @@ const rootRouteChildren: RootRouteChildren = {
   DubaiWebDevelopmentRoute: DubaiWebDevelopmentRoute,
   ServicesAiAutomationAgencyRoute: ServicesAiAutomationAgencyRoute,
   ServicesAiChatbotDevelopmentRoute: ServicesAiChatbotDevelopmentRoute,
+  ServicesAppDevelopmentRoute: ServicesAppDevelopmentRoute,
   ServicesPaidAdsRoute: ServicesPaidAdsRoute,
   ServicesSeoServicesRoute: ServicesSeoServicesRoute,
   ServicesWebDevelopmentRoute: ServicesWebDevelopmentRoute,

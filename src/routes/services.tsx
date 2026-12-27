@@ -127,6 +127,32 @@ function ServicesPage() {
               </article>
             );
           })}
+          <article className="overflow-hidden rounded-2xl border border-line bg-card">
+            <EditorialPhoto
+              id="pairCode"
+              sizes={cardPhotoSizes}
+              ratio="aspect-[3/2]"
+              className="rounded-none border-0"
+            />
+            <div className="p-6">
+              <h2 className="font-display text-3xl">App development</h2>
+              <p className="mt-3 text-base text-muted">
+                Android and iPhone apps for businesses, from the first screens to launch on Google
+                Play and the App Store.
+              </p>
+              <div className="mt-6 flex flex-col items-start gap-2">
+                <a
+                  href="/services/app-development"
+                  className="inline-flex min-h-11 items-center text-base underline underline-offset-4"
+                >
+                  App development services
+                </a>
+                <Button asChild variant="outlineInk">
+                  <Link to="/contact">Get started</Link>
+                </Button>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 

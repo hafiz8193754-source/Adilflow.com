@@ -46,6 +46,7 @@ const routes = {
   "/services/web-development": ["src/routes/services_.web-development.tsx", ...landing],
   "/services/seo-services": ["src/routes/services_.seo-services.tsx", ...landing],
   "/services/paid-ads": ["src/routes/services_.paid-ads.tsx", ...landing],
+  "/services/app-development": ["src/routes/services_.app-development.tsx"],
   "/us/ai-automation-agency": ["src/routes/us.ai-automation-agency.tsx", ...landing],
   "/uk-europe/ai-automation-agency": ["src/routes/uk-europe.ai-automation-agency.tsx", ...landing],
   "/dubai/ai-automation-agency": ["src/routes/dubai.ai-automation-agency.tsx", ...landing],
