@@ -12,9 +12,9 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
   head: () =>
     pageHead({
-      title: "Website & AI Automation Pricing | Free Quote | Adilflow",
+      title: "Website & AI Automation Pricing: Custom Quote | Adilflow",
       description:
-        "How Adilflow quotes websites, AI automation and marketing: written scope and price before work starts, payment by bank transfer, Wise or Payoneer.",
+        "Every project gets a custom quote, with the scope and price agreed in writing before work starts. Websites, AI automation and marketing. Ask on WhatsApp.",
       path: "/pricing",
     }),
 });

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/services")({
     pageHead({
       title: "AI Automation, Web Development & SEO Services | Adilflow",
       description:
-        "AI agents, workflow automation, chatbots, websites, SEO and Google/Meta ads for businesses in the UK, US and UAE. See what each service includes.",
+        "AI agents, workflow automation, chatbots, websites, SEO and Google and Meta ads, scoped as one project or on their own. See each service and get a quote.",
       path: "/services",
     }),
 });
