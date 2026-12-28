@@ -76,6 +76,12 @@ export const landings = {
       remoteFaq,
     ],
     related: ["/services/ai-chatbot-development", "/services/web-development"],
+    links: [
+      {
+        href: "/blog/ai-workflow-automation-agency-uk-london",
+        label: "Workflow automation agency UK: London buyer's guide",
+      },
+    ],
   },
   "/services/ai-chatbot-development": {
     path: "/services/ai-chatbot-development",
@@ -199,7 +205,7 @@ export const landings = {
     sections: [
       {
         heading: "Workflow automation for UK businesses",
-        body: "Any digital workflow your team repeats on a screen can be turned into automation with AI agents: lead capture, qualification and follow-up, CRM updates, email and customer support assistants, reporting and internal tools. I map the workflow, build the agents with n8n, Make, the OpenAI / ChatGPT API or custom code, and connect them to the tools you already use, with human review where it matters.",
+        body: "Any digital workflow your team repeats on a screen can be turned into automation with AI agents: lead capture, qualification and follow-up, CRM updates, email and customer support assistants, reporting and internal tools. I map the workflow, build the agents with n8n, Make, the OpenAI / ChatGPT API or custom code, and connect them to the tools you already use, with human review where it matters. If you are comparing providers, our [guide to choosing a workflow automation agency in the UK](/blog/ai-workflow-automation-agency-uk-london) explains what to ask and what to check.",
       },
       {
         heading: "How a workflow project runs",
