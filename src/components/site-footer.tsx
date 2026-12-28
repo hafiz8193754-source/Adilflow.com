@@ -87,6 +87,14 @@ export function SiteFooter() {
                 Chatbots
               </Link>
             </li>
+            <li>
+              <Link
+                to="/recommended-tools"
+                className="inline-flex min-h-11 items-center text-base text-on-ink hover:text-gold"
+              >
+                Recommended tools
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="md:col-span-4">

@@ -16,6 +16,7 @@ import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as RecommendedToolsRouteImport } from './routes/recommended-tools'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkRouteImport } from './routes/work'
@@ -69,6 +70,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecommendedToolsRoute = RecommendedToolsRouteImport.update({
+  id: '/recommended-tools',
+  path: '/recommended-tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/recommended-tools': typeof RecommendedToolsRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/work': typeof WorkRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/recommended-tools': typeof RecommendedToolsRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/work': typeof WorkRoute
@@ -235,6 +243,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/recommended-tools': typeof RecommendedToolsRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/work': typeof WorkRoute
@@ -265,6 +274,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/privacy-policy'
+    | '/recommended-tools'
     | '/services'
     | '/terms'
     | '/work'
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/privacy-policy'
+    | '/recommended-tools'
     | '/services'
     | '/terms'
     | '/work'
@@ -321,6 +332,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/privacy-policy'
+    | '/recommended-tools'
     | '/services'
     | '/terms'
     | '/work'
@@ -350,6 +362,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  RecommendedToolsRoute: typeof RecommendedToolsRoute
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
   WorkRoute: typeof WorkRoute
@@ -420,6 +433,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recommended-tools': {
+      id: '/recommended-tools'
+      path: '/recommended-tools'
+      fullPath: '/recommended-tools'
+      preLoaderRoute: typeof RecommendedToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -566,6 +586,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  RecommendedToolsRoute: RecommendedToolsRoute,
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
   WorkRoute: WorkRoute,
