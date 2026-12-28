@@ -63,7 +63,7 @@ export function AboutPage() {
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted">
               Academic achiever with a 3.79 / 4 CGPA and Provincial Debate Champion — analytical
-              precision and persuasive communication in the same brief. Fluent in English and Urdu,
+              precision and persuasive communication in the same brief. Fluent in English,
               with Arabic reading proficiency. Working with clients worldwide.
             </p>
             <div className="mt-8">

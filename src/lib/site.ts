@@ -261,18 +261,18 @@ export const featuredProjects: readonly FeaturedProject[] = [
   },
   {
     slug: "ptpc-com",
-    title: "PTPC — Pakistan Tourism Promotion Council",
+    title: "PTPC Tourism",
     domain: "ptpctourism.com",
     href: "https://ptpctourism.com/",
     image: "featured-ptpc",
     recent: true,
     overview:
-      "A large tourism portal for Pakistan: destinations, cities, religious and heritage sites, transport, food and culture, organised into fourteen travel categories with trip-planning tools built in.",
+      "A large tourism portal: destinations, cities, religious and heritage sites, transport, food and culture, organised into fourteen travel categories with trip-planning tools built in.",
     role: "Full Stack Developer (Custom & WordPress)",
     stack: ["React", "Vite", "Framer Motion", "Schema.org SEO"],
     features: [
       "Mega-menu across 14 travel categories plus city and place guides",
-      "Interactive region map of Pakistan with highlights per region",
+      "Interactive region map with highlights per region",
       "“Build your own itinerary” tool: pick interests and days, get a route, send it on WhatsApp",
       "Sample 3, 7 and 14-day itineraries and e-Visa guidance",
       "AI trip assistant, dark mode, news & events, hero slider",

@@ -180,7 +180,7 @@ export const caseStudies = [
   },
   {
     slug: "ptpc",
-    client: "PTPC — Pakistan Tourism Promotion Council",
+    client: "PTPC Tourism",
     industry: "Tourism promotion council",
     liveHref: "https://ptpctourism.com/",
     liveLabel: "ptpctourism.com",
@@ -188,10 +188,10 @@ export const caseStudies = [
     summary:
       "Case study: the PTPC tourism portal, with destination guides and trip-planning tools.",
     challenge:
-      "A large tourism portal for Pakistan: destinations, cities, religious and heritage sites, transport, food and culture, organised into fourteen travel categories with trip-planning tools built in.",
+      "A large tourism portal: destinations, cities, religious and heritage sites, transport, food and culture, organised into fourteen travel categories with trip-planning tools built in.",
     built: [
       "Mega-menu across 14 travel categories plus city and place guides",
-      "Interactive region map of Pakistan with highlights per region",
+      "Interactive region map with highlights per region",
       "“Build your own itinerary” tool: pick interests and days, get a route, send it on WhatsApp",
       "Sample 3, 7 and 14-day itineraries and e-Visa guidance",
       "AI trip assistant, dark mode, news and events, hero slider",
@@ -338,7 +338,7 @@ export const caseStudies = [
     client: "PSCO",
     industry: "Clinical oncology society",
     liveHref: "https://psco.com.pk/",
-    liveLabel: "psco.com.pk",
+    liveLabel: "live site",
     image: shot("psco"),
     summary:
       "Case study: the PSCO site, with membership, the ONCO program, abstracts, and member login.",
