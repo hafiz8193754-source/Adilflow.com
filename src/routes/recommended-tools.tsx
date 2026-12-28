@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbJson, pageHead } from "@/lib/seo";
-import { appTools, recommendedTools, webTools, type RecommendedTool } from "@/lib/recommended-tools";
+import { ToolCard } from "@/components/tool-card";
+import { appTools, recommendedTools, webTools } from "@/lib/recommended-tools";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/recommended-tools")({
@@ -27,33 +28,6 @@ const filters: { id: Filter; label: string; count: number }[] = [
   { id: "web", label: "Web Tools & SaaS", count: webTools.length },
   { id: "apps", label: "Apps & Utilities", count: appTools.length },
 ];
-
-function ToolCard({ tool }: { tool: RecommendedTool }) {
-  const categoryLabel = tool.category === "web" ? "Web Tools & SaaS" : "Apps & Utilities";
-  return (
-    <article className="flex h-full flex-col rounded-2xl border border-line bg-card p-6">
-      <div className="flex flex-wrap gap-2">
-        <span className="rounded-full border border-line px-3 py-1 text-sm text-muted">{categoryLabel}</span>
-        {tool.platform ? (
-          <span className="rounded-full border border-line px-3 py-1 text-sm text-muted">{tool.platform}</span>
-        ) : null}
-      </div>
-      <h3 className="mt-4 font-display text-2xl">{tool.name}</h3>
-      <p className="mt-2 flex-1 text-base text-muted">{tool.description}</p>
-      {tool.href ? (
-        <a
-          href={tool.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex min-h-11 items-center gap-1 text-base font-medium text-accent-ink underline decoration-fg/20 underline-offset-4"
-        >
-          Visit site
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
-      ) : null}
-    </article>
-  );
-}
 
 function RecommendedToolsPage() {
   const [filter, setFilter] = useState<Filter>("all");

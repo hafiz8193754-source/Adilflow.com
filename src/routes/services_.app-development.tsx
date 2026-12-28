@@ -1,10 +1,12 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { ToolCard } from "@/components/tool-card";
 import { CtaStrip } from "@/components/cta-strip";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { breadcrumbJson, pageHead, serviceJson } from "@/lib/seo";
+import { appTools, recommendedTools, webTools } from "@/lib/recommended-tools";
 import { site } from "@/lib/site";
 
 const path = "/services/app-development";
@@ -32,6 +34,15 @@ const sections = [
     ],
   },
 ] as const;
+
+const highlightTools = [
+  appTools.find((tool) => tool.name === "Structured"),
+  appTools.find((tool) => tool.name === "Scrappy"),
+  appTools.find((tool) => tool.name === "Alfred"),
+  appTools.find((tool) => tool.name === "Fortissimo"),
+  webTools.find((tool) => tool.name === "Carrd"),
+  webTools.find((tool) => tool.name === "Plausible"),
+].filter((tool) => tool !== undefined);
 
 export const Route = createFileRoute("/services_/app-development")({
   component: AppDevelopmentPage,
@@ -116,6 +127,26 @@ function AppDevelopmentPage() {
               . We reply with the scope and a custom quote.
             </p>
           </article>
+        </div>
+      </section>
+
+      <section id="recommended-apps-tools" className="bg-ink py-16 text-on-ink md:py-20">
+        <div className="site-wrap">
+          <p className="text-sm tracking-widest text-accent uppercase">Recommended</p>
+          <h2 className="mt-3 font-display text-4xl md:text-5xl">Recommended Apps &amp; Tools</h2>
+          <p className="mt-4 max-w-3xl text-base text-on-ink-muted">
+            Independent third-party apps and tools our team recommends — owned by their respective makers.
+          </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {highlightTools.map((tool) => (
+              <ToolCard key={`${tool.category}-${tool.name}`} tool={tool} />
+            ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <Button asChild variant="lime" size="lg">
+              <Link to="/recommended-tools">View all {recommendedTools.length} tools &amp; apps →</Link>
+            </Button>
+          </div>
         </div>
       </section>
       <CtaStrip />
