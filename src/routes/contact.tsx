@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
 import { contactPageJson, faqPageJson, pageHead } from "@/lib/seo";
 import { faqs } from "@/lib/site";
+import { trackEvent, trackMarketingLead } from "@/lib/analytics";
 import { budgets, site, subjects } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { sendContact } from "@/lib/contact/send-contact";
@@ -98,6 +99,12 @@ function ContactPage() {
     try {
       const result = await sendContact({ data: { ...form, website } });
       if (result.ok) {
+        trackEvent("generate_lead", {
+          method: "contact_form",
+          subject: form.subject,
+          project_type: form.budget,
+        });
+        trackMarketingLead("form");
         setSent(true);
         setStatus("idle");
         return;
@@ -238,7 +245,7 @@ function ContactPage() {
                     required
                   />
                 </Field>
-                <Field id="contact-budget" label="Budget">
+                <Field id="contact-budget" label="Project type">
                   <select
                     className={fieldClass}
                     value={form.budget}

@@ -10,7 +10,7 @@ import { projects, type ProjectCategory } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const filters = ["All", "Web Development", "E-commerce", "Brand & Growth"] as const;
-const leadProjectSlugs = ["nad-go", "onyx", "metax", "ptpc"] as const;
+const leadProjectSlugs = ["nad-go", "onyx", "metax", "fiescher"] as const;
 
 function withLeadProjectsFirst(list: readonly (typeof projects)[number][]) {
   const rank = new Map<string, number>(leadProjectSlugs.map((slug, index) => [slug, index]));

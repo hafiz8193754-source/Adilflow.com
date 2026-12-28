@@ -58,11 +58,17 @@ export function PrivacyPage() {
             and a cookie identifier. It is not loaded if you reject analytics.
           </li>
           <li>
+            <strong className="text-fg">Advertising cookies.</strong> If you allow Advertising, the
+            Meta Pixel (provided by Meta) records pages visited and actions such as WhatsApp, email
+            or contact form clicks, and sets cookies such as _fbp. It is not loaded if you reject
+            Advertising.
+          </li>
+          <li>
             <strong className="text-fg">Cookie choice.</strong> Your accept, reject or custom
             settings are stored in localStorage on your browser under the key adilflow-consent-v1.
           </li>
         </ul>
-        <p>We do not ask for payment card details on this website. We do not run an ads pixel.</p>
+        <p>We do not ask for payment card details on this website. The Meta Pixel loads only if you allow Advertising in Cookie settings.</p>
       </LegalBlock>
       <LegalBlock title="Purposes and legal bases">
         <p>We use this data to:</p>
@@ -100,6 +106,10 @@ export function PrivacyPage() {
           <li>
             <strong className="text-fg">Google</strong> provides Google Analytics, when you allow
             it, and Google Gemini, which generates replies in the on-site chat.
+          </li>
+          <li>
+            <strong className="text-fg">Meta</strong> provides the Meta Pixel, when you allow
+            Advertising.
           </li>
           <li>
             <strong className="text-fg">Meta (WhatsApp)</strong> carries WhatsApp messages if you
@@ -146,8 +156,7 @@ export function PrivacyPage() {
       <LegalBlock title="Cookies">
         <p>
           Necessary: the consent record in localStorage. Analytics: Google Analytics cookies, only
-          after Accept or after you turn Analytics on in Cookie settings. Advertising cookies are
-          not set. The banner offers Accept, Reject and Manage settings, and the footer link reopens
+          after Accept or after you turn Analytics on in Cookie settings. Advertising: Meta Pixel cookies, only after Accept or after you turn Advertising on in Cookie settings. The banner offers Accept, Reject and Manage settings, and the footer link reopens
           it.
         </p>
       </LegalBlock>

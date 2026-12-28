@@ -1,3 +1,5 @@
+import { loadMetaPixel, revokeMetaPixel } from "@/lib/meta-pixel";
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -54,6 +56,8 @@ export function applyConsent(choice: ConsentChoice) {
     ad_personalization: choice.marketing ? "granted" : "denied",
   });
   if (choice.analytics) loadGoogleAnalytics();
+  if (choice.marketing) loadMetaPixel();
+  else revokeMetaPixel();
 }
 
 export function loadGoogleAnalytics() {

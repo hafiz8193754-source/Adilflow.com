@@ -126,7 +126,7 @@ export function CookieConsent() {
                 <span>
                   <span className="font-medium">Advertising</span>
                   <span className="mt-1 block text-sm text-on-ink-muted">
-                    No advertising tag is installed. This choice is saved so a future tag stays off until you allow it.
+                    Meta Pixel, used to measure ad visits and show relevant ads. Loaded only if you allow this.
                   </span>
                 </span>
               </label>
@@ -150,7 +150,7 @@ export function CookieConsent() {
         ) : (
           <>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-on-ink-muted">
-              Necessary cookies remember this choice. Analytics (Google Analytics) runs only if you accept. Advertising tags are not loaded. You can change this any time from Cookie settings in the footer.
+              Necessary cookies remember this choice. Analytics (Google Analytics) and advertising (Meta Pixel) run only if you accept. You can change this any time from Cookie settings in the footer.
             </p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               <button

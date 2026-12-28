@@ -483,7 +483,7 @@ export const homeCaseStudySlugs = [
   "nadgo",
   "onyx-research",
   "metax-payments",
-  "ptpc",
+  "ferienwohnung-fiescheralp",
 ] as const;
 
 /** Featured studies first, then every other study in its existing order. */
