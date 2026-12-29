@@ -10,11 +10,11 @@ export function LeadClickTracking() {
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const href = anchor.getAttribute("href") ?? "";
       if (href.includes("wa.me/") || href.startsWith("https://api.whatsapp.com/")) {
-        trackEvent("whatsapp_click", { link_url: href, method: "whatsapp" });
+        trackEvent("whatsapp_click", { method: "whatsapp" });
         return;
       }
       if (href.startsWith("mailto:")) {
-        trackEvent("email_click", { link_url: href, method: "email" });
+        trackEvent("email_click", { method: "email" });
         return;
       }
       if (href.startsWith("tel:")) {
