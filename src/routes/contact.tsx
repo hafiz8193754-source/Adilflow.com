@@ -274,10 +274,17 @@ function ContactPage() {
                 >
                   {status === "sending" ? "Sending…" : "Send message"}
                 </Button>
-                <Button asChild variant="outlineInk" size="lg" className="w-full">
-                  <a href={whatsappHref} target="_blank" rel="noreferrer">
-                    Or chat on WhatsApp
-                  </a>
+                <Button
+                  type="button"
+                  variant="outlineInk"
+                  size="lg"
+                  className="w-full cursor-pointer"
+                  onClick={() => {
+                    window.open(whatsappHref, "_blank", "noopener,noreferrer");
+                    trackEvent("whatsapp_click", { method: "whatsapp" });
+                  }}
+                >
+                  Or chat on WhatsApp
                 </Button>
                 <EnquiryLegalNote />
               </form>
