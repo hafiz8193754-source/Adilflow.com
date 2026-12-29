@@ -1,16 +1,13 @@
 import { useEffect } from "react";
 import { createRootRoute, HeadContent, Outlet, Scripts, useRouter } from "@tanstack/react-router";
 import { Analytics } from "@vercel/analytics/react";
+import { CookieConsent } from "@/components/cookie-consent";
+import { LeadClickTracking } from "@/components/lead-click-tracking";
 import { NotFoundPage } from "@/components/not-found";
+import { GA_ID, readConsent } from "@/lib/consent";
 import appCss from "../styles.css?url";
 
-const GA_ID = "G-KBPVMLYNST";
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}
+const consentDefault = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var c=JSON.parse(localStorage.getItem('adilflow-consent-v1')||'null');if(c&&c.analytics){gtag('consent','update',{analytics_storage:'granted',ad_storage:c.marketing?'granted':'denied',ad_user_data:c.marketing?'granted':'denied',ad_personalization:c.marketing?'granted':'denied'});var s=document.createElement('script');s.id='ga4-src';s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s);gtag('js',new Date());gtag('config','${GA_ID}');}}catch(e){}`;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -46,12 +43,7 @@ export const Route = createRootRoute({
       },
       { rel: "stylesheet", href: appCss },
     ],
-    scripts: [
-      { src: `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`, async: true },
-      {
-        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{send_page_view:true});`,
-      },
-    ],
+    scripts: [{ children: consentDefault }],
   }),
   component: RootDocument,
   notFoundComponent: NotFoundPage,
@@ -77,11 +69,13 @@ function useGaPageViews() {
       }
       requestAnimationFrame(() => {
         if (title && document.title !== title) document.title = title;
-        window.gtag?.("event", "page_view", {
-          page_path: window.location.pathname + window.location.search,
-          page_location: href,
-          page_title: title ?? document.title,
-        });
+        if (readConsent()?.analytics) {
+          window.gtag?.("event", "page_view", {
+            page_path: window.location.pathname + window.location.search,
+            page_location: href,
+            page_title: title ?? document.title,
+          });
+        }
       });
     });
   }, [router]);
@@ -96,6 +90,8 @@ function RootDocument() {
       </head>
       <body className="min-h-screen bg-ink font-sans text-base text-on-ink">
         <Outlet />
+        <CookieConsent />
+        <LeadClickTracking />
         <Analytics />
         <Scripts />
       </body>

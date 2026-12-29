@@ -12,9 +12,9 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
   head: () =>
     pageHead({
-      title: "Pricing: Web, AI Automation & Marketing | Adilflow",
+      title: "Website & AI Automation Pricing: Custom Quote | Adilflow",
       description:
-        "How Adilflow prices websites, AI automation and marketing. Per-project quotes by scope and country; ad spend billed separately. Ask for a free estimate.",
+        "Every project gets a custom quote, with the scope and price agreed in writing before work starts. Websites, AI automation and marketing. Ask on WhatsApp.",
       path: "/pricing",
     }),
 });
@@ -23,7 +23,7 @@ function PricingPage() {
   return (
     <SiteShell>
       <JsonLd data={faqPageJson(faqs)} />
-      <PricingSection heading="h1" />
+      <PricingSection heading="h1" imagePriority />
       <GuaranteesSection />
       <section className="border-t border-line bg-cream py-16 text-fg md:py-24">
         <div className="site-wrap max-w-3xl">

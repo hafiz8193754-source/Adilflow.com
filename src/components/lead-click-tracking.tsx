@@ -1,0 +1,28 @@
+import { useEffect } from "react";
+import { trackEvent } from "@/lib/analytics";
+
+export function LeadClickTracking() {
+  useEffect(() => {
+    const handler = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      const href = anchor.getAttribute("href") ?? "";
+      if (href.includes("wa.me/") || href.startsWith("https://api.whatsapp.com/")) {
+        trackEvent("whatsapp_click", { method: "whatsapp" });
+        return;
+      }
+      if (href.startsWith("mailto:")) {
+        trackEvent("email_click", { method: "email" });
+        return;
+      }
+      if (href.startsWith("tel:")) {
+        trackEvent("phone_click", { method: "phone" });
+      }
+    };
+    document.addEventListener("click", handler, { capture: true });
+    return () => document.removeEventListener("click", handler, { capture: true });
+  }, []);
+  return null;
+}

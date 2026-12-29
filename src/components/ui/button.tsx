@@ -11,6 +11,8 @@ const buttonVariants = cva(
         lime: "bg-accent text-ink hover:bg-accent-hover",
         outline:
           "border border-on-ink/35 bg-transparent text-on-ink hover:border-on-ink hover:bg-on-ink/5",
+        goldOutline:
+          "border border-gold/80 bg-transparent text-gold hover:border-gold hover:bg-gold/10",
         outlineInk:
           "border border-fg/20 bg-transparent text-fg hover:border-fg hover:bg-fg/5",
         whatsapp: "bg-whatsapp text-whatsapp-ink hover:bg-accent",

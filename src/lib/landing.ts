@@ -15,6 +15,10 @@ export type Landing = {
   projectSlugs: readonly string[];
   faqs: readonly { q: string; a: string }[];
   related: readonly string[];
+  /** Optional inline links shown under the related services. */
+  links?: readonly { href: string; label: string }[];
+  /** Show the site guarantees on this page. */
+  guarantees?: boolean;
 };
 
 const pricingFaq = faqs.find((f) => f.q.toLowerCase().includes("cost") || f.q.toLowerCase().includes("pric")) ?? faqs[0];
@@ -28,9 +32,9 @@ export const landings = {
     path: "/services/ai-automation-agency",
     crumb: "AI automation agency",
     eyebrow: "AI agents & workflow automation",
-    title: "AI Automation Agency — AI Agents & Workflows | Adilflow",
+    title: "AI Workflow Automation Agency | AI Agents | Adilflow",
     description:
-      "Adilflow builds AI agents and workflow automation for small and growing businesses: lead capture, CRM updates, email, reporting and ads, with human review.",
+      "Workflow automation and AI agents for small businesses: lead follow-up, CRM updates, support and reporting, with human review. Written scope. Get a quote.",
     h1: "AI automation agency for small and growing businesses",
     intro:
       "Any digital workflow your team repeats on a screen can be turned into automation with AI agents. I map the workflow, build the agents, and connect them to the tools you already use, with human review where it matters.",
@@ -72,6 +76,12 @@ export const landings = {
       remoteFaq,
     ],
     related: ["/services/ai-chatbot-development", "/services/web-development"],
+    links: [
+      {
+        href: "/blog/ai-workflow-automation-agency-uk-london",
+        label: "Workflow automation agency UK: London buyer's guide",
+      },
+    ],
   },
   "/services/ai-chatbot-development": {
     path: "/services/ai-chatbot-development",
@@ -104,9 +114,9 @@ export const landings = {
     path: "/services/web-development",
     crumb: "Web development",
     eyebrow: "Full-stack web development",
-    title: "Custom Web Development & WordPress | Adilflow",
+    title: "Web Development Agency for UK, US & UAE | Adilflow",
     description:
-      "Custom websites and web apps in React, Next.js, TanStack and Laravel, or WordPress when it fits. Fast, responsive, SEO built in. See 40+ live projects.",
+      "Custom websites and web apps in React, Next.js and Laravel, or WordPress. Fast, mobile-first, SEO built in. For businesses in the UK, US and UAE.",
     h1: "Custom websites and web apps that load fast and convert",
     intro:
       "I have been building websites since 2022: WordPress first, then React.js, Laravel and Node.js. Every build is fast, responsive and built to convert, from first sketch to production.",
@@ -124,7 +134,12 @@ export const landings = {
       pricingFaq,
       remoteFaq,
     ],
-    related: ["/services/seo-services", "/services/ai-automation-agency"],
+    related: [
+      "/services/seo-services",
+      "/services/ai-automation-agency",
+      "/uk-europe/web-development",
+      "/dubai/web-development",
+    ],
   },
   "/services/seo-services": {
     path: "/services/seo-services",
@@ -180,22 +195,49 @@ export const landings = {
     path: "/uk-europe/ai-automation-agency",
     crumb: "UK & Europe",
     eyebrow: "UK & Europe",
-    title: "AI Automation & Web Development UK & Europe | Adilflow",
+    title: "AI Workflow Automation Agency UK & London | Adilflow",
     description:
-      "AI agents, automation and multilingual websites for UK and European businesses, with a +44 number and work for brands in London, the EU, Switzerland and Norway.",
-    h1: "AI automation and web development for UK and European businesses",
+      "AI workflow automation, agents and websites for UK and London businesses. Written scope before work starts, +44 WhatsApp, UK client work. Get a quote.",
+    h1: "AI workflow automation and web development for UK and European businesses",
     intro: "I have worked with MetaX Payments (London, remote) since 2022, and Adilflow has built multilingual storefronts and sites for European brands, including NadGo and ONYX Research (UK & EU), Ferienwohnung Fiescheralp in Switzerland and Urke Gartneri in Norway, and adds AI agents and automation on top.",
     serviceName: "AI automation and web development",
     areaServed: ["United Kingdom", "European Union"],
     sections: [
+      {
+        heading: "Workflow automation for UK businesses",
+        body: "Any digital workflow your team repeats on a screen can be turned into automation with AI agents: lead capture, qualification and follow-up, CRM updates, email and customer support assistants, reporting and internal tools. I map the workflow, build the agents with n8n, Make, the OpenAI / ChatGPT API or custom code, and connect them to the tools you already use, with human review where it matters. If you are comparing providers, our [guide to choosing a workflow automation agency in the UK](/blog/ai-workflow-automation-agency-uk-london) explains what to ask and what to check.",
+      },
+      {
+        heading: "How a workflow project runs",
+        points: [
+          "Audit: a focused conversation by email or WhatsApp to map the workflow, the constraint and what success looks like.",
+          "Build: agents designed, developed and connected in weekly cycles.",
+          "Monitor: launch, measure and keep improving, with a handover your team can run.",
+        ],
+      },
       { heading: "Multilingual sites", body: "Storefronts and websites built for more than one language and market, so each audience gets a first-class experience." },
       { heading: "Quotes for your market", body: "Pricing differs country-wise and is agreed after a short conversation, with a written scope before work starts. Payment by bank transfer, Wise or Payoneer." },
       { heading: "Time-zone overlap", body: "Communication by email and WhatsApp, scheduled around the UK and European working day. UK clients can call or WhatsApp +44 7878 268504." },
       { heading: "UK & European client work", points: ["MetaX Payments, London: global payments platform site", "NadGo: premium multilingual NAD+ wellness storefront (UK & EU)", "ONYX Research: compliance-first storefront for a research materials brand (UK & EU)", "Ferienwohnung Fiescheralp: alpine holiday apartment, Switzerland", "Urke Gartneri: horticulture, Norway"] },
     ],
     projectSlugs: ["metax", "nad-go", "fiescher"],
-    faqs: [remoteFaq, pricingFaq],
-    related: ["/services/ai-automation-agency", "/services/web-development"],
+    faqs: [
+      remoteFaq,
+      pricingFaq,
+      {
+        q: "Can you automate workflows in the tools we already use?",
+        a: "Yes. Tools are chosen to fit the stack you already run rather than replacing it.",
+      },
+      { q: "Will people still review the work?", a: "Yes. Human review steps are built in where decisions matter." },
+    ],
+    related: ["/services/ai-automation-agency", "/services/web-development", "/uk-europe/web-development"],
+    links: [
+      {
+        href: "/blog/ai-workflow-automation-agency-uk-london",
+        label: "AI workflow automation agency UK: London buyer's guide",
+      },
+      { href: "/blog/api-and-ai-integration-agency", label: "API and AI integration agency: how to choose one" },
+    ],
   },
   "/us/ai-automation-agency": {
     path: "/us/ai-automation-agency",
@@ -216,6 +258,9 @@ export const landings = {
     projectSlugs: ["saucedo", "amargosa", "probuilt"],
     faqs: [{ q: "Do you quote in USD?", a: "Yes. Quotes are given in USD for US clients." }, remoteFaq, pricingFaq],
     related: ["/services/ai-chatbot-development", "/services/ai-automation-agency"],
+    links: [
+      { href: "/blog/ai-automation-for-small-businesses", label: "AI automation for small businesses: 10 workflows" },
+    ],
   },
   "/dubai/ai-automation-agency": {
     path: "/dubai/ai-automation-agency",
@@ -235,7 +280,137 @@ export const landings = {
     ],
     projectSlugs: ["metax", "nad-go", "aiaunties"],
     faqs: [{ q: "Can you build Arabic websites?", a: "Yes. Sites can be built in English and Arabic." }, remoteFaq, pricingFaq],
-    related: ["/services/ai-chatbot-development", "/services/web-development"],
+    related: ["/services/ai-chatbot-development", "/services/web-development", "/dubai/web-development"],
+    links: [
+      { href: "/blog/ai-automation-agency-dubai-uae", label: "AI automation agency in Dubai and the UAE: buyer's guide" },
+      { href: "/blog/ai-automation-for-small-businesses", label: "AI automation for small businesses: 10 workflows" },
+    ],
+  },
+  "/uk-europe/web-development": {
+    path: "/uk-europe/web-development",
+    crumb: "Web development UK & Europe",
+    eyebrow: "UK & Europe",
+    title: "Web Development UK & London for Businesses | Adilflow",
+    description:
+      "Custom and WordPress websites for UK and London businesses: fast, mobile-first, SEO built in, with WhatsApp and contact forms. Get a quote on WhatsApp.",
+    h1: "Website development for UK and London businesses",
+    intro:
+      "I build fast, mobile-first websites for small businesses and brands in the UK and Europe. Adilflow has built sites for UK and European clients including MetaX Payments (London, remote), NadGo and ONYX Research (UK & EU), and I work remotely around the UK working day by email and WhatsApp. UK clients can call or WhatsApp +44 7878 268504.",
+    serviceName: "Web development",
+    areaServed: ["United Kingdom", "European Union"],
+    sections: [
+      {
+        heading: "What you get",
+        points: [
+          "Custom design and full-stack build (React, Next.js, TanStack, Laravel, Node.js) or WordPress (Elementor, Divi) when your team wants to edit pages without a developer",
+          "Mobile-first, fast-loading pages",
+          "SEO built in: clean URLs, titles and descriptions, structured data, sitemap and analytics at launch",
+          "Integrations: WhatsApp button, contact forms, payments, APIs",
+          "Handover plus post-launch support",
+        ],
+      },
+      {
+        heading: "Custom code or WordPress?",
+        body: "Custom React, Next.js or TanStack builds suit products, web apps and sites where speed and flexibility matter. WordPress is the right call when your team wants to edit pages without a developer. I'll tell you which fits your brief.",
+      },
+      {
+        heading: "UK and European client work",
+        points: [
+          "MetaX Payments, London: global payments platform site",
+          "NadGo: premium multilingual NAD+ wellness storefront (UK & EU)",
+          "ONYX Research: compliance-first storefront for a research materials brand (UK & EU)",
+          "Ferienwohnung Fiescheralp: alpine holiday apartment, Switzerland",
+          "Urke Gartneri: horticulture, Norway",
+        ],
+      },
+      {
+        heading: "How pricing works",
+        body: "Pricing differs country-wise and is agreed after a short conversation, with a written scope before work starts. Payment by bank transfer, Wise or Payoneer.",
+      },
+    ],
+    projectSlugs: ["metax", "nad-go", "onyx"],
+    faqs: [
+      {
+        q: "Do you work with UK clients remotely?",
+        a: "Yes. Communication is remote by email and WhatsApp, around the UK working day.",
+      },
+      { q: "Do you build on WordPress or custom code?", a: "Both." },
+      {
+        q: "How long does a project take?",
+        a: "A focused website is scoped from your enquiry, then designed and built in weekly cycles. The timeline is agreed in the proposal before work starts.",
+      },
+      {
+        q: "What happens after launch?",
+        a: "One-time projects include a handover, and I stay available for fixes and iteration.",
+      },
+    ],
+    related: ["/uk-europe/ai-automation-agency", "/services/web-development"],
+    links: [
+      { href: "/case-studies/metax-payments", label: "MetaX Payments case study" },
+      { href: "/case-studies/nadgo", label: "NadGo case study" },
+      { href: "/case-studies/onyx-research", label: "ONYX Research case study" },
+      { href: "/blog/remote-web-developer-vs-local-agency", label: "Remote web developer vs local agency" },
+      { href: "/blog/how-much-does-a-website-cost", label: "How much does a website cost in 2026?" },
+    ],
+    guarantees: true,
+  },
+  "/dubai/web-development": {
+    path: "/dubai/web-development",
+    crumb: "Web development Dubai & UAE",
+    eyebrow: "Dubai & UAE",
+    title: "Web Design & Development in Dubai & UAE | Adilflow",
+    description:
+      "Fast, mobile-first websites for Dubai and UAE businesses, in English and Arabic, with WhatsApp and lead forms. Remote, around UAE hours. Get a quote.",
+    h1: "Web design and development for Dubai and UAE businesses",
+    intro:
+      "Businesses in Dubai run on WhatsApp. I build fast, mobile-first websites for Dubai and UAE companies, in English and Arabic, with WhatsApp contact built in, and I work remotely around UAE hours by email and WhatsApp.",
+    serviceName: "Web design and development",
+    areaServed: ["United Arab Emirates", "Dubai"],
+    sections: [
+      {
+        heading: "What you get",
+        points: [
+          "Custom design and full-stack build, or WordPress when your team wants to edit pages itself",
+          "English and Arabic sites, where each language is a first-class experience",
+          "WhatsApp button, contact forms and lead capture",
+          "SEO built in: clean URLs, titles and descriptions, structured data, sitemap and analytics",
+          "Handover plus post-launch support",
+        ],
+      },
+      {
+        heading: "Related work",
+        points: [
+          "MetaX Payments: global payments platform site (multi-currency rails including AED accounts)",
+          "NadGo: premium multilingual wellness storefront",
+          "AI Aunties: product marketing site for an AI studio",
+        ],
+      },
+      {
+        heading: "Add automation later",
+        body: "Once the site is live, WhatsApp-first automation and chatbots can handle lead follow-up and connect to your CRM. See [AI automation in Dubai](/dubai/ai-automation-agency).",
+      },
+      {
+        heading: "How pricing works",
+        body: "Pricing is quoted per project by scope, timeline and market, with a written scope before work starts. Payment by bank transfer, Wise or Payoneer.",
+      },
+    ],
+    projectSlugs: ["metax", "nad-go", "aiaunties"],
+    faqs: [
+      { q: "Can you build Arabic websites?", a: "Yes. Sites can be built in English and Arabic." },
+      { q: "Do you work with UAE clients remotely?", a: "Yes, by email and WhatsApp, around your time zone." },
+      {
+        q: "How long does a project take?",
+        a: "A focused website is designed and built in weekly cycles; the timeline is agreed in the proposal before work starts.",
+      },
+    ],
+    related: ["/dubai/ai-automation-agency", "/services/ai-chatbot-development", "/services/web-development"],
+    links: [
+      { href: "/case-studies/metax-payments", label: "MetaX Payments case study" },
+      { href: "/case-studies/nadgo", label: "NadGo case study" },
+      { href: "/case-studies/ai-aunties", label: "AI Aunties case study" },
+      { href: "/blog/web-design-development-company-dubai-uae", label: "How to choose a web design company in Dubai and the UAE" },
+      { href: "/blog/how-much-does-a-website-cost", label: "How much does a website cost in 2026?" },
+    ],
   },
 } satisfies Record<string, Landing>;
 
