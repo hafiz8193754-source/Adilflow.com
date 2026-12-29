@@ -32,6 +32,7 @@ const routes = {
   "/case-studies/probuilt-window-screens": ["src/lib/case-studies.ts"],
   "/case-studies/hammad-trade-store": ["src/lib/case-studies.ts"],
   "/pricing": ["src/routes/pricing.tsx", "src/components/pricing-cards.tsx"],
+  "/recommended-tools": ["src/routes/recommended-tools.tsx", "src/lib/recommended-tools.ts", "src/components/tool-card.tsx"],
   "/about": ["src/routes/about.tsx"],
   "/contact": ["src/routes/contact.tsx"],
   "/privacy": ["src/routes/privacy.tsx", "src/components/legal-page.tsx"],

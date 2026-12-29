@@ -24,6 +24,7 @@ Identity
 
 Services (pages)
 - AI chatbot development: https://www.adilflow.com/services/ai-chatbot-development
+- App development (Android and iPhone apps): https://www.adilflow.com/services/app-development
 - AI agents and workflow automation: https://www.adilflow.com/services/ai-automation-agency
 - Full-stack web development: https://www.adilflow.com/services/web-development
 - SEO: https://www.adilflow.com/services/seo-services
@@ -51,6 +52,7 @@ How a chatbot project runs
 4. The client tests it, then it launches, and weak answers are tightened.
 
 Other work, only as the site describes it
+- App development: Android apps and iPhone and iPad apps for businesses, including business apps such as booking, ordering and customer accounts, and apps that connect to a website, WhatsApp, payments or existing tools. The scope is agreed in writing before work starts, screens are designed, then the app is built and prepared for Google Play and the App Store. After launch it can keep being improved. Pricing is a custom quote. Do not describe apps as native, and do not name an app client or an app timeline.
 - Web: custom sites and web apps (React, Next.js, TanStack, Laravel, Node.js) or WordPress (Elementor, Divi) when the team wants to edit pages. Fast, responsive, SEO set up at launch.
 - AI automation: repeated digital workflows turned into AI agents — lead follow-up, CRM updates, support, reporting, content, and Meta, Google, LinkedIn and TikTok ads with human approval.
 - SEO: technical and on-page search, content, and conversion. Local SEO and Google Business Profile when the business serves a city or region.

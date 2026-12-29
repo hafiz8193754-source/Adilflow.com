@@ -260,22 +260,20 @@ export const featuredProjects: readonly FeaturedProject[] = [
     ],
   },
   {
-    slug: "ptpc-com",
-    title: "PTPC Tourism",
-    domain: "ptpctourism.com",
-    href: "https://ptpctourism.com/",
-    image: "featured-ptpc",
-    recent: true,
+    slug: "fiescher",
+    title: "Ferienwohnung Fiescheralp",
+    domain: "ferienwohnung.godigitalhost.com",
+    href: "https://ferienwohnung.godigitalhost.com",
+    image: "fiescher",
+    recent: false,
     overview:
-      "A large tourism portal: destinations, cities, religious and heritage sites, transport, food and culture, organised into fourteen travel categories with trip-planning tools built in.",
-    role: "Full Stack Developer (Custom & WordPress)",
-    stack: ["React", "Vite", "Framer Motion", "Schema.org SEO"],
+      "A hospitality site for a ski-in apartment at 2,200 m — photography, seasonality, and booking information presented with editorial calm.",
+    role: "Full Stack Developer",
+    stack: [],
     features: [
-      "Mega-menu across 14 travel categories plus city and place guides",
-      "Interactive region map with highlights per region",
-      "“Build your own itinerary” tool: pick interests and days, get a route, send it on WhatsApp",
-      "Sample 3, 7 and 14-day itineraries and e-Visa guidance",
-      "AI trip assistant, dark mode, news & events, hero slider",
+      "Pages for the apartment, amenities, availability and booking, and experiences",
+      "A reviews page and a contact path",
+      "Homepage framing for a stay directly on the ski run and hiking trail",
     ],
   },
 ];
@@ -602,7 +600,7 @@ export const homeServices = [
     slug: "full-stack",
     title: "Full-stack web development",
     summary:
-      "Custom websites and web apps that are fast, responsive, and built to convert — from first sketch to production.",
+      "WordPress and custom websites and web apps that are fast, responsive, and built to convert — from first sketch to production.",
     points: [
       "Next.js & React.js frontends with precise, accessible UI",
       "Laravel & Node.js backends, APIs, and auth",
@@ -868,6 +866,8 @@ export const faqs = [
 export const subjects = [
   "General enquiry",
   "Full-stack web development",
+  "App development",
+  "AI chatbot",
   "AI automation",
   "SEO",
   "Paid media & growth",
@@ -878,6 +878,8 @@ export const subjects = [
 
 export const budgets = [
   "Website project",
+  "App development",
+  "AI chatbot",
   "Growth partnership (monthly)",
   "AI agent automation",
   "AI video generation",

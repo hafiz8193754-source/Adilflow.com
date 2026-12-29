@@ -55,7 +55,10 @@ export function PrivacyPage() {
           <li>
             <strong className="text-fg">Analytics cookies.</strong> If you accept analytics, Google
             Analytics 4 (measurement ID G-KBPVMLYNST) collects page views, device and browser data,
-            and a cookie identifier. It is not loaded if you reject analytics.
+            and a cookie identifier. It also records clicks on WhatsApp, email and phone links, and
+            successful contact form submissions, including the subject and project type selected.
+            The contact form message and your contact details are not sent to Google Analytics.
+            It is not loaded if you reject analytics.
           </li>
           <li>
             <strong className="text-fg">Cookie choice.</strong> Your accept, reject or custom

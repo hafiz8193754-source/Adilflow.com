@@ -111,6 +111,7 @@ const servicePhoto = {
   seo: "chartHands",
   paid: "workshop",
   apps: "pairCode",
+  "app-development": "pairCode",
   design: "quietDesk",
 } as const satisfies Record<string, StockId>;
 

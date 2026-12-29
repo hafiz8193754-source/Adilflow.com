@@ -65,7 +65,7 @@ export const sendContact = createServerFn({ method: "POST" })
       ["Email", data.email],
       ["WhatsApp / phone", data.phone || "—"],
       ["Subject", data.subject || "—"],
-      ["Budget", data.budget || "—"],
+      ["Project type", data.budget || "—"],
     ];
     const text = [...rows.map(([k, v]) => `${k}: ${v}`), "", data.message].join("\n");
     const html = `<h2>New enquiry from adilflow.com</h2><table cellpadding="4">${rows

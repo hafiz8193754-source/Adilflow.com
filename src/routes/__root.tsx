@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createRootRoute, HeadContent, Outlet, Scripts, useRouter } from "@tanstack/react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { CookieConsent } from "@/components/cookie-consent";
+import { LeadClickTracking } from "@/components/lead-click-tracking";
 import { NotFoundPage } from "@/components/not-found";
 import { GA_ID, readConsent } from "@/lib/consent";
 import appCss from "../styles.css?url";
@@ -67,13 +68,14 @@ function useGaPageViews() {
         title = meta?.find((m) => m?.title)?.title;
       }
       requestAnimationFrame(() => {
-        if (!readConsent()?.analytics) return;
         if (title && document.title !== title) document.title = title;
-        window.gtag?.("event", "page_view", {
-          page_path: window.location.pathname + window.location.search,
-          page_location: href,
-          page_title: title ?? document.title,
-        });
+        if (readConsent()?.analytics) {
+          window.gtag?.("event", "page_view", {
+            page_path: window.location.pathname + window.location.search,
+            page_location: href,
+            page_title: title ?? document.title,
+          });
+        }
       });
     });
   }, [router]);
@@ -89,6 +91,7 @@ function RootDocument() {
       <body className="min-h-screen bg-ink font-sans text-base text-on-ink">
         <Outlet />
         <CookieConsent />
+        <LeadClickTracking />
         <Analytics />
         <Scripts />
       </body>

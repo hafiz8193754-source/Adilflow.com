@@ -49,6 +49,24 @@ export const Route = createFileRoute("/")({
   },
 });
 
+const servicePageBySlug: Record<string, string> = {
+  ai: "/services/ai-automation-agency",
+  chatbots: "/services/ai-chatbot-development",
+  "full-stack": "/services/web-development",
+  seo: "/services/seo-services",
+  paid: "/services/paid-ads",
+  "app-development": "/services/app-development",
+};
+
+const appDevelopmentCard = {
+  slug: "app-development",
+  title: "App development",
+  summary:
+    "Android and iPhone apps for businesses, from the first screens to launch on Google Play and the App Store.",
+};
+
+const homepageCards = [...homeServices, appDevelopmentCard];
+
 function Home() {
   const featuredStudies = homeCaseStudySlugs.map(
     (slug) => caseStudies.find((item) => item.slug === slug)!,
@@ -66,21 +84,26 @@ function Home() {
               className="home-rise mt-5 font-display text-[2.75rem] leading-[0.92] tracking-[-0.03em] text-on-ink sm:text-7xl md:mt-8 xl:text-[5.75rem]"
               style={{ animationDelay: "90ms" }}
             >
-              AI automation and websites{" "}
+              Websites, apps and AI chatbots{" "}
               <em className="text-gold italic">that win you clients</em>
             </h1>
             <p
               className="home-rise mt-5 max-w-sm text-base leading-relaxed text-on-ink-muted md:mt-8"
               style={{ animationDelay: "180ms" }}
             >
-              I'm Muhammad Adil, founder of Adilflow. I design, build and scale high-converting
-              websites, AI workflows and SEO & paid-media funnels for businesses in the US, UK,
-              Europe and the Gulf — one accountable partner instead of three vendors.
+              I'm Muhammad Adil, founder of Adilflow. I design and build WordPress and custom
+              websites, Android and iPhone apps, and AI chatbots for businesses in the US, UK,
+              Europe and the Gulf, working remotely with clients worldwide.
             </p>
             <div
               className="home-rise mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-10"
               style={{ animationDelay: "270ms" }}
             >
+              <Button asChild variant="whatsapp" size="lg">
+                <a href={site.whatsapp} target="_blank" rel="noreferrer">
+                  WhatsApp {site.phoneDisplay}
+                </a>
+              </Button>
               <Button asChild variant="lime" size="lg">
                 <Link to="/contact">Get a quote</Link>
               </Button>
@@ -88,16 +111,6 @@ function Home() {
                 <Link to="/case-studies">See case studies</Link>
               </Button>
             </div>
-            <p className="home-rise mt-4 text-base" style={{ animationDelay: "340ms" }}>
-              <a
-                href={site.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center text-on-ink underline decoration-gold/50 underline-offset-4 hover:text-gold hover:decoration-gold"
-              >
-                Prefer chat? Message me on WhatsApp
-              </a>
-            </p>
           </div>
         </div>
       </PageHero>
@@ -197,10 +210,11 @@ function Home() {
             </ul>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {homeServices.map((service, index) => {
+            {homepageCards.map((service, index) => {
               const photo = photoForService(service.slug);
               const featured =
-                index === homeServices.length - 1 && homeServices.length % 2 === 1;
+                index === homepageCards.length - 1 && homepageCards.length % 2 === 1;
+              const detailHref = servicePageBySlug[service.slug] ?? "/services";
               return (
                 <article
                   key={service.slug}
@@ -221,21 +235,12 @@ function Home() {
                   <div className={featured ? "flex flex-col justify-center p-6 md:p-8" : "p-6"}>
                     <h3 className="font-display text-3xl text-on-ink">{service.title}</h3>
                     <p className="mt-3 text-base text-on-ink-muted">{service.summary}</p>
-                    {service.slug === "chatbots" ? (
-                      <Link
-                        to="/services/ai-chatbot-development"
-                        className="mt-4 inline-flex min-h-11 items-center text-base text-gold"
-                      >
-                        See the detail
-                      </Link>
-                    ) : (
-                      <Link
-                        to="/services"
-                        className="mt-4 inline-flex min-h-11 items-center text-base text-gold"
-                      >
-                        See the detail
-                      </Link>
-                    )}
+                    <a
+                      href={detailHref}
+                      className="mt-4 inline-flex min-h-11 items-center text-base text-gold"
+                    >
+                      See the detail
+                    </a>
                   </div>
                 </article>
               );
